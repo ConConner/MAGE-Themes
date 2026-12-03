@@ -67,6 +67,10 @@ public class Config
     public int BookmarkLastUsedCollectionIndex { get; set; } = -1;
     #endregion
 
+    #region Room Editor
+    public bool HideAirClipValues { get; set; } = true;
+    #endregion
+
     #region Tile Table Editor
     public bool TileTableEditorShowPalettePreview { get; set; } = false;
     public bool TileTableEditorCopyPalette { get; set; } = true;

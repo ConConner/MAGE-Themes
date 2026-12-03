@@ -50,6 +50,7 @@
             checkBox_collision = new System.Windows.Forms.CheckBox();
             checkBox_breakable = new System.Windows.Forms.CheckBox();
             checkBox_values = new System.Windows.Forms.CheckBox();
+            checkBox_hideAirValues = new System.Windows.Forms.CheckBox();
             group_background.SuspendLayout();
             group_clipdata.SuspendLayout();
             group_roomObjects.SuspendLayout();
@@ -114,6 +115,7 @@
             // 
             // group_clipdata
             // 
+            group_clipdata.Controls.Add(checkBox_hideAirValues);
             group_clipdata.Controls.Add(checkBox_values);
             group_clipdata.Controls.Add(checkBox_breakable);
             group_clipdata.Controls.Add(checkBox_collision);
@@ -300,7 +302,18 @@
             checkBox_values.Text = "View block values";
             checkBox_values.UseVisualStyleBackColor = true;
             checkBox_values.CheckedChanged += checkBox_values_CheckedChanged;
-            // 
+            //
+            // checkBox_hideAirValues
+            //
+            checkBox_hideAirValues.AutoSize = true;
+            checkBox_hideAirValues.Location = new System.Drawing.Point(6, 97);
+            checkBox_hideAirValues.Name = "checkBox_hideAirValues";
+            checkBox_hideAirValues.Size = new System.Drawing.Size(105, 19);
+            checkBox_hideAirValues.TabIndex = 9;
+            checkBox_hideAirValues.Text = "Hide air values";
+            checkBox_hideAirValues.UseVisualStyleBackColor = true;
+            checkBox_hideAirValues.CheckedChanged += checkBox_hideAirValues_CheckedChanged;
+            //
             // PageDefaults
             // 
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -352,5 +365,6 @@
         private System.Windows.Forms.CheckBox checkBox_values;
         private System.Windows.Forms.CheckBox checkBox_breakable;
         private System.Windows.Forms.CheckBox checkBox_collision;
+        private System.Windows.Forms.CheckBox checkBox_hideAirValues;
     }
 }

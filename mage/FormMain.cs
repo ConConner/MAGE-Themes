@@ -2314,6 +2314,12 @@ namespace mage
             roomView.RedrawAll();
         }
 
+        public void RedrawRoom()
+        {
+            if (room == null) return;
+            roomView.RedrawAll();
+        }
+
         public void UpdateRoomNumbers()
         {
             for (int i = 0; i < comboBox_room.Items.Count; i++)

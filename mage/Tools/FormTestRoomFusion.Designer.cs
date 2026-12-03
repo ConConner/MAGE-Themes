@@ -62,6 +62,7 @@
             textBox_event = new mage.Theming.CustomControls.FlatTextBox();
             pbx_lock_display = new PictureBoxInterpolation();
             cbb_lock_level = new mage.Theming.CustomControls.FlatComboBox();
+            chb_ice = new PictureBoxInterpolation();
             ((System.ComponentModel.ISupportInitialize)pbx_Background).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chb_wide).BeginInit();
             ((System.ComponentModel.ISupportInitialize)chb_charge).BeginInit();
@@ -85,6 +86,7 @@
             ((System.ComponentModel.ISupportInitialize)chb_debug).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbx_extension).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pbx_lock_display).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)chb_ice).BeginInit();
             SuspendLayout();
             // 
             // textBox_xPos
@@ -93,7 +95,7 @@
             textBox_xPos.DisplayBorder = true;
             textBox_xPos.HexSanitized = false;
             textBox_xPos.HexSanitizedMaxValue = -1;
-            textBox_xPos.Location = new System.Drawing.Point(70, 414);
+            textBox_xPos.Location = new System.Drawing.Point(74, 438);
             textBox_xPos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_xPos.MaxLength = 2;
             textBox_xPos.Multiline = false;
@@ -106,7 +108,7 @@
             textBox_xPos.SelectionStart = 0;
             textBox_xPos.Size = new System.Drawing.Size(44, 23);
             textBox_xPos.TabIndex = 0;
-            textBox_xPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            textBox_xPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_xPos.ValueBox = false;
             textBox_xPos.WordWrap = true;
             // 
@@ -116,7 +118,7 @@
             textBox_yPos.DisplayBorder = true;
             textBox_yPos.HexSanitized = false;
             textBox_yPos.HexSanitizedMaxValue = -1;
-            textBox_yPos.Location = new System.Drawing.Point(129, 414);
+            textBox_yPos.Location = new System.Drawing.Point(146, 438);
             textBox_yPos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_yPos.MaxLength = 2;
             textBox_yPos.Multiline = false;
@@ -180,7 +182,7 @@
             chb_ice_missiles.Checked = false;
             chb_ice_missiles.Image = Properties.Resources.item_disabled_fusion;
             chb_ice_missiles.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            chb_ice_missiles.Location = new System.Drawing.Point(48, 321);
+            chb_ice_missiles.Location = new System.Drawing.Point(48, 345);
             chb_ice_missiles.Name = "chb_ice_missiles";
             chb_ice_missiles.Size = new System.Drawing.Size(21, 21);
             chb_ice_missiles.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -278,7 +280,7 @@
             chb_diffusion.Checked = false;
             chb_diffusion.Image = Properties.Resources.item_disabled_fusion;
             chb_diffusion.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            chb_diffusion.Location = new System.Drawing.Point(48, 345);
+            chb_diffusion.Location = new System.Drawing.Point(48, 369);
             chb_diffusion.Name = "chb_diffusion";
             chb_diffusion.Size = new System.Drawing.Size(21, 21);
             chb_diffusion.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -513,7 +515,7 @@
             chb_super.Checked = false;
             chb_super.Image = Properties.Resources.item_disabled_fusion;
             chb_super.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            chb_super.Location = new System.Drawing.Point(48, 297);
+            chb_super.Location = new System.Drawing.Point(48, 321);
             chb_super.Name = "chb_super";
             chb_super.Size = new System.Drawing.Size(21, 21);
             chb_super.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -541,7 +543,7 @@
             chb_missile.Checked = false;
             chb_missile.Image = Properties.Resources.item_disabled_fusion_secondary;
             chb_missile.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            chb_missile.Location = new System.Drawing.Point(48, 270);
+            chb_missile.Location = new System.Drawing.Point(48, 294);
             chb_missile.Name = "chb_missile";
             chb_missile.Size = new System.Drawing.Size(21, 21);
             chb_missile.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -555,7 +557,7 @@
             chb_debug.Checked = false;
             chb_debug.Image = Properties.Resources.item_disabled_fusion_secondary;
             chb_debug.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
-            chb_debug.Location = new System.Drawing.Point(480, 489);
+            chb_debug.Location = new System.Drawing.Point(480, 462);
             chb_debug.Name = "chb_debug";
             chb_debug.Size = new System.Drawing.Size(21, 21);
             chb_debug.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -584,7 +586,7 @@
             textBox_event.DisplayBorder = true;
             textBox_event.HexSanitized = false;
             textBox_event.HexSanitizedMaxValue = -1;
-            textBox_event.Location = new System.Drawing.Point(564, 512);
+            textBox_event.Location = new System.Drawing.Point(564, 485);
             textBox_event.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_event.MaxLength = 2;
             textBox_event.Multiline = false;
@@ -626,12 +628,27 @@
             cbb_lock_level.TabIndex = 38;
             cbb_lock_level.SelectedIndexChanged += cbb_suit_type_SelectedIndexChanged;
             // 
+            // chb_ice
+            // 
+            chb_ice.Checked = false;
+            chb_ice.Image = Properties.Resources.item_disabled_fusion;
+            chb_ice.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+            chb_ice.Location = new System.Drawing.Point(48, 249);
+            chb_ice.Name = "chb_ice";
+            chb_ice.Size = new System.Drawing.Size(21, 21);
+            chb_ice.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            chb_ice.TabIndex = 39;
+            chb_ice.TabStop = false;
+            chb_ice.Tag = "IceBeam";
+            chb_ice.Click += chb_beam_status_Clicked;
+            // 
             // FormTestRoomFusion
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             BackColor = System.Drawing.SystemColors.Control;
             ClientSize = new System.Drawing.Size(720, 552);
+            Controls.Add(chb_ice);
             Controls.Add(cbb_lock_level);
             Controls.Add(pbx_lock_display);
             Controls.Add(textBox_event);
@@ -695,6 +712,7 @@
             ((System.ComponentModel.ISupportInitialize)chb_debug).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbx_extension).EndInit();
             ((System.ComponentModel.ISupportInitialize)pbx_lock_display).EndInit();
+            ((System.ComponentModel.ISupportInitialize)chb_ice).EndInit();
             ResumeLayout(false);
         }
 
@@ -732,5 +750,6 @@
         private Theming.CustomControls.FlatTextBox textBox_event;
         private PictureBoxInterpolation pbx_lock_display;
         private Theming.CustomControls.FlatComboBox cbb_lock_level;
+        private PictureBoxInterpolation chb_ice;
     }
 }
