@@ -112,6 +112,7 @@ public partial class FormTestRoomFusion : Form
         if (save.BeamStatus.HasFlag(BeamStatus.WideBeam)) ItemToggle(chb_wide);
         if (save.BeamStatus.HasFlag(BeamStatus.PlasmaBeam)) ItemToggle(chb_plasma);
         if (save.BeamStatus.HasFlag(BeamStatus.WaveBeam)) ItemToggle(chb_wave);
+        if (save.BeamStatus.HasFlag(BeamStatus.IceBeam)) ItemToggle(chb_ice);
 
         if (save.MissileBombStatus.HasFlag(MissileBombStatus.Missiles)) ItemToggle(chb_missile);
         if (save.MissileBombStatus.HasFlag(MissileBombStatus.SuperMissiles)) ItemToggle(chb_super);
