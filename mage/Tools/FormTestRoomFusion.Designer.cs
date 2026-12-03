@@ -95,7 +95,7 @@
             textBox_xPos.DisplayBorder = true;
             textBox_xPos.HexSanitized = false;
             textBox_xPos.HexSanitizedMaxValue = -1;
-            textBox_xPos.Location = new System.Drawing.Point(74, 439);
+            textBox_xPos.Location = new System.Drawing.Point(74, 438);
             textBox_xPos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_xPos.MaxLength = 2;
             textBox_xPos.Multiline = false;
@@ -108,7 +108,7 @@
             textBox_xPos.SelectionStart = 0;
             textBox_xPos.Size = new System.Drawing.Size(44, 23);
             textBox_xPos.TabIndex = 0;
-            textBox_xPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            textBox_xPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_xPos.ValueBox = false;
             textBox_xPos.WordWrap = true;
             // 
@@ -118,7 +118,7 @@
             textBox_yPos.DisplayBorder = true;
             textBox_yPos.HexSanitized = false;
             textBox_yPos.HexSanitizedMaxValue = -1;
-            textBox_yPos.Location = new System.Drawing.Point(146, 439);
+            textBox_yPos.Location = new System.Drawing.Point(146, 438);
             textBox_yPos.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_yPos.MaxLength = 2;
             textBox_yPos.Multiline = false;
