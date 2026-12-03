@@ -1,3 +1,11 @@
+# [1.28.0](https://github.com/ConConner/MAGE-Themes/compare/v1.27.0...v1.28.0) (2026-12-03)
+
+
+### Features
+
+* hide air values in clipdata value view by default ([8aab5ad](https://github.com/ConConner/MAGE-Themes/commit/8aab5ada51bd1ca6b7783726999b75f825814669))
+* ice beam is now selectable in fusions test room settings ([9d77a87](https://github.com/ConConner/MAGE-Themes/commit/9d77a87536054c9a28f194341d686a7bce055f3b))
+
 # [1.27.0](https://github.com/ConConner/MAGE-Themes/compare/v1.26.0...v1.27.0) (2026-11-27)
 
 
