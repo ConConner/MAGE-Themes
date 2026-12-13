@@ -10,6 +10,7 @@ using mage.Editors.NewEditors;
 using mage.Options;
 using mage.Properties;
 using mage.Theming;
+using mage.Theming.CustomControls;
 using mage.Tools;
 using mage.Tweaks;
 using mage.Updates;
@@ -62,6 +63,7 @@ namespace mage
         private bool EditBG2 { get { return checkBox_editBG2.Checked; } }
         private bool EditCLP { get { return checkBox_editCLP.Checked; } }
         private bool FillMode { get { return EditBGs && toolStrip_fill.Checked; } }
+        private bool DoorMode { get { return EditBGs && toolStrip_door.Checked; } }
         private bool EditAnyBG
         {
             get
@@ -148,6 +150,7 @@ namespace mage
             ShowSplash();
 
             roomView.Scrolled += roomView_Scrolled;
+            InitDoorToolbar();
 
             ThemeSwitcher.ChangeTheme(Controls, this);
             ThemeSwitcher.InjectPaintOverrides(Controls);
@@ -1729,6 +1732,8 @@ namespace mage
             }
             comboBox_clipdata.SelectedIndex = 0;
 
+            UpdateDoorToolbar();
+
             // enable controls
             EnableControls(true);
             UpdateCompilationButton();
@@ -2152,6 +2157,8 @@ namespace mage
 
         public void ToggleEditMode()
         {
+            SetDoorMode(false);
+
             // update UI
             bool val = toolStrip_editBGs.Checked;
             menuItem_editObjects.Checked = val;
@@ -2266,6 +2273,7 @@ namespace mage
                 menuItem_editBG2.Checked = checkBox_editBG2.Checked = false;
                 menuItem_viewBG0.Checked = checkBox_viewBG0.Checked = true;
             }
+            LeaveDoorModeOnLayerChange();
             UpdateLayerMoveControls();
         }
         private void checkBox_editBG1_CheckedChanged(object sender, EventArgs e)
@@ -2277,6 +2285,7 @@ namespace mage
                 menuItem_editBG2.Checked = checkBox_editBG2.Checked = false;
                 menuItem_viewBG1.Checked = checkBox_viewBG1.Checked = true;
             }
+            LeaveDoorModeOnLayerChange();
             UpdateLayerMoveControls();
         }
         private void checkBox_editBG2_CheckedChanged(object sender, EventArgs e)
@@ -2288,11 +2297,13 @@ namespace mage
                 menuItem_editBG1.Checked = checkBox_editBG1.Checked = false;
                 menuItem_viewBG2.Checked = checkBox_viewBG2.Checked = true;
             }
+            LeaveDoorModeOnLayerChange();
             UpdateLayerMoveControls();
         }
         private void checkBox_editCLP_CheckedChanged(object sender, EventArgs e)
         {
             menuItem_editCLP.Checked = !menuItem_editCLP.Checked;
+            LeaveDoorModeOnLayerChange();
         }
 
         private void comboBox_spriteset_SelectedIndexChanged(object sender, EventArgs e)
@@ -2449,6 +2460,10 @@ namespace mage
         {
             // check if roomView active
             if (room == null || roomCursor.X == -1) { return; }
+
+            // objects can't be edited while placing doors
+            if (DoorMode && e.KeyCode is Keys.W or Keys.A or Keys.S or Keys.D or Keys.Delete
+                or Keys.OemOpenBrackets or Keys.OemCloseBrackets) { return; }
 
             switch (e.KeyCode)
             {
@@ -2732,7 +2747,8 @@ namespace mage
         private void ResizeRedCursor()
         {
             // fill mode uses `selection` as a pool of tiles, so the cursor stays a single block
-            if (EditBGs && !FillMode && selection.X != -1) { roomView.ResizeRed(selection.Width, selection.Height); }
+            if (DoorMode) { roomView.ResizeRed(DoorPlacer.Width, DoorPlacer.Height); }
+            else if (EditBGs && !FillMode && selection.X != -1) { roomView.ResizeRed(selection.Width, selection.Height); }
             else { roomView.ResizeRed(1, 1); }
         }
 
@@ -2740,6 +2756,7 @@ namespace mage
         {
             toolStrip_fill.Checked = !toolStrip_fill.Checked;
             menuItem_fill.Checked = toolStrip_fill.Checked;
+            if (toolStrip_fill.Checked) { SetDoorMode(false); }
             UpdateLayerMoveControls();
 
             Rectangle prev = roomView.redRect;
@@ -2783,6 +2800,121 @@ namespace mage
             PerformAction(new EditBlocks(room.backgrounds, filled, origin, bgNum, clip, false, "Fill blocks"));
         }
 
+        #region door placing mode
+
+        private ToolStripButton[] hatchButtons;
+        private ToolStripSeparator separator_doorSlot;
+        private ToolStripLabel label_doorSlot;
+        private FlatComboBox comboBox_doorSlot;
+        private ToolStripControlHost host_doorSlot;
+        private int selectedHatch = 1;
+        private bool settingDoorLayers;
+
+        // Creates the controls of the door toolbar. Their game specific look is set by UpdateDoorToolbar.
+        private void InitDoorToolbar()
+        {
+            toolStrip_doorSettings.Items.Add(new ToolStripLabel("Hatch:"));
+
+            hatchButtons = new ToolStripButton[DoorPlacer.HatchCount];
+            for (int i = 0; i < hatchButtons.Length; i++)
+            {
+                int hatch = i;
+                ToolStripButton button = new()
+                {
+                    DisplayStyle = ToolStripItemDisplayStyle.Image,
+                    Size = new Size(23, 22),
+                    Checked = i == selectedHatch,
+                };
+                button.Click += (s, e) => SelectHatch(hatch);
+                hatchButtons[i] = button;
+                toolStrip_doorSettings.Items.Add(button);
+            }
+
+            separator_doorSlot = new ToolStripSeparator();
+            label_doorSlot = new ToolStripLabel("Door slot:");
+            comboBox_doorSlot = new FlatComboBox()
+            {
+                Width = 45,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+            };
+            for (int i = 1; i <= DoorPlacer.SlotCount; i++) { comboBox_doorSlot.Items.Add(i.ToString()); }
+            comboBox_doorSlot.SelectedIndex = 0;
+            comboBox_doorSlot.KeyPress += comboBox_KeyPress;
+            ThemeSwitcher.ChangeTheme(comboBox_doorSlot);
+            host_doorSlot = new ToolStripControlHost(comboBox_doorSlot) { ToolTipText = "Hatch slot of placed doors" };
+
+            toolStrip_doorSettings.Items.AddRange(new ToolStripItem[] { separator_doorSlot, label_doorSlot, host_doorSlot });
+        }
+
+        // Hatch types and door slots differ between the games
+        private void UpdateDoorToolbar()
+        {
+            bool isMF = Version.IsMF;
+            for (int i = 0; i < hatchButtons.Length; i++)
+            {
+                hatchButtons[i].Image = DoorPlacer.GetHatchIcon(i, isMF);
+                hatchButtons[i].Text = DoorPlacer.GetHatchName(i, isMF);
+            }
+
+            separator_doorSlot.Visible = label_doorSlot.Visible = host_doorSlot.Visible = isMF;
+            comboBox_doorSlot.SelectedIndex = 0;
+        }
+
+        private void SelectHatch(int hatch)
+        {
+            selectedHatch = hatch;
+            for (int i = 0; i < hatchButtons.Length; i++) { hatchButtons[i].Checked = i == hatch; }
+        }
+
+        private void toolStrip_door_Click(object sender, EventArgs e)
+        {
+            SetDoorMode(!toolStrip_door.Checked);
+        }
+
+        // Door placing mode edits BG1 and clipdata only, so those layers are selected when entering it.
+        // Selecting another layer, tiles or object mode leaves it again.
+        private void SetDoorMode(bool enable)
+        {
+            if (toolStrip_door.Checked == enable) { return; }
+            if (enable && !toolStrip_door.Enabled) { return; }
+
+            toolStrip_door.Checked = menuItem_door.Checked = enable;
+            if (enable)
+            {
+                toolStrip_fill.Checked = menuItem_fill.Checked = false;
+
+                settingDoorLayers = true;
+                checkBox_editBG1.Checked = true;    // deselects BG0 and BG2
+                checkBox_editCLP.Checked = true;
+                settingDoorLayers = false;
+            }
+
+            UpdateLayerMoveControls();
+
+            Rectangle prev = roomView.redRect;
+            ResizeRedCursor();
+            roomView.Invalidate(Draw.Union(prev, roomView.redRect));
+        }
+
+        private void LeaveDoorModeOnLayerChange()
+        {
+            if (!settingDoorLayers) { SetDoorMode(false); }
+        }
+
+        private void PlaceDoor()
+        {
+            if (!EditBG1 || !EditCLP) { return; }
+
+            bool facesRight = DoorPlacer.FacesRight(roomCursor.X, room.Width);
+            Block[,] door = DoorPlacer.Create(selectedHatch, comboBox_doorSlot.SelectedIndex, facesRight, Version.IsMF);
+
+            Sound.PlaySound("bg1.wav");
+            Sound.PlaySound("clip.wav");
+            PerformAction(new EditBlocks(room.backgrounds, door, roomCursor, 1, 0xFFFE, false, "Place door"));
+        }
+
+        #endregion
+
         private void toolStrip_moveToBg_Click(object sender, EventArgs e)
         {
             int dstBg = sender == toolStrip_moveToBg0 ? 0 : sender == toolStrip_moveToBg1 ? 1 : 2;
@@ -2802,6 +2934,8 @@ namespace mage
             toolStrip_fill.Enabled = EditBGs;
             menuItem_fill.Enabled = EditBGs;
             panel_fillSettings.Visible = FillMode;
+            toolStrip_door.Enabled = menuItem_door.Enabled = EditBGs && checkBox_editBG1.Enabled && checkBox_editCLP.Enabled;
+            toolStrip_doorSettings.Visible = DoorMode;
             toolStrip_swapLayers.Enabled = EditBGs && (EditBG0 || EditBG1 || EditBG2)
                 && roomView.HasSelection && pivot.X == -1;
             toolStrip_moveToBg0.Enabled = checkBox_editBG0.Enabled && !EditBG0;
@@ -2946,6 +3080,9 @@ namespace mage
         {
             if (e.Button == MouseButtons.Left || e.Button == MouseButtons.Right)
             {
+                // selecting tiles switches back to tile editing
+                SetDoorMode(false);
+
                 // start new selection
                 pivot = TileCursorIndex;
                 selection = new Rectangle(pivot.X, pivot.Y, 1, 1);
@@ -3033,7 +3170,12 @@ namespace mage
             {
                 if (EditBGs)
                 {
-                    if (FillMode)
+                    if (DoorMode)
+                    {
+                        PlaceDoor();
+                        UpdateStatusCoor();
+                    }
+                    else if (FillMode)
                     {
                         FillBlocks();
                         UpdateStatusCoor();
@@ -3053,6 +3195,9 @@ namespace mage
             {
                 if (EditBGs)
                 {
+                    // selecting tiles switches back to tile editing
+                    SetDoorMode(false);
+
                     // start new selection
                     pivot = roomCursor;
                     selection = new Rectangle(pivot.X, pivot.Y, 1, 1);
@@ -3129,7 +3274,7 @@ namespace mage
                 bool editOnlyClip = EditCLP && !EditBG0 && !EditBG1 && !EditBG2;
                 if (EditBGs)
                 {
-                    if (!FillMode && (selection.X != -1 && EditAnyBG || editOnlyClip))
+                    if (!FillMode && !DoorMode && (selection.X != -1 && EditAnyBG || editOnlyClip))
                     {
                         Rectangle rect = roomView.redRect;
                         rect.Width++; rect.Height++;
