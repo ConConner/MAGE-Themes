@@ -11,6 +11,8 @@ namespace mage
     {
         // properties
         public int Offset { get { return addr; } }
+        public bool Compressed => compressed;
+        public int TileCount => data.Length / 0x20;
 
         // fields
         public byte[] data;
@@ -347,6 +349,17 @@ namespace mage
             if (localX % 2 == 0) b = (byte)((b & 0xF0) | (palIndex & 0x0F));
             else b = (byte)((b & 0x0F) | ((palIndex & 0x0F) << 4));
             data[finalIndex] = b;
+        }
+
+        /// <summary>
+        /// Replaces the graphics data in place and recomputes the height from the new length.
+        /// The object is kept (not recreated) so editor actions referencing it stay valid.
+        /// <see cref="origLen"/> and the address are untouched, so <see cref="Write"/> still knows the old footprint and repoints if needed.
+        /// </summary>
+        public void SetData(byte[] newData)
+        {
+            data = newData;
+            height = Math.Max((int)Math.Ceiling((double)data.Length / (width * 0x20)), 1);
         }
 
         public void Write(ByteStream dst, bool export)

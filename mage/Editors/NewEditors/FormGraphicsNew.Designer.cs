@@ -40,6 +40,7 @@
             numericUpDown_height = new mage.Theming.CustomControls.FlatNumericUpDown();
             numericUpDown_width = new mage.Theming.CustomControls.FlatNumericUpDown();
             button_load = new System.Windows.Forms.Button();
+            button_resize = new System.Windows.Forms.Button();
             panel_input = new mage.Controls.ExtendedPanel();
             panel_loadButtonContainer = new mage.Controls.ExtendedPanel();
             statusStrip_main = new System.Windows.Forms.StatusStrip();
@@ -133,6 +134,7 @@
             // 
             // groupBox_imageControl
             // 
+            groupBox_imageControl.Controls.Add(button_resize);
             groupBox_imageControl.Controls.Add(checkBox_compressed);
             groupBox_imageControl.Controls.Add(label_paletteOffset);
             groupBox_imageControl.Controls.Add(textBox_palOffset);
@@ -271,6 +273,18 @@
             numericUpDown_width.Size = new System.Drawing.Size(36, 23);
             numericUpDown_width.TabIndex = 3;
             numericUpDown_width.Value = new decimal(new int[] { 32, 0, 0, 0 });
+            // 
+            // button_resize
+            // 
+            button_resize.Location = new System.Drawing.Point(8, 110);
+            button_resize.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_resize.Name = "button_resize";
+            button_resize.Size = new System.Drawing.Size(152, 25);
+            button_resize.TabIndex = 5;
+            button_resize.Text = "Resize...";
+            button_resize.UseVisualStyleBackColor = true;
+            button_resize.Visible = false;
+            button_resize.Click += button_resize_Click;
             // 
             // button_load
             // 
@@ -1011,6 +1025,7 @@
         private System.Windows.Forms.GroupBox groupBox_imageControl;
         private System.Windows.Forms.CheckBox checkBox_compressed;
         private System.Windows.Forms.Button button_load;
+        private System.Windows.Forms.Button button_resize;
         private System.Windows.Forms.Label label_height;
         private System.Windows.Forms.Label label_width;
         private Theming.CustomControls.FlatNumericUpDown numericUpDown_height;

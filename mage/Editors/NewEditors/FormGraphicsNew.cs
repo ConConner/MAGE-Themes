@@ -2,6 +2,7 @@
 using mage.Actions.GraphicsEditor;
 using mage.Bookmarks;
 using mage.Controls;
+using mage.Dialogs;
 using mage.Theming;
 using mage.Theming.CustomControls;
 using mage.Utility;
@@ -702,8 +703,29 @@ public partial class FormGraphicsNew : Form
             loadedGFX = new GFX(ROM.Stream, offset, width, height);
         }
 
+        button_resize.Visible = loadedGFX.Compressed;
         statusLabel_changes.Text = "";
         return true;
+    }
+
+    private void button_resize_Click(object sender, EventArgs e)
+    {
+        if (loadedGFX is null || !loadedGFX.Compressed) return;
+
+        using GraphicsResizeDialog dialog = new(loadedGFX.TileCount, loadedGFX.width);
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        if (dialog.TileCount == loadedGFX.TileCount) return;
+
+        // Finish anything in progress, the selection might not fit into the new size
+        if (SelectedPixels is not null) PasteSelectedPixels();
+        CloseActionGroup();
+        FinishToolAction();
+        SelectionVisible = false;
+
+        var resizeAction = new ResizeGraphicsAction(loadedGFX, dialog.TileCount);
+        resizeAction.Do();
+        AddAction(resizeAction);
+        DrawGFX();
     }
 
     private void DrawGFX()
