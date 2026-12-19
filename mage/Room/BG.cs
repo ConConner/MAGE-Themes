@@ -93,6 +93,19 @@ namespace mage
         private ByteStream romStream;
 
         // constructor
+        /// <summary>
+        /// Creates an RLE layer that isn't part of a room, used to draw blocks with the same code as rooms (e.g. stamps)
+        /// </summary>
+        public BG(ushort[,] blocks, Layer layer)
+        {
+            this.layer = layer;
+            this.blocks = blocks;
+            width = (byte)blocks.GetLength(0);
+            height = (byte)blocks.GetLength(1);
+            prop = 0x10;
+            Exists = true;
+        }
+
         public BG(ByteStream romStream, byte areaID, byte roomID, Layer layer)
         {
             this.romStream = romStream;

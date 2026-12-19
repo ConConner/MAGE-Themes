@@ -1,4 +1,4 @@
-using mage.Actions;
+﻿using mage.Actions;
 using mage.Actions.RoomEditor;
 using mage.Bookmarks;
 using mage.Compiling;
@@ -9,6 +9,7 @@ using mage.Editors;
 using mage.Editors.NewEditors;
 using mage.Options;
 using mage.Properties;
+using mage.Stamps;
 using mage.Theming;
 using mage.Theming.CustomControls;
 using mage.Tools;
@@ -64,6 +65,7 @@ namespace mage
         private bool EditCLP { get { return checkBox_editCLP.Checked; } }
         private bool FillMode { get { return EditBGs && toolStrip_fill.Checked; } }
         private bool DoorMode { get { return EditBGs && toolStrip_door.Checked; } }
+        private bool StampMode { get { return EditBGs && toolStrip_stamp.Checked; } }
         private bool EditAnyBG
         {
             get
@@ -151,6 +153,7 @@ namespace mage
 
             roomView.Scrolled += roomView_Scrolled;
             InitDoorToolbar();
+            InitStampPanel();
 
             ThemeSwitcher.ChangeTheme(Controls, this);
             ThemeSwitcher.InjectPaintOverrides(Controls);
@@ -177,6 +180,10 @@ namespace mage
         {
             menuItem_samusEditor.Visible = Program.VibecodedFeatures;
             menuItem_clearRom.Visible = Program.VibecodedFeatures;
+
+            // stamps
+            menuItem_stampEditor.Visible = menuItem_stamp.Visible = toolStrip_stamp.Visible = Program.VibecodedFeatures;
+            if (!Program.VibecodedFeatures) SetStampMode(false);
         }
 
         #region opening/closing
@@ -593,6 +600,7 @@ namespace mage
             byte[] copy = ROM.BackupData();
             ROM.SaveROM(backup, false);
             if (!ProjectConfig.IsDefault(Version.ProjectConfig) || BookmarkManager.ProjectCollections.Count > 0 || TweakManager.ProjectTweaks.Count > 0) Version.UpdateProject();
+            if (StampManager.HasAnyStamps) Version.UpdateProject();
             Version.SaveProject(backup);
             ROM.RestoreData(copy);
         }
@@ -964,6 +972,11 @@ namespace mage
                 FormSamus form = new FormSamus(this);
                 form.Show();
             }
+        }
+
+        private void menuItem_stampEditor_Click(object sender, EventArgs e)
+        {
+            OpenStampEditor(room.tileset.number, -1);
         }
 
         private void menuItem_spriteEditor_Click(object sender, EventArgs e)
@@ -1592,7 +1605,9 @@ namespace mage
             // save all edited lists and compress backgrounds
             ROM.SaveROM(filename, true);
             if (!ProjectConfig.IsDefault(Version.ProjectConfig) || BookmarkManager.ProjectCollections.Count > 0 || BookmarkManager.ProjectCollections.Count > 0) Version.UpdateProject();
+            if (StampManager.HasAnyStamps) Version.UpdateProject();
             bool newProject = Version.SaveProject(filename);
+            StampManager.Edited = false;
             if (newProject)
             {
                 string message = "Project saved to " + Path.ChangeExtension(filename, ".proj");
@@ -1610,7 +1625,7 @@ namespace mage
         {
             if (ROM.Stream != null && room != null)
             {
-                if (room.IsEdited() || ROM.IsEdited())
+                if (room.IsEdited() || ROM.IsEdited() || StampManager.Edited)
                 {
                     var result = MessageBox.Show("Do you want to save changes to the ROM?",
                         "Unsaved Changes", MessageBoxButtons.YesNoCancel);
@@ -1913,6 +1928,7 @@ namespace mage
 
             if (reset)
             {
+                SetStampMode(false);
                 SetViewOptions();
                 ResetValues();
                 RoomRuleValidationSettingsChanged();
@@ -1924,6 +1940,7 @@ namespace mage
                 tileView.TileImage = room.vram.Image;
                 roomView.Room = room;
                 UpdateBGs();
+                RefreshStampPanel();
             }
 
             skipEvents = false;
@@ -2158,6 +2175,7 @@ namespace mage
         public void ToggleEditMode()
         {
             SetDoorMode(false);
+            SetStampMode(false);
 
             // update UI
             bool val = toolStrip_editBGs.Checked;
@@ -2269,11 +2287,16 @@ namespace mage
             menuItem_editBG0.Checked = !menuItem_editBG0.Checked;
             if (checkBox_editBG0.Checked)
             {
-                menuItem_editBG1.Checked = checkBox_editBG1.Checked = false;
-                menuItem_editBG2.Checked = checkBox_editBG2.Checked = false;
+                // stamp placing mode edits all backgrounds at once
+                if (!settingStampLayers)
+                {
+                    menuItem_editBG1.Checked = checkBox_editBG1.Checked = false;
+                    menuItem_editBG2.Checked = checkBox_editBG2.Checked = false;
+                }
                 menuItem_viewBG0.Checked = checkBox_viewBG0.Checked = true;
             }
             LeaveDoorModeOnLayerChange();
+            LeaveStampModeOnLayerChange(checkBox_editBG0);
             UpdateLayerMoveControls();
         }
         private void checkBox_editBG1_CheckedChanged(object sender, EventArgs e)
@@ -2281,11 +2304,16 @@ namespace mage
             menuItem_editBG1.Checked = !menuItem_editBG1.Checked;
             if (checkBox_editBG1.Checked)
             {
-                menuItem_editBG0.Checked = checkBox_editBG0.Checked = false;
-                menuItem_editBG2.Checked = checkBox_editBG2.Checked = false;
+                // stamp placing mode edits all backgrounds at once
+                if (!settingStampLayers)
+                {
+                    menuItem_editBG0.Checked = checkBox_editBG0.Checked = false;
+                    menuItem_editBG2.Checked = checkBox_editBG2.Checked = false;
+                }
                 menuItem_viewBG1.Checked = checkBox_viewBG1.Checked = true;
             }
             LeaveDoorModeOnLayerChange();
+            LeaveStampModeOnLayerChange(checkBox_editBG1);
             UpdateLayerMoveControls();
         }
         private void checkBox_editBG2_CheckedChanged(object sender, EventArgs e)
@@ -2293,17 +2321,23 @@ namespace mage
             menuItem_editBG2.Checked = !menuItem_editBG2.Checked;
             if (checkBox_editBG2.Checked)
             {
-                menuItem_editBG0.Checked = checkBox_editBG0.Checked = false;
-                menuItem_editBG1.Checked = checkBox_editBG1.Checked = false;
+                // stamp placing mode edits all backgrounds at once
+                if (!settingStampLayers)
+                {
+                    menuItem_editBG0.Checked = checkBox_editBG0.Checked = false;
+                    menuItem_editBG1.Checked = checkBox_editBG1.Checked = false;
+                }
                 menuItem_viewBG2.Checked = checkBox_viewBG2.Checked = true;
             }
             LeaveDoorModeOnLayerChange();
+            LeaveStampModeOnLayerChange(checkBox_editBG2);
             UpdateLayerMoveControls();
         }
         private void checkBox_editCLP_CheckedChanged(object sender, EventArgs e)
         {
             menuItem_editCLP.Checked = !menuItem_editCLP.Checked;
             LeaveDoorModeOnLayerChange();
+            LeaveStampModeOnLayerChange(checkBox_editCLP);
         }
 
         private void comboBox_spriteset_SelectedIndexChanged(object sender, EventArgs e)
@@ -2461,8 +2495,8 @@ namespace mage
             // check if roomView active
             if (room == null || roomCursor.X == -1) { return; }
 
-            // objects can't be edited while placing doors
-            if (DoorMode && e.KeyCode is Keys.W or Keys.A or Keys.S or Keys.D or Keys.Delete
+            // objects can't be edited while placing doors or stamps
+            if ((DoorMode || StampMode) && e.KeyCode is Keys.W or Keys.A or Keys.S or Keys.D or Keys.Delete
                 or Keys.OemOpenBrackets or Keys.OemCloseBrackets) { return; }
 
             switch (e.KeyCode)
@@ -2748,6 +2782,7 @@ namespace mage
         {
             // fill mode uses `selection` as a pool of tiles, so the cursor stays a single block
             if (DoorMode) { roomView.ResizeRed(DoorPlacer.Width, DoorPlacer.Height); }
+            else if (StampMode) { roomView.ResizeRed(Math.Max(selectedStamp?.Width ?? 1, 1), Math.Max(selectedStamp?.Height ?? 1, 1)); }
             else if (EditBGs && !FillMode && selection.X != -1) { roomView.ResizeRed(selection.Width, selection.Height); }
             else { roomView.ResizeRed(1, 1); }
         }
@@ -2756,7 +2791,7 @@ namespace mage
         {
             toolStrip_fill.Checked = !toolStrip_fill.Checked;
             menuItem_fill.Checked = toolStrip_fill.Checked;
-            if (toolStrip_fill.Checked) { SetDoorMode(false); }
+            if (toolStrip_fill.Checked) { SetDoorMode(false); SetStampMode(false); }
             UpdateLayerMoveControls();
 
             Rectangle prev = roomView.redRect;
@@ -2878,6 +2913,8 @@ namespace mage
             if (toolStrip_door.Checked == enable) { return; }
             if (enable && !toolStrip_door.Enabled) { return; }
 
+            if (enable) { SetStampMode(false); }
+
             toolStrip_door.Checked = menuItem_door.Checked = enable;
             if (enable)
             {
@@ -2915,6 +2952,221 @@ namespace mage
 
         #endregion
 
+        #region stamp placing mode
+
+        private SplitContainer splitContainer_stamps;
+        private GroupBox groupBox_stamps;
+        private StampList stampList_room;
+        private Button button_editStamps;
+        private Button button_addCollection;
+        private Panel panel_stampSettings;
+        private CheckBox checkBox_stampIgnoreEmpty;
+        private bool stampPanelSized;
+        private Stamp selectedStamp;
+        // collection index of every listed stamp, empty stamps aren't listed
+        private readonly List<int> listedStampIndices = new();
+        private bool settingStampLayers;
+        private bool savedEditBG0, savedEditBG1, savedEditBG2, savedEditCLP;
+
+        // Creates the stamp list next to the room and the stamp settings bar, which are shown while placing stamps
+        private void InitStampPanel()
+        {
+            stampList_room = new StampList { Dock = DockStyle.Fill };
+            stampList_room.SelectedIndexChanged += stampList_room_SelectedIndexChanged;
+            stampList_room.StampActivated += button_editStamps_Click;
+
+            // only one of the two buttons is shown, both open the stamp editor
+            button_addCollection = new Button { Text = "Add new collection", Dock = DockStyle.Bottom, Height = 28, Visible = false };
+            button_addCollection.Click += button_editStamps_Click;
+            button_editStamps = new Button { Text = "Edit", Dock = DockStyle.Bottom, Height = 28 };
+            button_editStamps.Click += button_editStamps_Click;
+
+            groupBox_stamps = new GroupBox { Text = "Stamps", Dock = DockStyle.Fill, Padding = new Padding(4, 3, 4, 3) };
+            groupBox_stamps.Controls.Add(stampList_room);
+            groupBox_stamps.Controls.Add(button_addCollection);
+            groupBox_stamps.Controls.Add(button_editStamps);
+
+            // the room group box moves into the left side of a new split container, the stamps get the right side
+            splitContainer_stamps = new SplitContainer
+            {
+                Dock = DockStyle.Fill,
+                FixedPanel = FixedPanel.Panel2,
+                SplitterWidth = 3,
+                Panel2MinSize = StampList.DefaultButtonSize + 30,
+                Panel2Collapsed = true,
+            };
+            splitContainer_stamps.Panel2.Padding = new Padding(3, 0, 0, 0);
+            splitContainer_stamps.Panel2.Controls.Add(groupBox_stamps);
+
+            Control roomParent = groupBox_room.Parent;
+            roomParent.SuspendLayout();
+            roomParent.Controls.Remove(groupBox_room);
+            splitContainer_stamps.Panel1.Controls.Add(groupBox_room);
+            roomParent.Controls.Add(splitContainer_stamps);
+            roomParent.ResumeLayout();
+
+            // settings bar below the room tool bar, like the fill settings
+            checkBox_stampIgnoreEmpty = new CheckBox { Text = "Ignore empty tiles", AutoSize = true, Checked = true, Location = new Point(3, 4) };
+            ToolTip.SetToolTip(checkBox_stampIgnoreEmpty, "Empty tiles and air clipdata of a stamp don't replace the room's blocks. Otherwise the whole stamp rectangle is replaced.");
+            panel_stampSettings = new Panel { Dock = DockStyle.Top, Height = 25, Visible = false };
+            panel_stampSettings.Controls.Add(checkBox_stampIgnoreEmpty);
+            groupBox_room.Controls.Add(panel_stampSettings);
+            groupBox_room.Controls.SetChildIndex(panel_stampSettings, groupBox_room.Controls.GetChildIndex(panel_fillSettings));
+
+            StampManager.CollectionChanged += (s, tileset) =>
+            {
+                if (room != null && tileset == room.tileset.number) RefreshStampPanel();
+            };
+        }
+
+        private void ShowStampPanel(bool show)
+        {
+            if (splitContainer_stamps == null) return;
+            panel_stampSettings.Visible = show;
+            if (splitContainer_stamps.Panel2Collapsed != show) return;
+
+            splitContainer_stamps.Panel2Collapsed = !show;
+            if (show && !stampPanelSized)
+            {
+                // room for two columns of stamps
+                int width = 2 * (StampList.DefaultButtonSize + 4) + 40;
+                splitContainer_stamps.SplitterDistance = Math.Max(splitContainer_stamps.Panel1MinSize,
+                    splitContainer_stamps.Width - splitContainer_stamps.SplitterWidth - width);
+                stampPanelSized = true;
+            }
+        }
+
+        // Lists the stamps of the room's tileset
+        private void RefreshStampPanel()
+        {
+            if (splitContainer_stamps == null || room == null) return;
+
+            // keep the selected stamp selected if it still exists
+            int prevIndex = stampList_room.SelectedIndex >= 0 && stampList_room.SelectedIndex < listedStampIndices.Count
+                ? listedStampIndices[stampList_room.SelectedIndex] : -1;
+
+            StampCollection collection = StampManager.Get(room.tileset.number);
+            List<Stamp> stamps = new();
+            listedStampIndices.Clear();
+            if (collection != null)
+            {
+                for (int i = 0; i < collection.Stamps.Count; i++)
+                {
+                    if (collection.Stamps[i].IsEmpty) continue;
+                    stamps.Add(collection.Stamps[i]);
+                    listedStampIndices.Add(i);
+                }
+            }
+
+            button_addCollection.Visible = collection == null;
+            button_editStamps.Visible = collection != null;
+            stampList_room.EmptyText = collection == null ? "No stamp collection for this tileset" : "No stamps";
+            stampList_room.SetStamps(stamps, room.vram.Image, listedStampIndices.IndexOf(prevIndex));
+        }
+
+        private void stampList_room_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int index = stampList_room.SelectedIndex;
+            StampCollection collection = room == null ? null : StampManager.Get(room.tileset.number);
+            selectedStamp = index >= 0 && collection != null ? collection.Stamps[listedStampIndices[index]] : null;
+
+            if (!StampMode) return;
+            Rectangle prev = roomView.redRect;
+            ResizeRedCursor();
+            roomView.Invalidate(Draw.Union(prev, roomView.redRect));
+        }
+
+        private void toolStrip_stamp_Click(object sender, EventArgs e)
+        {
+            SetStampMode(!toolStrip_stamp.Checked);
+        }
+
+        // Stamps are placed on every background and the clipdata, so all of them are selected when entering the mode.
+        // Selecting other layers, tiles or object mode leaves it again and goes back to editing a single background.
+        private void SetStampMode(bool enable, CheckBox changedLayer = null)
+        {
+            if (toolStrip_stamp.Checked == enable) { return; }
+            if (enable && (!toolStrip_stamp.Enabled || !Program.VibecodedFeatures)) { return; }
+
+            if (enable)
+            {
+                SetDoorMode(false);
+                toolStrip_fill.Checked = menuItem_fill.Checked = false;
+            }
+            toolStrip_stamp.Checked = menuItem_stamp.Checked = enable;
+
+            CheckBox[] bgs = { checkBox_editBG0, checkBox_editBG1, checkBox_editBG2 };
+            settingStampLayers = true;
+            if (enable)
+            {
+                savedEditBG0 = EditBG0;
+                savedEditBG1 = EditBG1;
+                savedEditBG2 = EditBG2;
+                savedEditCLP = EditCLP;
+                foreach (CheckBox cb in bgs) { if (cb.Enabled) cb.Checked = true; }
+                if (checkBox_editCLP.Enabled) checkBox_editCLP.Checked = true;
+            }
+            else
+            {
+                // outside of stamp mode only one background is edited
+                if (bgs.Contains(changedLayer))
+                {
+                    foreach (CheckBox cb in bgs) { cb.Checked = cb == changedLayer; }
+                }
+                else
+                {
+                    checkBox_editBG0.Checked = savedEditBG0;
+                    checkBox_editBG1.Checked = savedEditBG1;
+                    checkBox_editBG2.Checked = savedEditBG2;
+                }
+                if (changedLayer != checkBox_editCLP) checkBox_editCLP.Checked = savedEditCLP;
+            }
+            settingStampLayers = false;
+
+            if (enable) { RefreshStampPanel(); }
+            UpdateLayerMoveControls();
+
+            Rectangle prev = roomView.redRect;
+            ResizeRedCursor();
+            roomView.Invalidate(Draw.Union(prev, roomView.redRect));
+        }
+
+        private void LeaveStampModeOnLayerChange(CheckBox changed)
+        {
+            if (!settingStampLayers) { SetStampMode(false, changed); }
+        }
+
+        private void PlaceSelectedStamp()
+        {
+            if (selectedStamp == null || selectedStamp.IsEmpty) return;
+
+            Sound.PlaySound("bg1.wav");
+            Sound.PlaySound("clip.wav");
+            PerformAction(new PlaceStamp(room.backgrounds, selectedStamp.Blocks, roomCursor, checkBox_stampIgnoreEmpty.Checked));
+        }
+
+        private void button_editStamps_Click(object sender, EventArgs e)
+        {
+            int index = stampList_room.SelectedIndex;
+            OpenStampEditor(room.tileset.number, index >= 0 ? listedStampIndices[index] : -1);
+        }
+
+        public void OpenStampEditor(byte tileset, int stampIndex)
+        {
+            foreach (Form form in Application.OpenForms)
+            {
+                if (form is FormStampEditor editor)
+                {
+                    editor.Open(tileset, stampIndex);
+                    editor.Activate();
+                    return;
+                }
+            }
+            new FormStampEditor(this, tileset, stampIndex).Show();
+        }
+
+        #endregion
+
         private void toolStrip_moveToBg_Click(object sender, EventArgs e)
         {
             int dstBg = sender == toolStrip_moveToBg0 ? 0 : sender == toolStrip_moveToBg1 ? 1 : 2;
@@ -2936,6 +3188,8 @@ namespace mage
             panel_fillSettings.Visible = FillMode;
             toolStrip_door.Enabled = menuItem_door.Enabled = EditBGs && checkBox_editBG1.Enabled && checkBox_editCLP.Enabled;
             toolStrip_doorSettings.Visible = DoorMode;
+            toolStrip_stamp.Enabled = menuItem_stamp.Enabled = EditBGs;
+            ShowStampPanel(StampMode);
             toolStrip_swapLayers.Enabled = EditBGs && (EditBG0 || EditBG1 || EditBG2)
                 && roomView.HasSelection && pivot.X == -1;
             toolStrip_moveToBg0.Enabled = checkBox_editBG0.Enabled && !EditBG0;
@@ -3082,6 +3336,7 @@ namespace mage
             {
                 // selecting tiles switches back to tile editing
                 SetDoorMode(false);
+                SetStampMode(false);
 
                 // start new selection
                 pivot = TileCursorIndex;
@@ -3175,6 +3430,11 @@ namespace mage
                         PlaceDoor();
                         UpdateStatusCoor();
                     }
+                    else if (StampMode)
+                    {
+                        PlaceSelectedStamp();
+                        UpdateStatusCoor();
+                    }
                     else if (FillMode)
                     {
                         FillBlocks();
@@ -3197,6 +3457,7 @@ namespace mage
                 {
                     // selecting tiles switches back to tile editing
                     SetDoorMode(false);
+                    SetStampMode(false);
 
                     // start new selection
                     pivot = roomCursor;
@@ -3274,7 +3535,7 @@ namespace mage
                 bool editOnlyClip = EditCLP && !EditBG0 && !EditBG1 && !EditBG2;
                 if (EditBGs)
                 {
-                    if (!FillMode && !DoorMode && (selection.X != -1 && EditAnyBG || editOnlyClip))
+                    if (!FillMode && !DoorMode && !StampMode && (selection.X != -1 && EditAnyBG || editOnlyClip))
                     {
                         Rectangle rect = roomView.redRect;
                         rect.Width++; rect.Height++;
