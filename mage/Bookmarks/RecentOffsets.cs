@@ -19,22 +19,20 @@ public static class RecentOffsets
     };
     public static FlatTextBox? ContextTextBox { get; set; } = null;
 
-    static RecentOffsets()
+    /// <summary>
+    /// Shows the menu for the given text box. The items must be built before calling
+    /// ContextMenuStrip.Show: an empty ToolStripDropDown refuses to show, so filling
+    /// the items in the Opening event only worked from the second attempt on.
+    /// </summary>
+    public static void Show(FlatTextBox textBox, System.Drawing.Point location)
     {
-        Context.Opening += Context_Opening;
+        ContextTextBox = textBox;
+        PopulateItems(Context);
+        Context.Show(textBox, location);
     }
 
-    private static void Context_Opening(object? sender, System.ComponentModel.CancelEventArgs e)
+    private static void PopulateItems(ContextMenuStrip ctx)
     {
-        if (ContextTextBox == null)
-        {
-            e.Cancel = true;
-            return;
-        }
-
-        var ctx = sender as ContextMenuStrip;
-        if (ctx == null) return;
-
         ctx.Items.Clear();
         foreach (KeyValuePair<string, int> kvp in Program.Config.RecentOffsets)
         {
