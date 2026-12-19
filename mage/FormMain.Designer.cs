@@ -97,7 +97,6 @@
             menuItem_animationEditor = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_oamViewer = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_samusEditor = new System.Windows.Forms.ToolStripMenuItem();
-            menuItem_stampEditor = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator25 = new System.Windows.Forms.ToolStripSeparator();
             menuItem_spriteEditor = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_spritesetEditor = new System.Windows.Forms.ToolStripMenuItem();
@@ -149,6 +148,7 @@
             menuItem_LZ77decomp = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator23 = new System.Windows.Forms.ToolStripSeparator();
             menuItem_tileBuilder = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_stampEditor = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_add = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addBG = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addEnemyset = new System.Windows.Forms.ToolStripMenuItem();
@@ -312,7 +312,6 @@
             panel_room.SuspendLayout();
             contextMenu.SuspendLayout();
             panel_fillSettings.SuspendLayout();
-            toolStrip_doorSettings.SuspendLayout();
             toolStrip_room.SuspendLayout();
             groupBox_viewBG.SuspendLayout();
             groupBox_editBG.SuspendLayout();
@@ -833,14 +832,6 @@
             menuItem_samusEditor.Text = "Samus Editor";
             menuItem_samusEditor.Click += menuItem_samusEditor_Click;
             // 
-            // menuItem_stampEditor
-            // 
-            menuItem_stampEditor.Image = Properties.Resources.shape_group;
-            menuItem_stampEditor.Name = "menuItem_stampEditor";
-            menuItem_stampEditor.Size = new System.Drawing.Size(180, 22);
-            menuItem_stampEditor.Text = "Stamp Editor";
-            menuItem_stampEditor.Click += menuItem_stampEditor_Click;
-            // 
             // toolStripSeparator25
             // 
             toolStripSeparator25.Name = "toolStripSeparator25";
@@ -1198,6 +1189,14 @@
             menuItem_tileBuilder.Size = new System.Drawing.Size(180, 22);
             menuItem_tileBuilder.Text = "Map Tile Builder";
             menuItem_tileBuilder.Click += menuItem_tileBuilder_Click;
+            // 
+            // menuItem_stampEditor
+            // 
+            menuItem_stampEditor.Image = Properties.Resources.plugin_edit;
+            menuItem_stampEditor.Name = "menuItem_stampEditor";
+            menuItem_stampEditor.Size = new System.Drawing.Size(180, 22);
+            menuItem_stampEditor.Text = "Stamp Editor";
+            menuItem_stampEditor.Click += menuItem_stampEditor_Click;
             // 
             // menuItem_add
             // 
@@ -1957,7 +1956,7 @@
             // toolStrip_stamp
             // 
             toolStrip_stamp.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            toolStrip_stamp.Image = Properties.Resources.shape_group;
+            toolStrip_stamp.Image = Properties.Resources.plugin;
             toolStrip_stamp.ImageTransparentColor = System.Drawing.Color.Magenta;
             toolStrip_stamp.Name = "toolStrip_stamp";
             toolStrip_stamp.Size = new System.Drawing.Size(23, 22);
@@ -2662,8 +2661,6 @@
             contextMenu.ResumeLayout(false);
             panel_fillSettings.ResumeLayout(false);
             panel_fillSettings.PerformLayout();
-            toolStrip_doorSettings.ResumeLayout(false);
-            toolStrip_doorSettings.PerformLayout();
             toolStrip_room.ResumeLayout(false);
             toolStrip_room.PerformLayout();
             groupBox_viewBG.ResumeLayout(false);

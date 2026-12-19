@@ -75,7 +75,12 @@ namespace mage
             statusStrip = new System.Windows.Forms.StatusStrip();
             statusLabel_changes = new System.Windows.Forms.ToolStripStatusLabel();
             statusLabel_size = new System.Windows.Forms.ToolStripStatusLabel();
-            statusLabel_spring = new System.Windows.Forms.ToolStripStatusLabel();
+            statusButton_import = new System.Windows.Forms.ToolStripDropDownButton();
+            button_importCollection = new System.Windows.Forms.ToolStripMenuItem();
+            button_importStamp = new System.Windows.Forms.ToolStripMenuItem();
+            statusButton_export = new System.Windows.Forms.ToolStripDropDownButton();
+            button_exportCollection = new System.Windows.Forms.ToolStripMenuItem();
+            button_exportStamp = new System.Windows.Forms.ToolStripMenuItem();
             button_apply = new System.Windows.Forms.ToolStripDropDownButton();
             groupBox_stamps = new System.Windows.Forms.GroupBox();
             stampList = new mage.Controls.StampList();
@@ -599,7 +604,7 @@ namespace mage
             // statusStrip
             //
             statusStrip.Dock = System.Windows.Forms.DockStyle.Bottom;
-            statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { statusLabel_changes, statusLabel_size, statusLabel_spring, button_apply });
+            statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { statusLabel_changes, statusLabel_size, statusButton_import, statusButton_export, button_apply });
             statusStrip.Location = new System.Drawing.Point(4, 578);
             statusStrip.Name = "statusStrip";
             statusStrip.SizingGrip = false;
@@ -614,13 +619,54 @@ namespace mage
             // statusLabel_size
             //
             statusLabel_size.Name = "statusLabel_size";
-            statusLabel_size.Size = new System.Drawing.Size(0, 17);
+            statusLabel_size.Size = new System.Drawing.Size(316, 17);
+            statusLabel_size.Spring = true;
+            statusLabel_size.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             //
-            // statusLabel_spring
+            // statusButton_import
             //
-            statusLabel_spring.Name = "statusLabel_spring";
-            statusLabel_spring.Size = new System.Drawing.Size(425, 17);
-            statusLabel_spring.Spring = true;
+            statusButton_import.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            statusButton_import.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { button_importCollection, button_importStamp });
+            statusButton_import.Name = "statusButton_import";
+            statusButton_import.Size = new System.Drawing.Size(56, 20);
+            statusButton_import.Text = "Import";
+            //
+            // button_importCollection
+            //
+            button_importCollection.Name = "button_importCollection";
+            button_importCollection.Size = new System.Drawing.Size(180, 22);
+            button_importCollection.Text = "Stamp Collection...";
+            button_importCollection.Click += button_importCollection_Click;
+            //
+            // button_importStamp
+            //
+            button_importStamp.Name = "button_importStamp";
+            button_importStamp.Size = new System.Drawing.Size(180, 22);
+            button_importStamp.Text = "Stamp...";
+            button_importStamp.Click += button_importStamp_Click;
+            //
+            // statusButton_export
+            //
+            statusButton_export.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            statusButton_export.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { button_exportCollection, button_exportStamp });
+            statusButton_export.Name = "statusButton_export";
+            statusButton_export.Size = new System.Drawing.Size(53, 20);
+            statusButton_export.Text = "Export";
+            statusButton_export.DropDownOpening += statusButton_export_DropDownOpening;
+            //
+            // button_exportCollection
+            //
+            button_exportCollection.Name = "button_exportCollection";
+            button_exportCollection.Size = new System.Drawing.Size(180, 22);
+            button_exportCollection.Text = "Stamp Collection...";
+            button_exportCollection.Click += button_exportCollection_Click;
+            //
+            // button_exportStamp
+            //
+            button_exportStamp.Name = "button_exportStamp";
+            button_exportStamp.Size = new System.Drawing.Size(180, 22);
+            button_exportStamp.Text = "Selected Stamp...";
+            button_exportStamp.Click += button_exportStamp_Click;
             //
             // button_apply
             //
@@ -701,7 +747,7 @@ namespace mage
             ClientSize = new System.Drawing.Size(984, 611);
             Controls.Add(splitContainer_main);
             KeyPreview = true;
-            MinimumSize = new System.Drawing.Size(720, 480);
+            MinimumSize = new System.Drawing.Size(800, 480);
             Name = "FormStampEditor";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "Stamp Editor";
@@ -787,12 +833,17 @@ namespace mage
         private System.Windows.Forms.StatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel statusLabel_changes;
         private System.Windows.Forms.ToolStripStatusLabel statusLabel_size;
-        private System.Windows.Forms.ToolStripStatusLabel statusLabel_spring;
         private System.Windows.Forms.ToolStripDropDownButton button_apply;
         private System.Windows.Forms.GroupBox groupBox_stamps;
         private mage.Controls.StampList stampList;
         private System.Windows.Forms.TableLayoutPanel panel_listButtons;
         private System.Windows.Forms.Button button_delete;
         private System.Windows.Forms.Button button_add;
+        private System.Windows.Forms.ToolStripDropDownButton statusButton_import;
+        private System.Windows.Forms.ToolStripMenuItem button_importCollection;
+        private System.Windows.Forms.ToolStripMenuItem button_importStamp;
+        private System.Windows.Forms.ToolStripDropDownButton statusButton_export;
+        private System.Windows.Forms.ToolStripMenuItem button_exportCollection;
+        private System.Windows.Forms.ToolStripMenuItem button_exportStamp;
     }
 }

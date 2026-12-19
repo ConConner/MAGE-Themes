@@ -82,17 +82,6 @@ public static class StampManager
 
     #region serialization
 
-    private class StampDto
-    {
-        [JsonPropertyName("w")] public int Width { get; set; }
-        [JsonPropertyName("h")] public int Height { get; set; }
-        // one value per block, row by row
-        [JsonPropertyName("bg0")] public ushort[] BG0 { get; set; } = Array.Empty<ushort>();
-        [JsonPropertyName("bg1")] public ushort[] BG1 { get; set; } = Array.Empty<ushort>();
-        [JsonPropertyName("bg2")] public ushort[] BG2 { get; set; } = Array.Empty<ushort>();
-        [JsonPropertyName("clp")] public ushort[] CLP { get; set; } = Array.Empty<ushort>();
-    }
-
     private class CollectionDto
     {
         [JsonPropertyName("tileset")] public byte Tileset { get; set; }
@@ -108,32 +97,7 @@ public static class StampManager
         foreach (StampCollection c in collections.Values.OrderBy(c => c.TilesetID))
         {
             CollectionDto dto = new() { Tileset = c.TilesetID };
-            foreach (Stamp s in c.Stamps)
-            {
-                int n = s.Width * s.Height;
-                StampDto sd = new()
-                {
-                    Width = s.Width,
-                    Height = s.Height,
-                    BG0 = new ushort[n],
-                    BG1 = new ushort[n],
-                    BG2 = new ushort[n],
-                    CLP = new ushort[n],
-                };
-                for (int y = 0; y < s.Height; y++)
-                {
-                    for (int x = 0; x < s.Width; x++)
-                    {
-                        Block b = s.Blocks[x, y];
-                        int i = y * s.Width + x;
-                        sd.BG0[i] = b.BG0;
-                        sd.BG1[i] = b.BG1;
-                        sd.BG2[i] = b.BG2;
-                        sd.CLP[i] = b.CLP;
-                    }
-                }
-                dto.Stamps.Add(sd);
-            }
+            foreach (Stamp s in c.Stamps) dto.Stamps.Add(StampDto.From<StampDto>(s));
             if (dto.Stamps.Count > 0) list.Add(dto);
         }
         return JsonSerializer.Serialize(list);
@@ -153,20 +117,8 @@ public static class StampManager
             StampCollection c = new(dto.Tileset);
             foreach (StampDto sd in dto.Stamps)
             {
-                int n = sd.Width * sd.Height;
-                if (sd.Width < 0 || sd.Height < 0 || sd.BG0.Length < n || sd.BG1.Length < n
-                    || sd.BG2.Length < n || sd.CLP.Length < n) continue;
-
-                Block[,] blocks = new Block[sd.Width, sd.Height];
-                for (int y = 0; y < sd.Height; y++)
-                {
-                    for (int x = 0; x < sd.Width; x++)
-                    {
-                        int i = y * sd.Width + x;
-                        blocks[x, y] = new Block { BG0 = sd.BG0[i], BG1 = sd.BG1[i], BG2 = sd.BG2[i], CLP = sd.CLP[i] };
-                    }
-                }
-                c.Stamps.Add(new Stamp(blocks));
+                Stamp? stamp = sd.ToStamp();
+                if (stamp != null) c.Stamps.Add(stamp);
             }
             collections[c.TilesetID] = c;
         }
