@@ -44,6 +44,34 @@ namespace mage
             GetData(bs);
         }
 
+        /// <summary>Largest decompressed size accepted as compressed graphics (0x10000 = all of BG VRAM).</summary>
+        public const int MaxCompressedSize = 0x10000;
+
+        /// <summary>
+        /// Loads LZ77 compressed graphics at <paramref name="offset"/>, or returns null if the data there isn't valid compressed graphics.
+        /// Besides decoding without errors (back references and reads stay in bounds), the decompressed size
+        /// must be a whole number of tiles and at most <see cref="MaxCompressedSize"/>.
+        /// Uncompressed data can still pass this by chance, so treat the result as a guess.
+        /// </summary>
+        public static GFX TryLoadCompressed(ByteStream bs, int offset, int width = 32)
+        {
+            if (offset < 0 || offset + 4 > bs.Length) return null;
+            if (bs.Read8(offset) != 0x10) return null;
+
+            int size = (int)((uint)bs.Read32(offset) >> 8);
+            if (size == 0 || size % 0x20 != 0 || size > MaxCompressedSize) return null;
+
+            try
+            {
+                GFX gfx = new GFX(bs, offset, width);
+                return gfx.origLen == 0 ? null : gfx;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         // constructor (blank)
         public GFX(byte[] data, int width)
         {
