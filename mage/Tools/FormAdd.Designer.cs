@@ -40,59 +40,70 @@
             radioButton_bgLZ77 = new System.Windows.Forms.RadioButton();
             radioButton_bgRLE = new System.Windows.Forms.RadioButton();
             tabPage_roomSprites = new System.Windows.Forms.TabPage();
-            label_enemySpriteset = new System.Windows.Forms.Label();
+            groupBox_enemyOptions = new System.Windows.Forms.GroupBox();
             radioButton_enemyBlank = new System.Windows.Forms.RadioButton();
             radioButton_enemyCopy = new System.Windows.Forms.RadioButton();
             textBox_enemyOffset = new mage.Theming.CustomControls.FlatTextBox();
+            groupBox_enemySelect = new System.Windows.Forms.GroupBox();
             comboBox_enemySet = new mage.Theming.CustomControls.FlatComboBox();
             tabPage_room = new System.Windows.Forms.TabPage();
-            chb_screens = new System.Windows.Forms.CheckBox();
-            label_roomArea = new System.Windows.Forms.Label();
-            label_roomHeight = new System.Windows.Forms.Label();
-            label_roomWidth = new System.Windows.Forms.Label();
-            comboBox_roomCopyRoom = new mage.Theming.CustomControls.FlatComboBox();
-            textBox_roomHeight = new mage.Theming.CustomControls.FlatTextBox();
-            textBox_roomWidth = new mage.Theming.CustomControls.FlatTextBox();
-            comboBox_roomCopyArea = new mage.Theming.CustomControls.FlatComboBox();
-            comboBox_roomArea = new mage.Theming.CustomControls.FlatComboBox();
+            groupBox_roomOptions = new System.Windows.Forms.GroupBox();
             radioButton_roomBlank = new System.Windows.Forms.RadioButton();
+            label_roomWidth = new System.Windows.Forms.Label();
+            textBox_roomWidth = new mage.Theming.CustomControls.FlatTextBox();
+            label_roomHeight = new System.Windows.Forms.Label();
+            textBox_roomHeight = new mage.Theming.CustomControls.FlatTextBox();
+            chb_screens = new System.Windows.Forms.CheckBox();
             radioButton_roomCopy = new System.Windows.Forms.RadioButton();
+            comboBox_roomCopyArea = new mage.Theming.CustomControls.FlatComboBox();
+            comboBox_roomCopyRoom = new mage.Theming.CustomControls.FlatComboBox();
+            groupBox_roomSelect = new System.Windows.Forms.GroupBox();
+            comboBox_roomArea = new mage.Theming.CustomControls.FlatComboBox();
             tabPage_tileset = new System.Windows.Forms.TabPage();
-            comboBox_tileset = new mage.Theming.CustomControls.FlatComboBox();
+            groupBox_tilesetOptions = new System.Windows.Forms.GroupBox();
             radioButton_tilesetBlank = new System.Windows.Forms.RadioButton();
             radioButton_tilesetCopy = new System.Windows.Forms.RadioButton();
+            comboBox_tileset = new mage.Theming.CustomControls.FlatComboBox();
             tabPage_spriteset = new System.Windows.Forms.TabPage();
-            comboBox_spriteset = new mage.Theming.CustomControls.FlatComboBox();
+            groupBox_spritesetOptions = new System.Windows.Forms.GroupBox();
             radioButton_spritesetBlank = new System.Windows.Forms.RadioButton();
             radioButton_spritesetCopy = new System.Windows.Forms.RadioButton();
+            comboBox_spriteset = new mage.Theming.CustomControls.FlatComboBox();
             tabPage_anim = new System.Windows.Forms.TabPage();
             groupBox_animOptions = new System.Windows.Forms.GroupBox();
-            comboBox_animNum = new mage.Theming.CustomControls.FlatComboBox();
             radioButton_animBlank = new System.Windows.Forms.RadioButton();
             radioButton_animCopy = new System.Windows.Forms.RadioButton();
+            comboBox_animNum = new mage.Theming.CustomControls.FlatComboBox();
+            label_animationStates = new System.Windows.Forms.Label();
+            textBox_animationState = new mage.Theming.CustomControls.FlatTextBox();
             groupBox_animSelect = new System.Windows.Forms.GroupBox();
             radioButton_animTileset = new System.Windows.Forms.RadioButton();
             radioButton_animGfx = new System.Windows.Forms.RadioButton();
             radioButton_animPalette = new System.Windows.Forms.RadioButton();
             button_add = new System.Windows.Forms.Button();
             button_close = new System.Windows.Forms.Button();
-            textBox_animationState = new mage.Theming.CustomControls.FlatTextBox();
-            label_animationStates = new System.Windows.Forms.Label();
             tabControl.SuspendLayout();
             tabPage_bg.SuspendLayout();
             groupBox_bgOptions.SuspendLayout();
             groupBox_bgSelect.SuspendLayout();
             tabPage_roomSprites.SuspendLayout();
+            groupBox_enemyOptions.SuspendLayout();
+            groupBox_enemySelect.SuspendLayout();
             tabPage_room.SuspendLayout();
+            groupBox_roomOptions.SuspendLayout();
+            groupBox_roomSelect.SuspendLayout();
             tabPage_tileset.SuspendLayout();
+            groupBox_tilesetOptions.SuspendLayout();
             tabPage_spriteset.SuspendLayout();
+            groupBox_spritesetOptions.SuspendLayout();
             tabPage_anim.SuspendLayout();
             groupBox_animOptions.SuspendLayout();
             groupBox_animSelect.SuspendLayout();
             SuspendLayout();
-            // 
+            //
             // tabControl
-            // 
+            //
+            tabControl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             tabControl.BorderColor = System.Drawing.Color.Empty;
             tabControl.Controls.Add(tabPage_bg);
             tabControl.Controls.Add(tabPage_roomSprites);
@@ -104,67 +115,69 @@
             tabControl.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabControl.Name = "tabControl";
             tabControl.SelectedIndex = 0;
-            tabControl.Size = new System.Drawing.Size(286, 171);
+            tabControl.Size = new System.Drawing.Size(286, 206);
             tabControl.TabIndex = 0;
             tabControl.SelectedIndexChanged += tabControl_SelectedIndexChanged;
-            // 
+            //
             // tabPage_bg
-            // 
+            //
             tabPage_bg.Controls.Add(groupBox_bgOptions);
             tabPage_bg.Controls.Add(groupBox_bgSelect);
             tabPage_bg.Location = new System.Drawing.Point(4, 25);
             tabPage_bg.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_bg.Name = "tabPage_bg";
-            tabPage_bg.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_bg.Size = new System.Drawing.Size(278, 142);
+            tabPage_bg.Padding = new System.Windows.Forms.Padding(7);
+            tabPage_bg.Size = new System.Drawing.Size(278, 177);
             tabPage_bg.TabIndex = 0;
             tabPage_bg.Text = "Background";
-            // 
+            //
             // groupBox_bgOptions
-            // 
+            //
             groupBox_bgOptions.Controls.Add(radioButton_bgBlank);
             groupBox_bgOptions.Controls.Add(radioButton_bgCopy);
             groupBox_bgOptions.Controls.Add(textBox_bgOffset);
-            groupBox_bgOptions.Location = new System.Drawing.Point(121, 7);
+            groupBox_bgOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_bgOptions.Location = new System.Drawing.Point(7, 57);
             groupBox_bgOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             groupBox_bgOptions.Name = "groupBox_bgOptions";
             groupBox_bgOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            groupBox_bgOptions.Size = new System.Drawing.Size(148, 106);
-            groupBox_bgOptions.TabIndex = 9;
+            groupBox_bgOptions.Size = new System.Drawing.Size(264, 113);
+            groupBox_bgOptions.TabIndex = 1;
             groupBox_bgOptions.TabStop = false;
             groupBox_bgOptions.Text = "Options";
-            // 
+            //
             // radioButton_bgBlank
-            // 
+            //
             radioButton_bgBlank.AutoSize = true;
             radioButton_bgBlank.Location = new System.Drawing.Point(7, 22);
             radioButton_bgBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_bgBlank.Name = "radioButton_bgBlank";
             radioButton_bgBlank.Size = new System.Drawing.Size(54, 19);
-            radioButton_bgBlank.TabIndex = 2;
+            radioButton_bgBlank.TabIndex = 0;
             radioButton_bgBlank.Text = "Blank";
             radioButton_bgBlank.UseVisualStyleBackColor = true;
             radioButton_bgBlank.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // radioButton_bgCopy
-            // 
+            //
             radioButton_bgCopy.AutoSize = true;
             radioButton_bgCopy.Location = new System.Drawing.Point(7, 51);
             radioButton_bgCopy.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_bgCopy.Name = "radioButton_bgCopy";
             radioButton_bgCopy.Size = new System.Drawing.Size(53, 19);
-            radioButton_bgCopy.TabIndex = 3;
+            radioButton_bgCopy.TabIndex = 1;
             radioButton_bgCopy.Text = "Copy";
             radioButton_bgCopy.UseVisualStyleBackColor = true;
             radioButton_bgCopy.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // textBox_bgOffset
-            // 
+            //
+            textBox_bgOffset.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             textBox_bgOffset.BorderColor = System.Drawing.Color.Black;
             textBox_bgOffset.DisplayBorder = true;
             textBox_bgOffset.HexSanitized = false;
             textBox_bgOffset.HexSanitizedMaxValue = -1;
-            textBox_bgOffset.Location = new System.Drawing.Point(71, 50);
+            textBox_bgOffset.Location = new System.Drawing.Point(70, 50);
             textBox_bgOffset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_bgOffset.MaxLength = 32767;
             textBox_bgOffset.Multiline = false;
@@ -175,119 +188,123 @@
             textBox_bgOffset.ReadOnly = false;
             textBox_bgOffset.ScrollBars = System.Windows.Forms.ScrollBars.None;
             textBox_bgOffset.SelectionStart = 0;
-            textBox_bgOffset.Size = new System.Drawing.Size(70, 23);
-            textBox_bgOffset.TabIndex = 5;
+            textBox_bgOffset.Size = new System.Drawing.Size(93, 23);
+            textBox_bgOffset.TabIndex = 2;
             textBox_bgOffset.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_bgOffset.ValueBox = false;
             textBox_bgOffset.WordWrap = true;
-            // 
+            //
             // groupBox_bgSelect
-            // 
+            //
             groupBox_bgSelect.Controls.Add(comboBox_bg);
-            groupBox_bgSelect.Controls.Add(radioButton_bgLZ77);
             groupBox_bgSelect.Controls.Add(radioButton_bgRLE);
+            groupBox_bgSelect.Controls.Add(radioButton_bgLZ77);
+            groupBox_bgSelect.Dock = System.Windows.Forms.DockStyle.Top;
             groupBox_bgSelect.Location = new System.Drawing.Point(7, 7);
             groupBox_bgSelect.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             groupBox_bgSelect.Name = "groupBox_bgSelect";
             groupBox_bgSelect.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            groupBox_bgSelect.Size = new System.Drawing.Size(107, 106);
-            groupBox_bgSelect.TabIndex = 8;
+            groupBox_bgSelect.Size = new System.Drawing.Size(264, 50);
+            groupBox_bgSelect.TabIndex = 0;
             groupBox_bgSelect.TabStop = false;
             groupBox_bgSelect.Text = "Select";
-            // 
+            //
             // comboBox_bg
-            // 
+            //
             comboBox_bg.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_bg.FormattingEnabled = true;
             comboBox_bg.Items.AddRange(new object[] { "BG 0", "BG 1", "BG 2", "BG 3", "Clipdata" });
-            comboBox_bg.Location = new System.Drawing.Point(7, 22);
+            comboBox_bg.Location = new System.Drawing.Point(7, 20);
             comboBox_bg.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             comboBox_bg.Name = "comboBox_bg";
             comboBox_bg.Size = new System.Drawing.Size(93, 23);
             comboBox_bg.TabIndex = 0;
             comboBox_bg.SelectedIndexChanged += comboBox_bg_SelectedIndexChanged;
-            // 
-            // radioButton_bgLZ77
-            // 
-            radioButton_bgLZ77.AutoSize = true;
-            radioButton_bgLZ77.Location = new System.Drawing.Point(7, 80);
-            radioButton_bgLZ77.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            radioButton_bgLZ77.Name = "radioButton_bgLZ77";
-            radioButton_bgLZ77.Size = new System.Drawing.Size(50, 19);
-            radioButton_bgLZ77.TabIndex = 7;
-            radioButton_bgLZ77.TabStop = true;
-            radioButton_bgLZ77.Text = "LZ77";
-            radioButton_bgLZ77.UseVisualStyleBackColor = true;
-            // 
+            //
             // radioButton_bgRLE
-            // 
+            //
             radioButton_bgRLE.AutoSize = true;
-            radioButton_bgRLE.Location = new System.Drawing.Point(7, 53);
+            radioButton_bgRLE.Location = new System.Drawing.Point(115, 22);
             radioButton_bgRLE.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_bgRLE.Name = "radioButton_bgRLE";
             radioButton_bgRLE.Size = new System.Drawing.Size(44, 19);
-            radioButton_bgRLE.TabIndex = 6;
+            radioButton_bgRLE.TabIndex = 1;
             radioButton_bgRLE.TabStop = true;
             radioButton_bgRLE.Text = "RLE";
             radioButton_bgRLE.UseVisualStyleBackColor = true;
-            // 
+            //
+            // radioButton_bgLZ77
+            //
+            radioButton_bgLZ77.AutoSize = true;
+            radioButton_bgLZ77.Location = new System.Drawing.Point(170, 22);
+            radioButton_bgLZ77.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButton_bgLZ77.Name = "radioButton_bgLZ77";
+            radioButton_bgLZ77.Size = new System.Drawing.Size(50, 19);
+            radioButton_bgLZ77.TabIndex = 2;
+            radioButton_bgLZ77.TabStop = true;
+            radioButton_bgLZ77.Text = "LZ77";
+            radioButton_bgLZ77.UseVisualStyleBackColor = true;
+            //
             // tabPage_roomSprites
-            // 
+            //
             tabPage_roomSprites.BackColor = System.Drawing.SystemColors.Control;
-            tabPage_roomSprites.Controls.Add(label_enemySpriteset);
-            tabPage_roomSprites.Controls.Add(radioButton_enemyBlank);
-            tabPage_roomSprites.Controls.Add(radioButton_enemyCopy);
-            tabPage_roomSprites.Controls.Add(textBox_enemyOffset);
-            tabPage_roomSprites.Controls.Add(comboBox_enemySet);
+            tabPage_roomSprites.Controls.Add(groupBox_enemyOptions);
+            tabPage_roomSprites.Controls.Add(groupBox_enemySelect);
             tabPage_roomSprites.Location = new System.Drawing.Point(4, 25);
             tabPage_roomSprites.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_roomSprites.Name = "tabPage_roomSprites";
-            tabPage_roomSprites.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_roomSprites.Size = new System.Drawing.Size(192, 71);
+            tabPage_roomSprites.Padding = new System.Windows.Forms.Padding(7);
+            tabPage_roomSprites.Size = new System.Drawing.Size(278, 177);
             tabPage_roomSprites.TabIndex = 5;
             tabPage_roomSprites.Text = "Room Sprites";
-            // 
-            // label_enemySpriteset
-            // 
-            label_enemySpriteset.AutoSize = true;
-            label_enemySpriteset.Location = new System.Drawing.Point(7, 10);
-            label_enemySpriteset.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_enemySpriteset.Name = "label_enemySpriteset";
-            label_enemySpriteset.Size = new System.Drawing.Size(55, 15);
-            label_enemySpriteset.TabIndex = 9;
-            label_enemySpriteset.Text = "Spriteset:";
-            // 
+            //
+            // groupBox_enemyOptions
+            //
+            groupBox_enemyOptions.Controls.Add(radioButton_enemyBlank);
+            groupBox_enemyOptions.Controls.Add(radioButton_enemyCopy);
+            groupBox_enemyOptions.Controls.Add(textBox_enemyOffset);
+            groupBox_enemyOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_enemyOptions.Location = new System.Drawing.Point(7, 57);
+            groupBox_enemyOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_enemyOptions.Name = "groupBox_enemyOptions";
+            groupBox_enemyOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_enemyOptions.Size = new System.Drawing.Size(264, 113);
+            groupBox_enemyOptions.TabIndex = 1;
+            groupBox_enemyOptions.TabStop = false;
+            groupBox_enemyOptions.Text = "Options";
+            //
             // radioButton_enemyBlank
-            // 
+            //
             radioButton_enemyBlank.AutoSize = true;
-            radioButton_enemyBlank.Location = new System.Drawing.Point(7, 39);
+            radioButton_enemyBlank.Location = new System.Drawing.Point(7, 22);
             radioButton_enemyBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_enemyBlank.Name = "radioButton_enemyBlank";
             radioButton_enemyBlank.Size = new System.Drawing.Size(54, 19);
-            radioButton_enemyBlank.TabIndex = 6;
+            radioButton_enemyBlank.TabIndex = 0;
             radioButton_enemyBlank.Text = "Blank";
             radioButton_enemyBlank.UseVisualStyleBackColor = true;
             radioButton_enemyBlank.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // radioButton_enemyCopy
-            // 
+            //
             radioButton_enemyCopy.AutoSize = true;
-            radioButton_enemyCopy.Location = new System.Drawing.Point(7, 69);
+            radioButton_enemyCopy.Location = new System.Drawing.Point(7, 51);
             radioButton_enemyCopy.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_enemyCopy.Name = "radioButton_enemyCopy";
             radioButton_enemyCopy.Size = new System.Drawing.Size(53, 19);
-            radioButton_enemyCopy.TabIndex = 7;
+            radioButton_enemyCopy.TabIndex = 1;
             radioButton_enemyCopy.Text = "Copy";
             radioButton_enemyCopy.UseVisualStyleBackColor = true;
             radioButton_enemyCopy.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // textBox_enemyOffset
-            // 
+            //
+            textBox_enemyOffset.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             textBox_enemyOffset.BorderColor = System.Drawing.Color.Black;
             textBox_enemyOffset.DisplayBorder = true;
             textBox_enemyOffset.HexSanitized = false;
             textBox_enemyOffset.HexSanitizedMaxValue = -1;
-            textBox_enemyOffset.Location = new System.Drawing.Point(71, 68);
+            textBox_enemyOffset.Location = new System.Drawing.Point(70, 50);
             textBox_enemyOffset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_enemyOffset.MaxLength = 32767;
             textBox_enemyOffset.Multiline = false;
@@ -298,127 +315,99 @@
             textBox_enemyOffset.ReadOnly = false;
             textBox_enemyOffset.ScrollBars = System.Windows.Forms.ScrollBars.None;
             textBox_enemyOffset.SelectionStart = 0;
-            textBox_enemyOffset.Size = new System.Drawing.Size(70, 23);
-            textBox_enemyOffset.TabIndex = 8;
+            textBox_enemyOffset.Size = new System.Drawing.Size(93, 23);
+            textBox_enemyOffset.TabIndex = 2;
             textBox_enemyOffset.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_enemyOffset.ValueBox = false;
             textBox_enemyOffset.WordWrap = true;
-            // 
+            //
+            // groupBox_enemySelect
+            //
+            groupBox_enemySelect.Controls.Add(comboBox_enemySet);
+            groupBox_enemySelect.Dock = System.Windows.Forms.DockStyle.Top;
+            groupBox_enemySelect.Location = new System.Drawing.Point(7, 7);
+            groupBox_enemySelect.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_enemySelect.Name = "groupBox_enemySelect";
+            groupBox_enemySelect.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_enemySelect.Size = new System.Drawing.Size(264, 50);
+            groupBox_enemySelect.TabIndex = 0;
+            groupBox_enemySelect.TabStop = false;
+            groupBox_enemySelect.Text = "Spriteset";
+            //
             // comboBox_enemySet
-            // 
+            //
             comboBox_enemySet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_enemySet.FormattingEnabled = true;
             comboBox_enemySet.Items.AddRange(new object[] { "Default", "First", "Second" });
-            comboBox_enemySet.Location = new System.Drawing.Point(74, 7);
+            comboBox_enemySet.Location = new System.Drawing.Point(7, 20);
             comboBox_enemySet.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             comboBox_enemySet.Name = "comboBox_enemySet";
-            comboBox_enemySet.Size = new System.Drawing.Size(81, 23);
+            comboBox_enemySet.Size = new System.Drawing.Size(93, 23);
             comboBox_enemySet.TabIndex = 0;
-            // 
+            //
             // tabPage_room
-            // 
+            //
             tabPage_room.BackColor = System.Drawing.SystemColors.Control;
-            tabPage_room.Controls.Add(chb_screens);
-            tabPage_room.Controls.Add(label_roomArea);
-            tabPage_room.Controls.Add(label_roomHeight);
-            tabPage_room.Controls.Add(label_roomWidth);
-            tabPage_room.Controls.Add(comboBox_roomCopyRoom);
-            tabPage_room.Controls.Add(textBox_roomHeight);
-            tabPage_room.Controls.Add(textBox_roomWidth);
-            tabPage_room.Controls.Add(comboBox_roomCopyArea);
-            tabPage_room.Controls.Add(comboBox_roomArea);
-            tabPage_room.Controls.Add(radioButton_roomBlank);
-            tabPage_room.Controls.Add(radioButton_roomCopy);
+            tabPage_room.Controls.Add(groupBox_roomOptions);
+            tabPage_room.Controls.Add(groupBox_roomSelect);
             tabPage_room.Location = new System.Drawing.Point(4, 25);
             tabPage_room.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_room.Name = "tabPage_room";
-            tabPage_room.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_room.Size = new System.Drawing.Size(192, 71);
+            tabPage_room.Padding = new System.Windows.Forms.Padding(7);
+            tabPage_room.Size = new System.Drawing.Size(278, 177);
             tabPage_room.TabIndex = 1;
             tabPage_room.Text = "Room";
-            // 
-            // chb_screens
-            // 
-            chb_screens.AutoSize = true;
-            chb_screens.Checked = true;
-            chb_screens.CheckState = System.Windows.Forms.CheckState.Checked;
-            chb_screens.Location = new System.Drawing.Point(78, 71);
-            chb_screens.Name = "chb_screens";
-            chb_screens.Size = new System.Drawing.Size(80, 19);
-            chb_screens.TabIndex = 18;
-            chb_screens.Text = "as Screens";
-            chb_screens.UseVisualStyleBackColor = true;
-            // 
-            // label_roomArea
-            // 
-            label_roomArea.AutoSize = true;
-            label_roomArea.Location = new System.Drawing.Point(7, 10);
-            label_roomArea.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_roomArea.Name = "label_roomArea";
-            label_roomArea.Size = new System.Drawing.Size(34, 15);
-            label_roomArea.TabIndex = 17;
-            label_roomArea.Text = "Area:";
-            // 
-            // label_roomHeight
-            // 
-            label_roomHeight.AutoSize = true;
-            label_roomHeight.Location = new System.Drawing.Point(177, 42);
-            label_roomHeight.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_roomHeight.Name = "label_roomHeight";
-            label_roomHeight.Size = new System.Drawing.Size(46, 15);
-            label_roomHeight.TabIndex = 16;
-            label_roomHeight.Text = "Height:";
-            // 
+            //
+            // groupBox_roomOptions
+            //
+            groupBox_roomOptions.Controls.Add(radioButton_roomBlank);
+            groupBox_roomOptions.Controls.Add(label_roomWidth);
+            groupBox_roomOptions.Controls.Add(textBox_roomWidth);
+            groupBox_roomOptions.Controls.Add(label_roomHeight);
+            groupBox_roomOptions.Controls.Add(textBox_roomHeight);
+            groupBox_roomOptions.Controls.Add(chb_screens);
+            groupBox_roomOptions.Controls.Add(radioButton_roomCopy);
+            groupBox_roomOptions.Controls.Add(comboBox_roomCopyArea);
+            groupBox_roomOptions.Controls.Add(comboBox_roomCopyRoom);
+            groupBox_roomOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_roomOptions.Location = new System.Drawing.Point(7, 57);
+            groupBox_roomOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_roomOptions.Name = "groupBox_roomOptions";
+            groupBox_roomOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_roomOptions.Size = new System.Drawing.Size(264, 113);
+            groupBox_roomOptions.TabIndex = 1;
+            groupBox_roomOptions.TabStop = false;
+            groupBox_roomOptions.Text = "Options";
+            //
+            // radioButton_roomBlank
+            //
+            radioButton_roomBlank.AutoSize = true;
+            radioButton_roomBlank.Location = new System.Drawing.Point(7, 22);
+            radioButton_roomBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButton_roomBlank.Name = "radioButton_roomBlank";
+            radioButton_roomBlank.Size = new System.Drawing.Size(54, 19);
+            radioButton_roomBlank.TabIndex = 0;
+            radioButton_roomBlank.Text = "Blank";
+            radioButton_roomBlank.UseVisualStyleBackColor = true;
+            radioButton_roomBlank.CheckedChanged += radioButton_option_CheckedChanged;
+            //
             // label_roomWidth
-            // 
+            //
             label_roomWidth.AutoSize = true;
-            label_roomWidth.Location = new System.Drawing.Point(75, 42);
+            label_roomWidth.Location = new System.Drawing.Point(70, 24);
             label_roomWidth.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label_roomWidth.Name = "label_roomWidth";
             label_roomWidth.Size = new System.Drawing.Size(42, 15);
-            label_roomWidth.TabIndex = 15;
+            label_roomWidth.TabIndex = 1;
             label_roomWidth.Text = "Width:";
-            // 
-            // comboBox_roomCopyRoom
-            // 
-            comboBox_roomCopyRoom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_roomCopyRoom.FormattingEnabled = true;
-            comboBox_roomCopyRoom.Location = new System.Drawing.Point(178, 107);
-            comboBox_roomCopyRoom.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_roomCopyRoom.Name = "comboBox_roomCopyRoom";
-            comboBox_roomCopyRoom.Size = new System.Drawing.Size(52, 23);
-            comboBox_roomCopyRoom.TabIndex = 14;
-            // 
-            // textBox_roomHeight
-            // 
-            textBox_roomHeight.BorderColor = System.Drawing.Color.Black;
-            textBox_roomHeight.DisplayBorder = true;
-            textBox_roomHeight.HexSanitized = false;
-            textBox_roomHeight.HexSanitizedMaxValue = -1;
-            textBox_roomHeight.Location = new System.Drawing.Point(230, 38);
-            textBox_roomHeight.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox_roomHeight.MaxLength = 32767;
-            textBox_roomHeight.Multiline = false;
-            textBox_roomHeight.Name = "textBox_roomHeight";
-            textBox_roomHeight.OnTextChanged = null;
-            textBox_roomHeight.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
-            textBox_roomHeight.PlaceholderText = "";
-            textBox_roomHeight.ReadOnly = false;
-            textBox_roomHeight.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_roomHeight.SelectionStart = 0;
-            textBox_roomHeight.Size = new System.Drawing.Size(35, 23);
-            textBox_roomHeight.TabIndex = 13;
-            textBox_roomHeight.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_roomHeight.ValueBox = false;
-            textBox_roomHeight.WordWrap = true;
-            // 
+            //
             // textBox_roomWidth
-            // 
+            //
             textBox_roomWidth.BorderColor = System.Drawing.Color.Black;
             textBox_roomWidth.DisplayBorder = true;
             textBox_roomWidth.HexSanitized = false;
             textBox_roomWidth.HexSanitizedMaxValue = -1;
-            textBox_roomWidth.Location = new System.Drawing.Point(124, 38);
+            textBox_roomWidth.Location = new System.Drawing.Point(115, 20);
             textBox_roomWidth.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             textBox_roomWidth.MaxLength = 32767;
             textBox_roomWidth.Multiline = false;
@@ -430,231 +419,352 @@
             textBox_roomWidth.ScrollBars = System.Windows.Forms.ScrollBars.None;
             textBox_roomWidth.SelectionStart = 0;
             textBox_roomWidth.Size = new System.Drawing.Size(35, 23);
-            textBox_roomWidth.TabIndex = 12;
+            textBox_roomWidth.TabIndex = 2;
             textBox_roomWidth.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_roomWidth.ValueBox = false;
             textBox_roomWidth.WordWrap = true;
-            // 
-            // comboBox_roomCopyArea
-            // 
-            comboBox_roomCopyArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_roomCopyArea.FormattingEnabled = true;
-            comboBox_roomCopyArea.Location = new System.Drawing.Point(78, 107);
-            comboBox_roomCopyArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_roomCopyArea.Name = "comboBox_roomCopyArea";
-            comboBox_roomCopyArea.Size = new System.Drawing.Size(93, 23);
-            comboBox_roomCopyArea.TabIndex = 11;
-            comboBox_roomCopyArea.SelectedIndexChanged += comboBox_roomCopyArea_SelectedIndexChanged;
-            // 
-            // comboBox_roomArea
-            // 
-            comboBox_roomArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_roomArea.FormattingEnabled = true;
-            comboBox_roomArea.Location = new System.Drawing.Point(51, 7);
-            comboBox_roomArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_roomArea.Name = "comboBox_roomArea";
-            comboBox_roomArea.Size = new System.Drawing.Size(93, 23);
-            comboBox_roomArea.TabIndex = 10;
-            // 
-            // radioButton_roomBlank
-            // 
-            radioButton_roomBlank.AutoSize = true;
-            radioButton_roomBlank.Location = new System.Drawing.Point(7, 39);
-            radioButton_roomBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            radioButton_roomBlank.Name = "radioButton_roomBlank";
-            radioButton_roomBlank.Size = new System.Drawing.Size(54, 19);
-            radioButton_roomBlank.TabIndex = 8;
-            radioButton_roomBlank.Text = "Blank";
-            radioButton_roomBlank.UseVisualStyleBackColor = true;
-            radioButton_roomBlank.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
+            // label_roomHeight
+            //
+            label_roomHeight.AutoSize = true;
+            label_roomHeight.Location = new System.Drawing.Point(158, 24);
+            label_roomHeight.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_roomHeight.Name = "label_roomHeight";
+            label_roomHeight.Size = new System.Drawing.Size(46, 15);
+            label_roomHeight.TabIndex = 3;
+            label_roomHeight.Text = "Height:";
+            //
+            // textBox_roomHeight
+            //
+            textBox_roomHeight.BorderColor = System.Drawing.Color.Black;
+            textBox_roomHeight.DisplayBorder = true;
+            textBox_roomHeight.HexSanitized = false;
+            textBox_roomHeight.HexSanitizedMaxValue = -1;
+            textBox_roomHeight.Location = new System.Drawing.Point(210, 20);
+            textBox_roomHeight.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBox_roomHeight.MaxLength = 32767;
+            textBox_roomHeight.Multiline = false;
+            textBox_roomHeight.Name = "textBox_roomHeight";
+            textBox_roomHeight.OnTextChanged = null;
+            textBox_roomHeight.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
+            textBox_roomHeight.PlaceholderText = "";
+            textBox_roomHeight.ReadOnly = false;
+            textBox_roomHeight.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_roomHeight.SelectionStart = 0;
+            textBox_roomHeight.Size = new System.Drawing.Size(35, 23);
+            textBox_roomHeight.TabIndex = 4;
+            textBox_roomHeight.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_roomHeight.ValueBox = false;
+            textBox_roomHeight.WordWrap = true;
+            //
+            // chb_screens
+            //
+            chb_screens.AutoSize = true;
+            chb_screens.Checked = true;
+            chb_screens.CheckState = System.Windows.Forms.CheckState.Checked;
+            chb_screens.Location = new System.Drawing.Point(70, 49);
+            chb_screens.Name = "chb_screens";
+            chb_screens.Size = new System.Drawing.Size(80, 19);
+            chb_screens.TabIndex = 5;
+            chb_screens.Text = "as Screens";
+            chb_screens.UseVisualStyleBackColor = true;
+            //
             // radioButton_roomCopy
-            // 
+            //
             radioButton_roomCopy.AutoSize = true;
-            radioButton_roomCopy.Location = new System.Drawing.Point(7, 108);
+            radioButton_roomCopy.Location = new System.Drawing.Point(7, 77);
             radioButton_roomCopy.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_roomCopy.Name = "radioButton_roomCopy";
             radioButton_roomCopy.Size = new System.Drawing.Size(53, 19);
-            radioButton_roomCopy.TabIndex = 9;
+            radioButton_roomCopy.TabIndex = 6;
             radioButton_roomCopy.Text = "Copy";
             radioButton_roomCopy.UseVisualStyleBackColor = true;
             radioButton_roomCopy.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
+            // comboBox_roomCopyArea
+            //
+            comboBox_roomCopyArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_roomCopyArea.FormattingEnabled = true;
+            comboBox_roomCopyArea.Location = new System.Drawing.Point(70, 76);
+            comboBox_roomCopyArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_roomCopyArea.Name = "comboBox_roomCopyArea";
+            comboBox_roomCopyArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_roomCopyArea.TabIndex = 7;
+            comboBox_roomCopyArea.SelectedIndexChanged += comboBox_roomCopyArea_SelectedIndexChanged;
+            //
+            // comboBox_roomCopyRoom
+            //
+            comboBox_roomCopyRoom.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox_roomCopyRoom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_roomCopyRoom.FormattingEnabled = true;
+            comboBox_roomCopyRoom.Location = new System.Drawing.Point(170, 76);
+            comboBox_roomCopyRoom.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_roomCopyRoom.Name = "comboBox_roomCopyRoom";
+            comboBox_roomCopyRoom.Size = new System.Drawing.Size(52, 23);
+            comboBox_roomCopyRoom.TabIndex = 8;
+            //
+            // groupBox_roomSelect
+            //
+            groupBox_roomSelect.Controls.Add(comboBox_roomArea);
+            groupBox_roomSelect.Dock = System.Windows.Forms.DockStyle.Top;
+            groupBox_roomSelect.Location = new System.Drawing.Point(7, 7);
+            groupBox_roomSelect.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_roomSelect.Name = "groupBox_roomSelect";
+            groupBox_roomSelect.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_roomSelect.Size = new System.Drawing.Size(264, 50);
+            groupBox_roomSelect.TabIndex = 0;
+            groupBox_roomSelect.TabStop = false;
+            groupBox_roomSelect.Text = "Area";
+            //
+            // comboBox_roomArea
+            //
+            comboBox_roomArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_roomArea.FormattingEnabled = true;
+            comboBox_roomArea.Location = new System.Drawing.Point(7, 20);
+            comboBox_roomArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_roomArea.Name = "comboBox_roomArea";
+            comboBox_roomArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_roomArea.TabIndex = 0;
+            //
             // tabPage_tileset
-            // 
+            //
             tabPage_tileset.BackColor = System.Drawing.SystemColors.Control;
-            tabPage_tileset.Controls.Add(comboBox_tileset);
-            tabPage_tileset.Controls.Add(radioButton_tilesetBlank);
-            tabPage_tileset.Controls.Add(radioButton_tilesetCopy);
+            tabPage_tileset.Controls.Add(groupBox_tilesetOptions);
             tabPage_tileset.Location = new System.Drawing.Point(4, 25);
             tabPage_tileset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_tileset.Name = "tabPage_tileset";
-            tabPage_tileset.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_tileset.Size = new System.Drawing.Size(192, 71);
+            tabPage_tileset.Padding = new System.Windows.Forms.Padding(7);
+            tabPage_tileset.Size = new System.Drawing.Size(278, 177);
             tabPage_tileset.TabIndex = 2;
             tabPage_tileset.Text = "Tileset";
-            // 
-            // comboBox_tileset
-            // 
-            comboBox_tileset.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_tileset.FormattingEnabled = true;
-            comboBox_tileset.Location = new System.Drawing.Point(71, 33);
-            comboBox_tileset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_tileset.Name = "comboBox_tileset";
-            comboBox_tileset.Size = new System.Drawing.Size(58, 23);
-            comboBox_tileset.TabIndex = 11;
-            // 
+            //
+            // groupBox_tilesetOptions
+            //
+            groupBox_tilesetOptions.Controls.Add(radioButton_tilesetBlank);
+            groupBox_tilesetOptions.Controls.Add(radioButton_tilesetCopy);
+            groupBox_tilesetOptions.Controls.Add(comboBox_tileset);
+            groupBox_tilesetOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_tilesetOptions.Location = new System.Drawing.Point(7, 7);
+            groupBox_tilesetOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_tilesetOptions.Name = "groupBox_tilesetOptions";
+            groupBox_tilesetOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_tilesetOptions.Size = new System.Drawing.Size(264, 163);
+            groupBox_tilesetOptions.TabIndex = 0;
+            groupBox_tilesetOptions.TabStop = false;
+            groupBox_tilesetOptions.Text = "Options";
+            //
             // radioButton_tilesetBlank
-            // 
+            //
             radioButton_tilesetBlank.AutoSize = true;
-            radioButton_tilesetBlank.Location = new System.Drawing.Point(7, 7);
+            radioButton_tilesetBlank.Location = new System.Drawing.Point(7, 22);
             radioButton_tilesetBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_tilesetBlank.Name = "radioButton_tilesetBlank";
             radioButton_tilesetBlank.Size = new System.Drawing.Size(54, 19);
-            radioButton_tilesetBlank.TabIndex = 9;
+            radioButton_tilesetBlank.TabIndex = 0;
             radioButton_tilesetBlank.Text = "Blank";
             radioButton_tilesetBlank.UseVisualStyleBackColor = true;
             radioButton_tilesetBlank.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // radioButton_tilesetCopy
-            // 
+            //
             radioButton_tilesetCopy.AutoSize = true;
-            radioButton_tilesetCopy.Location = new System.Drawing.Point(7, 35);
+            radioButton_tilesetCopy.Location = new System.Drawing.Point(7, 51);
             radioButton_tilesetCopy.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_tilesetCopy.Name = "radioButton_tilesetCopy";
             radioButton_tilesetCopy.Size = new System.Drawing.Size(53, 19);
-            radioButton_tilesetCopy.TabIndex = 10;
+            radioButton_tilesetCopy.TabIndex = 1;
             radioButton_tilesetCopy.Text = "Copy";
             radioButton_tilesetCopy.UseVisualStyleBackColor = true;
             radioButton_tilesetCopy.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
+            // comboBox_tileset
+            //
+            comboBox_tileset.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox_tileset.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_tileset.FormattingEnabled = true;
+            comboBox_tileset.Location = new System.Drawing.Point(70, 50);
+            comboBox_tileset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_tileset.Name = "comboBox_tileset";
+            comboBox_tileset.Size = new System.Drawing.Size(93, 23);
+            comboBox_tileset.TabIndex = 2;
+            //
             // tabPage_spriteset
-            // 
+            //
             tabPage_spriteset.BackColor = System.Drawing.SystemColors.Control;
-            tabPage_spriteset.Controls.Add(comboBox_spriteset);
-            tabPage_spriteset.Controls.Add(radioButton_spritesetBlank);
-            tabPage_spriteset.Controls.Add(radioButton_spritesetCopy);
+            tabPage_spriteset.Controls.Add(groupBox_spritesetOptions);
             tabPage_spriteset.Location = new System.Drawing.Point(4, 25);
             tabPage_spriteset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_spriteset.Name = "tabPage_spriteset";
-            tabPage_spriteset.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_spriteset.Size = new System.Drawing.Size(192, 71);
+            tabPage_spriteset.Padding = new System.Windows.Forms.Padding(7);
+            tabPage_spriteset.Size = new System.Drawing.Size(278, 177);
             tabPage_spriteset.TabIndex = 3;
             tabPage_spriteset.Text = "Spriteset";
-            // 
-            // comboBox_spriteset
-            // 
-            comboBox_spriteset.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_spriteset.FormattingEnabled = true;
-            comboBox_spriteset.Location = new System.Drawing.Point(71, 33);
-            comboBox_spriteset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_spriteset.Name = "comboBox_spriteset";
-            comboBox_spriteset.Size = new System.Drawing.Size(58, 23);
-            comboBox_spriteset.TabIndex = 14;
-            // 
+            //
+            // groupBox_spritesetOptions
+            //
+            groupBox_spritesetOptions.Controls.Add(radioButton_spritesetBlank);
+            groupBox_spritesetOptions.Controls.Add(radioButton_spritesetCopy);
+            groupBox_spritesetOptions.Controls.Add(comboBox_spriteset);
+            groupBox_spritesetOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_spritesetOptions.Location = new System.Drawing.Point(7, 7);
+            groupBox_spritesetOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_spritesetOptions.Name = "groupBox_spritesetOptions";
+            groupBox_spritesetOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_spritesetOptions.Size = new System.Drawing.Size(264, 163);
+            groupBox_spritesetOptions.TabIndex = 0;
+            groupBox_spritesetOptions.TabStop = false;
+            groupBox_spritesetOptions.Text = "Options";
+            //
             // radioButton_spritesetBlank
-            // 
+            //
             radioButton_spritesetBlank.AutoSize = true;
-            radioButton_spritesetBlank.Location = new System.Drawing.Point(7, 7);
+            radioButton_spritesetBlank.Location = new System.Drawing.Point(7, 22);
             radioButton_spritesetBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_spritesetBlank.Name = "radioButton_spritesetBlank";
             radioButton_spritesetBlank.Size = new System.Drawing.Size(54, 19);
-            radioButton_spritesetBlank.TabIndex = 12;
+            radioButton_spritesetBlank.TabIndex = 0;
             radioButton_spritesetBlank.Text = "Blank";
             radioButton_spritesetBlank.UseVisualStyleBackColor = true;
             radioButton_spritesetBlank.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // radioButton_spritesetCopy
-            // 
+            //
             radioButton_spritesetCopy.AutoSize = true;
-            radioButton_spritesetCopy.Location = new System.Drawing.Point(7, 35);
+            radioButton_spritesetCopy.Location = new System.Drawing.Point(7, 51);
             radioButton_spritesetCopy.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_spritesetCopy.Name = "radioButton_spritesetCopy";
             radioButton_spritesetCopy.Size = new System.Drawing.Size(53, 19);
-            radioButton_spritesetCopy.TabIndex = 13;
+            radioButton_spritesetCopy.TabIndex = 1;
             radioButton_spritesetCopy.Text = "Copy";
             radioButton_spritesetCopy.UseVisualStyleBackColor = true;
             radioButton_spritesetCopy.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
+            // comboBox_spriteset
+            //
+            comboBox_spriteset.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox_spriteset.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_spriteset.FormattingEnabled = true;
+            comboBox_spriteset.Location = new System.Drawing.Point(70, 50);
+            comboBox_spriteset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_spriteset.Name = "comboBox_spriteset";
+            comboBox_spriteset.Size = new System.Drawing.Size(93, 23);
+            comboBox_spriteset.TabIndex = 2;
+            //
             // tabPage_anim
-            // 
+            //
             tabPage_anim.BackColor = System.Drawing.SystemColors.Control;
             tabPage_anim.Controls.Add(groupBox_animOptions);
             tabPage_anim.Controls.Add(groupBox_animSelect);
             tabPage_anim.Location = new System.Drawing.Point(4, 25);
             tabPage_anim.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_anim.Name = "tabPage_anim";
-            tabPage_anim.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_anim.Size = new System.Drawing.Size(278, 142);
+            tabPage_anim.Padding = new System.Windows.Forms.Padding(7);
+            tabPage_anim.Size = new System.Drawing.Size(278, 177);
             tabPage_anim.TabIndex = 4;
             tabPage_anim.Text = "Animation";
-            // 
+            //
             // groupBox_animOptions
-            // 
-            groupBox_animOptions.Controls.Add(label_animationStates);
-            groupBox_animOptions.Controls.Add(textBox_animationState);
-            groupBox_animOptions.Controls.Add(comboBox_animNum);
+            //
             groupBox_animOptions.Controls.Add(radioButton_animBlank);
             groupBox_animOptions.Controls.Add(radioButton_animCopy);
-            groupBox_animOptions.Location = new System.Drawing.Point(107, 7);
+            groupBox_animOptions.Controls.Add(comboBox_animNum);
+            groupBox_animOptions.Controls.Add(label_animationStates);
+            groupBox_animOptions.Controls.Add(textBox_animationState);
+            groupBox_animOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_animOptions.Location = new System.Drawing.Point(7, 57);
             groupBox_animOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             groupBox_animOptions.Name = "groupBox_animOptions";
             groupBox_animOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            groupBox_animOptions.Size = new System.Drawing.Size(141, 106);
-            groupBox_animOptions.TabIndex = 10;
+            groupBox_animOptions.Size = new System.Drawing.Size(264, 113);
+            groupBox_animOptions.TabIndex = 1;
             groupBox_animOptions.TabStop = false;
             groupBox_animOptions.Text = "Options";
-            // 
-            // comboBox_animNum
-            // 
-            comboBox_animNum.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_animNum.FormattingEnabled = true;
-            comboBox_animNum.Location = new System.Drawing.Point(71, 50);
-            comboBox_animNum.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_animNum.Name = "comboBox_animNum";
-            comboBox_animNum.Size = new System.Drawing.Size(58, 23);
-            comboBox_animNum.TabIndex = 12;
-            // 
+            //
             // radioButton_animBlank
-            // 
+            //
             radioButton_animBlank.AutoSize = true;
             radioButton_animBlank.Location = new System.Drawing.Point(7, 22);
             radioButton_animBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_animBlank.Name = "radioButton_animBlank";
             radioButton_animBlank.Size = new System.Drawing.Size(54, 19);
-            radioButton_animBlank.TabIndex = 2;
+            radioButton_animBlank.TabIndex = 0;
             radioButton_animBlank.Text = "Blank";
             radioButton_animBlank.UseVisualStyleBackColor = true;
             radioButton_animBlank.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
             // radioButton_animCopy
-            // 
+            //
             radioButton_animCopy.AutoSize = true;
             radioButton_animCopy.Location = new System.Drawing.Point(7, 51);
             radioButton_animCopy.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_animCopy.Name = "radioButton_animCopy";
             radioButton_animCopy.Size = new System.Drawing.Size(53, 19);
-            radioButton_animCopy.TabIndex = 3;
+            radioButton_animCopy.TabIndex = 1;
             radioButton_animCopy.Text = "Copy";
             radioButton_animCopy.UseVisualStyleBackColor = true;
             radioButton_animCopy.CheckedChanged += radioButton_option_CheckedChanged;
-            // 
+            //
+            // comboBox_animNum
+            //
+            comboBox_animNum.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox_animNum.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_animNum.FormattingEnabled = true;
+            comboBox_animNum.Location = new System.Drawing.Point(70, 50);
+            comboBox_animNum.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_animNum.Name = "comboBox_animNum";
+            comboBox_animNum.Size = new System.Drawing.Size(93, 23);
+            comboBox_animNum.TabIndex = 2;
+            //
+            // label_animationStates
+            //
+            label_animationStates.AutoSize = true;
+            label_animationStates.Location = new System.Drawing.Point(7, 82);
+            label_animationStates.Name = "label_animationStates";
+            label_animationStates.Size = new System.Drawing.Size(41, 15);
+            label_animationStates.TabIndex = 3;
+            label_animationStates.Text = "States:";
+            //
+            // textBox_animationState
+            //
+            textBox_animationState.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            textBox_animationState.BorderColor = System.Drawing.Color.Black;
+            textBox_animationState.DisplayBorder = true;
+            textBox_animationState.HexSanitized = false;
+            textBox_animationState.HexSanitizedMaxValue = -1;
+            textBox_animationState.Location = new System.Drawing.Point(70, 79);
+            textBox_animationState.MaxLength = 32767;
+            textBox_animationState.Multiline = false;
+            textBox_animationState.Name = "textBox_animationState";
+            textBox_animationState.OnTextChanged = null;
+            textBox_animationState.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
+            textBox_animationState.PlaceholderText = "";
+            textBox_animationState.ReadOnly = false;
+            textBox_animationState.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_animationState.SelectionStart = 0;
+            textBox_animationState.Size = new System.Drawing.Size(93, 23);
+            textBox_animationState.TabIndex = 4;
+            textBox_animationState.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_animationState.ValueBox = false;
+            textBox_animationState.Visible = false;
+            textBox_animationState.WordWrap = true;
+            //
             // groupBox_animSelect
-            // 
+            //
             groupBox_animSelect.Controls.Add(radioButton_animTileset);
             groupBox_animSelect.Controls.Add(radioButton_animGfx);
             groupBox_animSelect.Controls.Add(radioButton_animPalette);
+            groupBox_animSelect.Dock = System.Windows.Forms.DockStyle.Top;
             groupBox_animSelect.Location = new System.Drawing.Point(7, 7);
             groupBox_animSelect.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             groupBox_animSelect.Name = "groupBox_animSelect";
             groupBox_animSelect.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            groupBox_animSelect.Size = new System.Drawing.Size(93, 106);
-            groupBox_animSelect.TabIndex = 3;
+            groupBox_animSelect.Size = new System.Drawing.Size(264, 50);
+            groupBox_animSelect.TabIndex = 0;
             groupBox_animSelect.TabStop = false;
             groupBox_animSelect.Text = "Select";
-            // 
+            //
             // radioButton_animTileset
-            // 
+            //
             radioButton_animTileset.AutoSize = true;
             radioButton_animTileset.Location = new System.Drawing.Point(7, 22);
             radioButton_animTileset.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -665,93 +775,64 @@
             radioButton_animTileset.Text = "Tileset";
             radioButton_animTileset.UseVisualStyleBackColor = true;
             radioButton_animTileset.CheckedChanged += radioButton_animation_CheckedChanged;
-            // 
+            //
             // radioButton_animGfx
-            // 
+            //
             radioButton_animGfx.AutoSize = true;
-            radioButton_animGfx.Location = new System.Drawing.Point(7, 48);
+            radioButton_animGfx.Location = new System.Drawing.Point(80, 22);
             radioButton_animGfx.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_animGfx.Name = "radioButton_animGfx";
             radioButton_animGfx.Size = new System.Drawing.Size(71, 19);
-            radioButton_animGfx.TabIndex = 2;
+            radioButton_animGfx.TabIndex = 1;
             radioButton_animGfx.TabStop = true;
             radioButton_animGfx.Text = "Graphics";
             radioButton_animGfx.UseVisualStyleBackColor = true;
             radioButton_animGfx.CheckedChanged += radioButton_animation_CheckedChanged;
-            // 
+            //
             // radioButton_animPalette
-            // 
+            //
             radioButton_animPalette.AutoSize = true;
-            radioButton_animPalette.Location = new System.Drawing.Point(7, 75);
+            radioButton_animPalette.Location = new System.Drawing.Point(165, 22);
             radioButton_animPalette.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             radioButton_animPalette.Name = "radioButton_animPalette";
             radioButton_animPalette.Size = new System.Drawing.Size(61, 19);
-            radioButton_animPalette.TabIndex = 1;
+            radioButton_animPalette.TabIndex = 2;
             radioButton_animPalette.TabStop = true;
             radioButton_animPalette.Text = "Palette";
             radioButton_animPalette.UseVisualStyleBackColor = true;
             radioButton_animPalette.CheckedChanged += radioButton_animation_CheckedChanged;
-            // 
+            //
             // button_add
-            // 
+            //
+            button_add.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             button_add.Enabled = false;
-            button_add.Location = new System.Drawing.Point(113, 192);
+            button_add.Location = new System.Drawing.Point(113, 227);
             button_add.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             button_add.Name = "button_add";
             button_add.Size = new System.Drawing.Size(88, 27);
-            button_add.TabIndex = 6;
+            button_add.TabIndex = 1;
             button_add.Text = "Add";
             button_add.UseVisualStyleBackColor = true;
             button_add.Click += button_add_Click;
-            // 
+            //
             // button_close
-            // 
-            button_close.Location = new System.Drawing.Point(208, 192);
+            //
+            button_close.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            button_close.Location = new System.Drawing.Point(208, 227);
             button_close.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             button_close.Name = "button_close";
             button_close.Size = new System.Drawing.Size(88, 27);
-            button_close.TabIndex = 7;
+            button_close.TabIndex = 2;
             button_close.Text = "Close";
             button_close.UseVisualStyleBackColor = true;
             button_close.Click += button_close_Click;
-            // 
-            // textBox_animationState
-            // 
-            textBox_animationState.BorderColor = System.Drawing.Color.Black;
-            textBox_animationState.DisplayBorder = true;
-            textBox_animationState.HexSanitized = false;
-            textBox_animationState.HexSanitizedMaxValue = -1;
-            textBox_animationState.Location = new System.Drawing.Point(71, 79);
-            textBox_animationState.MaxLength = 32767;
-            textBox_animationState.Multiline = false;
-            textBox_animationState.Name = "textBox_animationState";
-            textBox_animationState.OnTextChanged = null;
-            textBox_animationState.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
-            textBox_animationState.PlaceholderText = "";
-            textBox_animationState.ReadOnly = false;
-            textBox_animationState.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_animationState.SelectionStart = 0;
-            textBox_animationState.Size = new System.Drawing.Size(58, 23);
-            textBox_animationState.TabIndex = 13;
-            textBox_animationState.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_animationState.ValueBox = false;
-            textBox_animationState.Visible = false;
-            textBox_animationState.WordWrap = true;
-            // 
-            // label_animationStates
-            // 
-            label_animationStates.AutoSize = true;
-            label_animationStates.Location = new System.Drawing.Point(7, 82);
-            label_animationStates.Name = "label_animationStates";
-            label_animationStates.Size = new System.Drawing.Size(41, 15);
-            label_animationStates.TabIndex = 14;
-            label_animationStates.Text = "States:";
-            // 
+            //
             // FormAdd
-            // 
+            //
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(314, 232);
+            ClientSize = new System.Drawing.Size(314, 267);
+            MinimumSize = new System.Drawing.Size(330, 306);
             Controls.Add(button_close);
             Controls.Add(button_add);
             Controls.Add(tabControl);
@@ -766,13 +847,19 @@
             groupBox_bgSelect.ResumeLayout(false);
             groupBox_bgSelect.PerformLayout();
             tabPage_roomSprites.ResumeLayout(false);
-            tabPage_roomSprites.PerformLayout();
+            groupBox_enemyOptions.ResumeLayout(false);
+            groupBox_enemyOptions.PerformLayout();
+            groupBox_enemySelect.ResumeLayout(false);
             tabPage_room.ResumeLayout(false);
-            tabPage_room.PerformLayout();
+            groupBox_roomOptions.ResumeLayout(false);
+            groupBox_roomOptions.PerformLayout();
+            groupBox_roomSelect.ResumeLayout(false);
             tabPage_tileset.ResumeLayout(false);
-            tabPage_tileset.PerformLayout();
+            groupBox_tilesetOptions.ResumeLayout(false);
+            groupBox_tilesetOptions.PerformLayout();
             tabPage_spriteset.ResumeLayout(false);
-            tabPage_spriteset.PerformLayout();
+            groupBox_spritesetOptions.ResumeLayout(false);
+            groupBox_spritesetOptions.PerformLayout();
             tabPage_anim.ResumeLayout(false);
             groupBox_animOptions.ResumeLayout(false);
             groupBox_animOptions.PerformLayout();
@@ -800,10 +887,14 @@
         private System.Windows.Forms.GroupBox groupBox_bgSelect;
         private System.Windows.Forms.GroupBox groupBox_bgOptions;
         private System.Windows.Forms.TabPage tabPage_roomSprites;
+        private System.Windows.Forms.GroupBox groupBox_enemySelect;
+        private System.Windows.Forms.GroupBox groupBox_enemyOptions;
         private mage.Theming.CustomControls.FlatComboBox comboBox_enemySet;
         private System.Windows.Forms.RadioButton radioButton_enemyBlank;
         private System.Windows.Forms.RadioButton radioButton_enemyCopy;
         private mage.Theming.CustomControls.FlatTextBox textBox_enemyOffset;
+        private System.Windows.Forms.GroupBox groupBox_roomSelect;
+        private System.Windows.Forms.GroupBox groupBox_roomOptions;
         private mage.Theming.CustomControls.FlatComboBox comboBox_roomArea;
         private System.Windows.Forms.RadioButton radioButton_roomBlank;
         private System.Windows.Forms.RadioButton radioButton_roomCopy;
@@ -813,15 +904,15 @@
         private mage.Theming.CustomControls.FlatComboBox comboBox_roomCopyRoom;
         private System.Windows.Forms.Label label_roomHeight;
         private System.Windows.Forms.Label label_roomWidth;
-        private System.Windows.Forms.Label label_roomArea;
         private System.Windows.Forms.RadioButton radioButton_animGfx;
         private System.Windows.Forms.RadioButton radioButton_animPalette;
         private System.Windows.Forms.RadioButton radioButton_animTileset;
         private System.Windows.Forms.GroupBox groupBox_animSelect;
-        private System.Windows.Forms.Label label_enemySpriteset;
+        private System.Windows.Forms.GroupBox groupBox_tilesetOptions;
         private mage.Theming.CustomControls.FlatComboBox comboBox_tileset;
         private System.Windows.Forms.RadioButton radioButton_tilesetBlank;
         private System.Windows.Forms.RadioButton radioButton_tilesetCopy;
+        private System.Windows.Forms.GroupBox groupBox_spritesetOptions;
         private mage.Theming.CustomControls.FlatComboBox comboBox_spriteset;
         private System.Windows.Forms.RadioButton radioButton_spritesetBlank;
         private System.Windows.Forms.RadioButton radioButton_spritesetCopy;
