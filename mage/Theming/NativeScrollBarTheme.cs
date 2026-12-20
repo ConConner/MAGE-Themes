@@ -19,8 +19,8 @@ namespace mage.Theming
     {
         private sealed class State
         {
-            /// <summary>Whether the dark style is currently assigned to the native window.</summary>
-            public bool Dark;
+            /// <summary>The theme app name currently assigned to the native window (null = default).</summary>
+            public string Applied;
         }
 
         private static readonly ConditionalWeakTable<Control, State> attached = new();
@@ -42,7 +42,7 @@ namespace mage.Theming
                 control.HandleCreated += (_, _) =>
                 {
                     // A fresh native window starts without any theme assignment
-                    state.Dark = false;
+                    state.Applied = null;
                     Apply(control, state);
                 };
             }
@@ -67,10 +67,15 @@ namespace mage.Theming
             // Single-line text boxes never scroll; leave their (border) styling alone
             if (control is TextBoxBase tb && !tb.Multiline) return;
 
-            bool dark = IsDark(theme);
-            // Nothing assigned yet and the theme is light: the window already has its default
-            // style, so don't send it a needless WM_THEMECHANGED
-            if (dark == state.Dark) return;
+            // TreeViews use Explorer's style in light themes too: the dark style brings Explorer's
+            // chevron expand buttons, so this keeps the buttons the same in both themes.
+            // Everything else goes back to its default style (null) in light themes.
+            string wanted = IsDark(theme) ? "DarkMode_Explorer"
+                          : control is TreeView ? "Explorer"
+                          : null;
+            // Already assigned (or nothing assigned yet and the default is wanted):
+            // don't send the window a needless WM_THEMECHANGED
+            if (wanted == state.Applied) return;
 
             IntPtr hwnd = control.Handle;
             if (control is ComboBox)
@@ -81,10 +86,9 @@ namespace mage.Theming
             }
 
             // null/null removes the association again, restoring the exact default look
-            // (unlike "Explorer", which would also change e.g. TreeView glyphs in light themes)
-            SetWindowTheme(hwnd, dark ? "DarkMode_Explorer" : null, null);
+            SetWindowTheme(hwnd, wanted, null);
             RedrawWindow(hwnd, IntPtr.Zero, IntPtr.Zero, RDW_FRAME | RDW_INVALIDATE | RDW_ALLCHILDREN);
-            state.Dark = dark;
+            state.Applied = wanted;
         }
 
         #region Native

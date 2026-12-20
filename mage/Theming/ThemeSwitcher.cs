@@ -239,10 +239,11 @@ namespace mage.Theming
                 lbl.VisitedLinkColor = theme.AccentColor;
             }
 
-            if (control is TreeView)
+            if (control is TreeView tv)
             {
-                TreeView tv = control as TreeView;
                 tv.LineColor = theme.PrimaryOutline;
+                // Attached once per TreeView; draws from the current ProjectTheme each paint
+                TreeViewThemer.Apply(tv);
             }
 
             if (control is ContextMenuStrip ctx)
