@@ -231,6 +231,26 @@ namespace mage
             return offset;
         }
 
+        /// <summary>
+        /// Writes new graphics (raw 4bpp tile data) into free space and returns the offset they were placed at.
+        /// Nothing points to them yet, so the caller has to hand the offset to whatever uses them.
+        /// </summary>
+        public static int NewGraphics(byte[] gfxData, bool compressed)
+        {
+            ByteStream src;
+            if (compressed)
+            {
+                src = new ByteStream();
+                Compress.CompLZ77(new ByteStream(gfxData), gfxData.Length, src);
+            }
+            else
+            {
+                src = new ByteStream(gfxData);
+            }
+
+            return ROM.Stream.AddData(src);
+        }
+
         private static int LZ77GfxCopy(int offset)
         {
             ByteStream romStream = ROM.Stream;
