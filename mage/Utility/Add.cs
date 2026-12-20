@@ -251,6 +251,15 @@ namespace mage
             return ROM.Stream.AddData(src);
         }
 
+        /// <summary>
+        /// Writes a new palette (raw GBA colors, 0x20 bytes per row) into free space and returns the offset it was placed at.
+        /// Nothing points to it yet, so the caller has to hand the offset to whatever uses it.
+        /// </summary>
+        public static int NewPalette(byte[] palData)
+        {
+            return ROM.Stream.AddData(new ByteStream(palData));
+        }
+
         private static int LZ77GfxCopy(int offset)
         {
             ByteStream romStream = ROM.Stream;

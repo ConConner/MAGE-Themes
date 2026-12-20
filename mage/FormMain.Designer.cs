@@ -157,6 +157,7 @@
             menuItem_addSpriteset = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addAnim = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addGraphics = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_addPalette = new System.Windows.Forms.ToolStripMenuItem();
             tweaksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_patches = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_clearRom = new System.Windows.Forms.ToolStripMenuItem();
@@ -1201,7 +1202,7 @@
             // 
             // menuItem_add
             // 
-            menuItem_add.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_addBG, menuItem_addEnemyset, menuItem_addRoom, menuItem_addTileset, menuItem_addSpriteset, menuItem_addAnim, menuItem_addGraphics });
+            menuItem_add.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_addBG, menuItem_addEnemyset, menuItem_addRoom, menuItem_addTileset, menuItem_addSpriteset, menuItem_addAnim, menuItem_addGraphics, menuItem_addPalette });
             menuItem_add.Image = Properties.Resources.toolbar_add;
             menuItem_add.Name = "menuItem_add";
             menuItem_add.Size = new System.Drawing.Size(180, 22);
@@ -1255,6 +1256,13 @@
             menuItem_addGraphics.Size = new System.Drawing.Size(144, 22);
             menuItem_addGraphics.Text = "Graphics";
             menuItem_addGraphics.Click += menuItem_addItem_Click;
+            // 
+            // menuItem_addPalette
+            // 
+            menuItem_addPalette.Name = "menuItem_addPalette";
+            menuItem_addPalette.Size = new System.Drawing.Size(144, 22);
+            menuItem_addPalette.Text = "Palette";
+            menuItem_addPalette.Click += menuItem_addItem_Click;
             // 
             // tweaksToolStripMenuItem
             // 
@@ -2852,6 +2860,7 @@
         private System.Windows.Forms.ToolStripMenuItem menuItem_addSpriteset;
         private System.Windows.Forms.ToolStripMenuItem menuItem_addAnim;
         private System.Windows.Forms.ToolStripMenuItem menuItem_addGraphics;
+        private System.Windows.Forms.ToolStripMenuItem menuItem_addPalette;
         private System.Windows.Forms.ToolStripMenuItem menuItem_exportBG0image;
         private System.Windows.Forms.ToolStripButton toolStrip_add;
         private System.Windows.Forms.ToolStripMenuItem menuItem_physicsEditor;

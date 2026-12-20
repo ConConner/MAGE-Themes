@@ -95,6 +95,20 @@
             textBox_gfxFile = new mage.Theming.CustomControls.FlatTextBox();
             button_gfxBrowse = new System.Windows.Forms.Button();
             groupBox_gfxFormat = new System.Windows.Forms.GroupBox();
+            tabPage_pal = new System.Windows.Forms.TabPage();
+            groupBox_palOptions = new System.Windows.Forms.GroupBox();
+            label_palName = new System.Windows.Forms.Label();
+            textBox_palName = new mage.Theming.CustomControls.FlatTextBox();
+            label_palBookmark = new System.Windows.Forms.Label();
+            radioButton_palBlank = new System.Windows.Forms.RadioButton();
+            label_palRows = new System.Windows.Forms.Label();
+            numericUpDown_palRows = new mage.Theming.CustomControls.FlatNumericUpDown();
+            radioButton_palImport = new System.Windows.Forms.RadioButton();
+            textBox_palFile = new mage.Theming.CustomControls.FlatTextBox();
+            button_palBrowse = new System.Windows.Forms.Button();
+            label_palFormat = new System.Windows.Forms.Label();
+            comboBox_palFormat = new mage.Theming.CustomControls.FlatComboBox();
+            label_palSize = new System.Windows.Forms.Label();
             radioButton_gfxLZ77 = new System.Windows.Forms.RadioButton();
             radioButton_gfxUncomp = new System.Windows.Forms.RadioButton();
             label_gfxWidth = new System.Windows.Forms.Label();
@@ -124,6 +138,9 @@
             ((System.ComponentModel.ISupportInitialize)numericUpDown_gfxTiles).BeginInit();
             groupBox_gfxFormat.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_gfxWidth).BeginInit();
+            tabPage_pal.SuspendLayout();
+            groupBox_palOptions.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown_palRows).BeginInit();
             SuspendLayout();
             // 
             // tabControl
@@ -137,6 +154,7 @@
             tabControl.Controls.Add(tabPage_spriteset);
             tabControl.Controls.Add(tabPage_anim);
             tabControl.Controls.Add(tabPage_gfx);
+            tabControl.Controls.Add(tabPage_pal);
             tabControl.Location = new System.Drawing.Point(12, 12);
             tabControl.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabControl.Name = "tabControl";
@@ -1085,6 +1103,202 @@
             numericUpDown_gfxWidth.Value = new decimal(new int[] { 32, 0, 0, 0 });
             numericUpDown_gfxWidth.ValueChanged += numericUpDown_gfxWidth_ValueChanged;
             // 
+            // tabPage_pal
+            // 
+            tabPage_pal.BackColor = System.Drawing.SystemColors.Control;
+            tabPage_pal.Controls.Add(groupBox_palOptions);
+            tabPage_pal.Location = new System.Drawing.Point(4, 25);
+            tabPage_pal.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            tabPage_pal.Name = "tabPage_pal";
+            tabPage_pal.Padding = new System.Windows.Forms.Padding(10);
+            tabPage_pal.Size = new System.Drawing.Size(192, 71);
+            tabPage_pal.TabIndex = 7;
+            tabPage_pal.Text = "Palette";
+            // 
+            // groupBox_palOptions
+            // 
+            groupBox_palOptions.Controls.Add(label_palName);
+            groupBox_palOptions.Controls.Add(textBox_palName);
+            groupBox_palOptions.Controls.Add(label_palBookmark);
+            groupBox_palOptions.Controls.Add(radioButton_palBlank);
+            groupBox_palOptions.Controls.Add(label_palRows);
+            groupBox_palOptions.Controls.Add(numericUpDown_palRows);
+            groupBox_palOptions.Controls.Add(radioButton_palImport);
+            groupBox_palOptions.Controls.Add(textBox_palFile);
+            groupBox_palOptions.Controls.Add(button_palBrowse);
+            groupBox_palOptions.Controls.Add(label_palFormat);
+            groupBox_palOptions.Controls.Add(comboBox_palFormat);
+            groupBox_palOptions.Controls.Add(label_palSize);
+            groupBox_palOptions.Dock = System.Windows.Forms.DockStyle.Fill;
+            groupBox_palOptions.Location = new System.Drawing.Point(10, 10);
+            groupBox_palOptions.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_palOptions.Name = "groupBox_palOptions";
+            groupBox_palOptions.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            groupBox_palOptions.Size = new System.Drawing.Size(172, 51);
+            groupBox_palOptions.TabIndex = 0;
+            groupBox_palOptions.TabStop = false;
+            groupBox_palOptions.Text = "Options";
+            // 
+            // label_palName
+            // 
+            label_palName.AutoSize = true;
+            label_palName.Location = new System.Drawing.Point(10, 26);
+            label_palName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_palName.Name = "label_palName";
+            label_palName.Size = new System.Drawing.Size(42, 15);
+            label_palName.TabIndex = 0;
+            label_palName.Text = "Name:";
+            // 
+            // textBox_palName
+            // 
+            textBox_palName.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            textBox_palName.BorderColor = System.Drawing.Color.Black;
+            textBox_palName.DisplayBorder = true;
+            textBox_palName.HexSanitized = false;
+            textBox_palName.HexSanitizedMaxValue = -1;
+            textBox_palName.Location = new System.Drawing.Point(80, 22);
+            textBox_palName.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBox_palName.MaxLength = 32767;
+            textBox_palName.Multiline = false;
+            textBox_palName.Name = "textBox_palName";
+            textBox_palName.OnTextChanged = null;
+            textBox_palName.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
+            textBox_palName.PlaceholderText = "Name or Collection/Folder/Name";
+            textBox_palName.ReadOnly = false;
+            textBox_palName.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_palName.SelectionStart = 0;
+            textBox_palName.Size = new System.Drawing.Size(82, 23);
+            textBox_palName.TabIndex = 1;
+            textBox_palName.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_palName.ValueBox = false;
+            textBox_palName.WordWrap = true;
+            // 
+            // label_palBookmark
+            // 
+            label_palBookmark.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            label_palBookmark.AutoEllipsis = true;
+            label_palBookmark.Location = new System.Drawing.Point(80, 52);
+            label_palBookmark.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_palBookmark.Name = "label_palBookmark";
+            label_palBookmark.Size = new System.Drawing.Size(82, 23);
+            label_palBookmark.TabIndex = 2;
+            label_palBookmark.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // radioButton_palBlank
+            // 
+            radioButton_palBlank.AutoSize = true;
+            radioButton_palBlank.Location = new System.Drawing.Point(10, 86);
+            radioButton_palBlank.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButton_palBlank.Name = "radioButton_palBlank";
+            radioButton_palBlank.Size = new System.Drawing.Size(54, 19);
+            radioButton_palBlank.TabIndex = 3;
+            radioButton_palBlank.Text = "Blank";
+            radioButton_palBlank.UseVisualStyleBackColor = true;
+            radioButton_palBlank.CheckedChanged += radioButton_palOption_CheckedChanged;
+            // 
+            // label_palRows
+            // 
+            label_palRows.AutoSize = true;
+            label_palRows.Location = new System.Drawing.Point(80, 86);
+            label_palRows.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_palRows.Name = "label_palRows";
+            label_palRows.Size = new System.Drawing.Size(38, 15);
+            label_palRows.TabIndex = 4;
+            label_palRows.Text = "Rows:";
+            // 
+            // numericUpDown_palRows
+            // 
+            numericUpDown_palRows.Location = new System.Drawing.Point(130, 82);
+            numericUpDown_palRows.Maximum = new decimal(new int[] { 16, 0, 0, 0 });
+            numericUpDown_palRows.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDown_palRows.Name = "numericUpDown_palRows";
+            numericUpDown_palRows.Size = new System.Drawing.Size(55, 23);
+            numericUpDown_palRows.TabIndex = 5;
+            numericUpDown_palRows.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDown_palRows.ValueChanged += numericUpDown_palRows_ValueChanged;
+            // 
+            // radioButton_palImport
+            // 
+            radioButton_palImport.AutoSize = true;
+            radioButton_palImport.Location = new System.Drawing.Point(10, 116);
+            radioButton_palImport.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            radioButton_palImport.Name = "radioButton_palImport";
+            radioButton_palImport.Size = new System.Drawing.Size(61, 19);
+            radioButton_palImport.TabIndex = 6;
+            radioButton_palImport.Text = "Import";
+            radioButton_palImport.UseVisualStyleBackColor = true;
+            radioButton_palImport.CheckedChanged += radioButton_palOption_CheckedChanged;
+            // 
+            // textBox_palFile
+            // 
+            textBox_palFile.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            textBox_palFile.BorderColor = System.Drawing.Color.Black;
+            textBox_palFile.DisplayBorder = true;
+            textBox_palFile.HexSanitized = false;
+            textBox_palFile.HexSanitizedMaxValue = -1;
+            textBox_palFile.Location = new System.Drawing.Point(80, 112);
+            textBox_palFile.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBox_palFile.MaxLength = 32767;
+            textBox_palFile.Multiline = false;
+            textBox_palFile.Name = "textBox_palFile";
+            textBox_palFile.OnTextChanged = null;
+            textBox_palFile.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
+            textBox_palFile.PlaceholderText = "No file selected";
+            textBox_palFile.ReadOnly = true;
+            textBox_palFile.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_palFile.SelectionStart = 0;
+            textBox_palFile.Size = new System.Drawing.Size(44, 23);
+            textBox_palFile.TabIndex = 7;
+            textBox_palFile.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_palFile.ValueBox = false;
+            textBox_palFile.WordWrap = true;
+            // 
+            // button_palBrowse
+            // 
+            button_palBrowse.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            button_palBrowse.Location = new System.Drawing.Point(130, 111);
+            button_palBrowse.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_palBrowse.Name = "button_palBrowse";
+            button_palBrowse.Size = new System.Drawing.Size(32, 25);
+            button_palBrowse.TabIndex = 8;
+            button_palBrowse.Text = "...";
+            button_palBrowse.UseVisualStyleBackColor = true;
+            button_palBrowse.Click += button_palBrowse_Click;
+            // 
+            // label_palFormat
+            // 
+            label_palFormat.AutoSize = true;
+            label_palFormat.Location = new System.Drawing.Point(10, 146);
+            label_palFormat.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_palFormat.Name = "label_palFormat";
+            label_palFormat.Size = new System.Drawing.Size(48, 15);
+            label_palFormat.TabIndex = 9;
+            label_palFormat.Text = "Format:";
+            // 
+            // comboBox_palFormat
+            // 
+            comboBox_palFormat.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox_palFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_palFormat.FormattingEnabled = true;
+            comboBox_palFormat.Items.AddRange(new object[] { "Raw (GBA)", "Tile Layer Pro (*.tpl)", "YY-CHR (*.pal)" });
+            comboBox_palFormat.Location = new System.Drawing.Point(80, 142);
+            comboBox_palFormat.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_palFormat.Name = "comboBox_palFormat";
+            comboBox_palFormat.Size = new System.Drawing.Size(82, 23);
+            comboBox_palFormat.TabIndex = 10;
+            comboBox_palFormat.SelectedIndexChanged += comboBox_palFormat_SelectedIndexChanged;
+            // 
+            // label_palSize
+            // 
+            label_palSize.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            label_palSize.AutoEllipsis = true;
+            label_palSize.Location = new System.Drawing.Point(80, 172);
+            label_palSize.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_palSize.Name = "label_palSize";
+            label_palSize.Size = new System.Drawing.Size(82, 23);
+            label_palSize.TabIndex = 11;
+            label_palSize.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // button_add
             // 
             button_add.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
@@ -1155,6 +1369,10 @@
             groupBox_gfxFormat.ResumeLayout(false);
             groupBox_gfxFormat.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown_gfxWidth).EndInit();
+            tabPage_pal.ResumeLayout(false);
+            groupBox_palOptions.ResumeLayout(false);
+            groupBox_palOptions.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown_palRows).EndInit();
             ResumeLayout(false);
         }
 
@@ -1232,5 +1450,19 @@
         private System.Windows.Forms.RadioButton radioButton_gfxImport;
         private mage.Theming.CustomControls.FlatTextBox textBox_gfxFile;
         private System.Windows.Forms.Button button_gfxBrowse;
+        private System.Windows.Forms.TabPage tabPage_pal;
+        private System.Windows.Forms.GroupBox groupBox_palOptions;
+        private System.Windows.Forms.Label label_palName;
+        private mage.Theming.CustomControls.FlatTextBox textBox_palName;
+        private System.Windows.Forms.Label label_palBookmark;
+        private System.Windows.Forms.RadioButton radioButton_palBlank;
+        private System.Windows.Forms.Label label_palRows;
+        private mage.Theming.CustomControls.FlatNumericUpDown numericUpDown_palRows;
+        private System.Windows.Forms.RadioButton radioButton_palImport;
+        private mage.Theming.CustomControls.FlatTextBox textBox_palFile;
+        private System.Windows.Forms.Button button_palBrowse;
+        private System.Windows.Forms.Label label_palFormat;
+        private mage.Theming.CustomControls.FlatComboBox comboBox_palFormat;
+        private System.Windows.Forms.Label label_palSize;
     }
 }
