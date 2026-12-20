@@ -64,6 +64,9 @@ namespace mage
         {
             InitializeComponent();
 
+            // the designer size is the smallest size the layout supports
+            MinimumSize = Size;
+
             Font monoFont = main.MonoFont(9f);
 
             listView_areaConnections.Font = monoFont;
