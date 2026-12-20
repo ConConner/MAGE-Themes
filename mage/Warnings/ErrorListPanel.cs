@@ -137,6 +137,7 @@ public class ErrorListPanel : UserControl
         SelectedRowForeColor = theme.TextColorHighlight;
         GridLineColor = theme.SecondaryOutline;
         OutlineColor = theme.PrimaryOutline;
+        NativeScrollBarTheme.Attach(_list);
         ApplyTheme();
     }
 

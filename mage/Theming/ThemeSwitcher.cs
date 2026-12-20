@@ -123,12 +123,18 @@ namespace mage.Theming
                 }
             }
 
+            if (Base != null) NativeScrollBarTheme.Attach(Base);
+
             foreach (Control control in container)
             {
-                if (control is TileView ||
-                    control is RoomView ||
-                    control.Tag?.ToString() == "unthemed")
+                if (control.Tag?.ToString() == "unthemed") continue;
+
+                if (control is TileView || control is RoomView)
+                {
+                    // Keep their own colors, but their scrollbars should still match the theme
+                    NativeScrollBarTheme.Attach(control);
                     continue;
+                }
 
                 ChangeTheme(control);
             }
@@ -161,6 +167,7 @@ namespace mage.Theming
             control.ForeColor = theme.TextColor;
             control.Invalidate();
             if (control.Tag?.ToString() == "accent") control.BackColor = theme.AccentColor;
+            NativeScrollBarTheme.Attach(control);
 
             if (control.HasChildren)
             {
