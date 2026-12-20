@@ -365,6 +365,12 @@ namespace mage.Theming
                 // Attached once per ListView; draws from the current ProjectTheme each paint
                 ListViewThemer.Apply(lv);
             }
+
+            if (control is ListBox lb && control is not CheckedListBox)
+            {
+                // Attached once per ListBox; draws from the current ProjectTheme each paint
+                ListBoxThemer.Apply(lb);
+            }
         }
 
         /// <summary>
