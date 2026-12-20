@@ -210,6 +210,13 @@ namespace mage.Theming
                 tab.BorderColor = theme.SecondaryOutline;
             }
 
+            if (control is ListTabControl listTab)
+            {
+                listTab.SeparatorColor = theme.SecondaryOutline;
+                listTab.SelectedBackColor = theme.AccentColor;
+                listTab.SelectedForeColor = theme.TextColorHighlight;
+            }
+
             if (control is FlatTrackBar bar)
             {
                 bar.TrackColor = theme.SecondaryOutline;
@@ -577,24 +584,137 @@ namespace mage.Theming
         public static void DrawButton(object sender, PaintEventArgs e)
         {
             Button btn = sender as Button;
+            Image? image = btn.Image;
 
-            if (btn.Enabled) return;
-            e.Graphics.Clear(ProjectTheme.BackgroundColor);
+            // Enabled buttons are painted natively, except image + text side-by-side buttons:
+            // the native layout puts the icon lower than the text, so we draw their content
+            // with the same layout used for disabled buttons to keep both states identical.
+            bool sideBySide = image != null && !string.IsNullOrEmpty(btn.Text) &&
+                (btn.TextImageRelation == TextImageRelation.ImageBeforeText ||
+                 btn.TextImageRelation == TextImageRelation.TextBeforeImage);
+            if (btn.Enabled && !sideBySide) return;
 
-            Pen outlinePen = new Pen(ProjectTheme.PrimaryOutlineDisabled);
-            Rectangle buttonRect = new Rectangle(Point.Empty, btn.Size);
-            buttonRect.Width--; buttonRect.Height--;
-            e.Graphics.DrawRectangle(outlinePen, buttonRect);
+            Graphics g = e.Graphics;
+            Rectangle client = btn.ClientRectangle;
+            int border = btn.FlatStyle == FlatStyle.Flat ? btn.FlatAppearance.BorderSize : 1;
 
-            StringFormat s = new StringFormat()
+            if (btn.Enabled)
             {
-                Alignment = StringAlignment.Center,
-                LineAlignment = StringAlignment.Center,
-            };
+                // Repaint the inside of the button in its current state color, keep the native border
+                Rectangle inner = client;
+                inner.Inflate(-border, -border);
+                bool hover = client.Contains(btn.PointToClient(Cursor.Position));
+                bool pressed = hover && btn.Capture && (Control.MouseButtons & MouseButtons.Left) != 0;
+                using (Brush b = new SolidBrush(btn.BackColor)) g.FillRectangle(b, inner);
+                Color stateColor = pressed ? btn.FlatAppearance.MouseDownBackColor :
+                                   hover ? btn.FlatAppearance.MouseOverBackColor : Color.Empty;
+                if (!stateColor.IsEmpty)
+                    using (Brush b = new SolidBrush(stateColor)) g.FillRectangle(b, inner);
+            }
+            else
+            {
+                g.Clear(ProjectTheme.BackgroundColor);
+                Rectangle outline = new Rectangle(0, 0, client.Width - 1, client.Height - 1);
+                using (Pen outlinePen = new Pen(ProjectTheme.PrimaryOutlineDisabled))
+                    g.DrawRectangle(outlinePen, outline);
+            }
 
-            using (Brush b = new SolidBrush(ProjectTheme.TextColorDisabled))
-                e.Graphics.DrawString(btn.Text, btn.Font, b, buttonRect, s);
+            Rectangle contentRect = client;
+            contentRect.Inflate(-border, -border);
+            contentRect = new Rectangle(contentRect.X + btn.Padding.Left, contentRect.Y + btn.Padding.Top,
+                contentRect.Width - btn.Padding.Horizontal, contentRect.Height - btn.Padding.Vertical);
+
+            Rectangle textRect = contentRect;
+            if (image != null)
+            {
+                Rectangle imageArea = contentRect;
+                ContentAlignment imageAlign = ContentAlignment.MiddleCenter;
+                Size textSize = string.IsNullOrEmpty(btn.Text) ? Size.Empty : TextRenderer.MeasureText(g, btn.Text, btn.Font);
+                switch (btn.TextImageRelation)
+                {
+                    case TextImageRelation.ImageBeforeText:
+                    case TextImageRelation.TextBeforeImage:
+                    {
+                        // Image + text form one block, positioned horizontally by ImageAlign
+                        int groupWidth = Math.Min(image.Width + textSize.Width, contentRect.Width);
+                        int groupX = AlignX(btn.ImageAlign, contentRect, groupWidth);
+                        bool imageFirst = btn.TextImageRelation == TextImageRelation.ImageBeforeText;
+                        int imageX = imageFirst ? groupX : groupX + groupWidth - image.Width;
+                        int textX = imageFirst ? groupX + image.Width : groupX;
+                        imageArea = new Rectangle(imageX, contentRect.Y, image.Width, contentRect.Height);
+                        textRect = new Rectangle(textX, contentRect.Y, groupWidth - image.Width, contentRect.Height);
+                        break;
+                    }
+                    case TextImageRelation.ImageAboveText:
+                    case TextImageRelation.TextAboveImage:
+                    {
+                        // Image + text form one block, positioned vertically by ImageAlign
+                        int groupHeight = Math.Min(image.Height + textSize.Height, contentRect.Height);
+                        int groupY = AlignY(btn.ImageAlign, contentRect, groupHeight);
+                        bool imageFirst = btn.TextImageRelation == TextImageRelation.ImageAboveText;
+                        int imageY = imageFirst ? groupY : groupY + groupHeight - image.Height;
+                        int textY = imageFirst ? groupY + image.Height : groupY;
+                        imageArea = new Rectangle(contentRect.X, imageY, contentRect.Width, image.Height);
+                        textRect = new Rectangle(contentRect.X, textY, contentRect.Width, groupHeight - image.Height);
+                        break;
+                    }
+                    default:
+                        // Overlay: image sits at ImageAlign, text drawn over the full area
+                        imageAlign = btn.ImageAlign;
+                        break;
+                }
+
+                int x = AlignX(imageAlign, imageArea, image.Width);
+                int y = AlignY(imageAlign, imageArea, image.Height);
+                if (btn.Enabled) g.DrawImage(image, x, y, image.Width, image.Height);
+                else ControlPaint.DrawImageDisabled(g, image, x, y, ProjectTheme.BackgroundColor);
+            }
+
+            TextFormatFlags flags = TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            switch (btn.TextAlign)
+            {
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.MiddleLeft:
+                case ContentAlignment.BottomLeft:
+                    flags |= TextFormatFlags.Left; break;
+                case ContentAlignment.TopRight:
+                case ContentAlignment.MiddleRight:
+                case ContentAlignment.BottomRight:
+                    flags |= TextFormatFlags.Right; break;
+                default:
+                    flags |= TextFormatFlags.HorizontalCenter; break;
+            }
+            switch (btn.TextAlign)
+            {
+                case ContentAlignment.TopLeft:
+                case ContentAlignment.TopCenter:
+                case ContentAlignment.TopRight:
+                    flags |= TextFormatFlags.Top; break;
+                case ContentAlignment.BottomLeft:
+                case ContentAlignment.BottomCenter:
+                case ContentAlignment.BottomRight:
+                    flags |= TextFormatFlags.Bottom; break;
+                default:
+                    flags |= TextFormatFlags.VerticalCenter; break;
+            }
+
+            Color textColor = btn.Enabled ? btn.ForeColor : ProjectTheme.TextColorDisabled;
+            TextRenderer.DrawText(g, btn.Text, btn.Font, textRect, textColor, flags);
         }
+
+        private static int AlignX(ContentAlignment align, Rectangle area, int width) => align switch
+        {
+            ContentAlignment.TopLeft or ContentAlignment.MiddleLeft or ContentAlignment.BottomLeft => area.Left,
+            ContentAlignment.TopRight or ContentAlignment.MiddleRight or ContentAlignment.BottomRight => area.Right - width,
+            _ => area.Left + (area.Width - width) / 2,
+        };
+
+        private static int AlignY(ContentAlignment align, Rectangle area, int height) => align switch
+        {
+            ContentAlignment.TopLeft or ContentAlignment.TopCenter or ContentAlignment.TopRight => area.Top,
+            ContentAlignment.BottomLeft or ContentAlignment.BottomCenter or ContentAlignment.BottomRight => area.Bottom - height,
+            _ => area.Top + (area.Height - height) / 2,
+        };
 
         public static void FocusTextBox(object sender, EventArgs e)
         {
