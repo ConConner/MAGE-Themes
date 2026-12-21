@@ -1,23 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace mage.Warnings;
 
-namespace mage.Warnings;
-
-public interface IClipdataRule
+/// <summary>
+/// A rule that is evaluated once per clipdata tile.
+/// </summary>
+public interface IClipdataRule : IRule
 {
-    string Name { get; }
-    string Description { get; }
-
     /// <summary>
     /// How many tiles around the checked tile this rule needs to see
     /// </summary>
     int NeighborhoodRadius { get; }
-
-    bool MfExclusive { get; }
-    bool ZmExclusive { get; }
-
-    string RuleKey => GetType().Name;
 
     ClipdataError? Check(TileContext ctx);
 }

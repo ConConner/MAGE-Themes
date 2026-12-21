@@ -21,12 +21,12 @@ public class ErrorListPanel : UserControl
     private readonly Label _title = new();
     private readonly ListView _list = new();
 
-    private ClipdataError[] _items = Array.Empty<ClipdataError>();
+    private RuleError[] _items = Array.Empty<RuleError>();
     private bool _collapsed;
     private int _expandedHeight = 160;
     private int _hoveredIndex = -1;
 
-    public event Action<ClipdataError>? ErrorActivated;
+    public event Action<RuleError>? ErrorActivated;
 
     public ErrorListPanel()
     {
@@ -71,7 +71,7 @@ public class ErrorListPanel : UserControl
             null, _list, new object[] { true });
 
         _list.Columns.Add("", 24);
-        _list.Columns.Add("Position", 90);
+        _list.Columns.Add("Position", 110);
         _list.Columns.Add("Rule", 160);
         _list.Columns.Add("Description", 400);
 
@@ -189,12 +189,11 @@ public class ErrorListPanel : UserControl
 
     private bool _suppressActivate;
 
-    public void SetErrors(IReadOnlyDictionary<(int x, int y), List<ClipdataError>> errors)
+    public void SetErrors(IEnumerable<RuleError> errors)
     {
         _items = errors
-            .OrderBy(kv => kv.Key.y)
-            .ThenBy(kv => kv.Key.x)
-            .SelectMany(kv => kv.Value)
+            .OrderBy(e => e.Y)
+            .ThenBy(e => e.X)
             .ToArray();
 
         _suppressActivate = true;
@@ -336,7 +335,7 @@ public class ErrorListPanel : UserControl
                 }
                 break;
             case 1:
-                DrawCell(e.Graphics, cellBounds, $"({Hex.ToString(err.X)}, {Hex.ToString(err.Y)})", fore);
+                DrawCell(e.Graphics, cellBounds, err.PositionText, fore);
                 break;
             case 2:
                 DrawCell(e.Graphics, cellBounds, err.Rule?.Name ?? string.Empty, fore);

@@ -26,6 +26,8 @@ namespace mage
             get { return bounds; }
         }
 
+        public override Rectangle TileBounds => new Rectangle(xPos, yPos, 1, 1);
+
         public override RoomObject Copy()
         {
             Enemy copy = new Enemy();

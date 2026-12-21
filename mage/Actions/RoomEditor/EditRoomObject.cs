@@ -57,6 +57,8 @@ namespace mage.Actions.RoomEditor
 
             region = Rectangle.Union(prev.DrawingBounds, obj.DrawingBounds);
             obj = prev;
+
+            FormMain.Instance.roomRuleValidator?.OnObjectsChanged();
         }
 
         public override void Undo(Room room)

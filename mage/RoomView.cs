@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Linq;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
@@ -48,20 +49,21 @@ namespace mage
         private Room room;
 
         // rule warnings
-        private IReadOnlyDictionary<(int x, int y), List<ClipdataError>>? _errors;
+        private IReadOnlyList<RuleError>? _errors;
         private readonly List<Rectangle> _errorRects = new();
-        public Point? HighlightedWarning = null;
+        /// <summary>Area of the warning selected in the warning list, in tile units.</summary>
+        public Rectangle? HighlightedWarning = null;
         private Rectangle HighlightedWarningRect
         {
             get
             {
                 if (HighlightedWarning is null) return new(-1, -1, 0, 0);
-                Point highlightedPoint = new(HighlightedWarning.Value.X * 16 << zoom, HighlightedWarning.Value.Y * 16 << zoom);
-                Size s = new(16 << zoom, 16 << zoom);
-                Rectangle highlight = new(highlightedPoint, s);
-                return highlight;
+                return TileAreaToView(HighlightedWarning.Value);
             }
         }
+
+        private Rectangle TileAreaToView(Rectangle area) =>
+            new((area.X * 16) << zoom, (area.Y * 16) << zoom, (area.Width * 16) << zoom, (area.Height * 16) << zoom);
         private readonly Timer _pulseTimer;
         private float _pulsePhase;
         private readonly SolidBrush _pulseBrush = new(Color.Gold);
@@ -296,12 +298,9 @@ namespace mage
             _errorRects.Clear();
             if (_errors is null) return;
 
-            foreach (var ((x, y), errList) in _errors)
-            {
-                if (errList.Count <= 0) continue;
-                Rectangle r = new((x * 16) << zoom, (y * 16) << zoom, 16 << zoom, 16 << zoom);
-                _errorRects.Add(r);
-            }
+            // several warnings can share an area; draw each area once so the alpha doesn't stack
+            foreach (var area in _errors.Select(e => e.Area).Distinct())
+                _errorRects.Add(TileAreaToView(area));
         }
 
         protected override void OnPaint(PaintEventArgs pe)
@@ -329,7 +328,7 @@ namespace mage
             bool highlightedStillThere = false;
             foreach (var rect in _errorRects)
             {
-                if (rect.Location == HighlightedWarningRect.Location)
+                if (rect == HighlightedWarningRect)
                 {
                     highlightedStillThere = true;
                     continue;

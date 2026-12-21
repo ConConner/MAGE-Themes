@@ -2161,7 +2161,7 @@ namespace mage
 
         public void ResetRoomRuleValidator()
         {
-            roomRuleValidator = ActivatorUtilities.CreateInstance<RuleValidator>(Program.Services, room.backgrounds);
+            roomRuleValidator = ActivatorUtilities.CreateInstance<RuleValidator>(Program.Services, room);
             roomRuleValidator.ErrorsChanged += roomView.OnErrorsChanged;
             roomRuleValidator.ValidateRoom();
             errorList.SetSource(roomRuleValidator);
@@ -2345,6 +2345,8 @@ namespace mage
             enemySet = comboBox_spriteset.SelectedIndex;
             room.SetEnemyList(enemySet);
             if (skipEvents) { return; }
+
+            roomRuleValidator?.OnObjectsChanged();
 
             bool exists = (room.enemyList.Count > 0);
             menuItem_outlineSprites.Enabled = exists;
@@ -3867,9 +3869,9 @@ namespace mage
             comboBox_clipdata.Invalidate();
         }
 
-        private void errorList_ErrorActivated(ClipdataError obj)
+        private void errorList_ErrorActivated(RuleError obj)
         {
-            roomView.HighlightedWarning = new(obj.X, obj.Y);
+            roomView.HighlightedWarning = obj.Area;
         }
     }
 }

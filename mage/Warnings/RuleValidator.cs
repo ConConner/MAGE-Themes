@@ -1,89 +1,99 @@
-﻿using mage.Warnings.Rules;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace mage.Warnings;
 
 public class RuleValidator
 {
-    private readonly List<IClipdataRule> _rules = new();
+    private readonly List<IClipdataRule> _clipdataRules;
+    private readonly List<IRoomObjectRule> _objectRules;
     private readonly int _maxRadius;
 
-    private readonly Backgrounds _grid;
+    private readonly Room _room;
+    private Backgrounds Grid => _room.backgrounds;
 
-    private readonly Dictionary<(int x, int y), List<ClipdataError>> _errors = new();
-    public IReadOnlyDictionary<(int x, int y), List<ClipdataError>> Errors => _errors;
+    private readonly Dictionary<(int x, int y), List<ClipdataError>> _tileErrors = new();
+    private readonly List<RoomObjectError> _objectErrors = new();
+    private IReadOnlyList<RuleError> _errors = Array.Empty<RuleError>();
+
+    /// <summary>Clipdata warnings, keyed by tile.</summary>
+    public IReadOnlyDictionary<(int x, int y), List<ClipdataError>> TileErrors => _tileErrors;
+
+    /// <summary>Room object warnings.</summary>
+    public IReadOnlyList<RoomObjectError> ObjectErrors => _objectErrors;
+
+    /// <summary>
+    /// Snapshot of all warnings (clipdata and objects). A new list is created on every
+    /// change, so consumers may keep the reference until the next <see cref="ErrorsChanged"/>.
+    /// </summary>
+    public IReadOnlyList<RuleError> Errors => _errors;
 
     public event System.Action<RuleValidator>? ErrorsChanged;
 
-    public RuleValidator(Backgrounds grid, IEnumerable<IClipdataRule> allRules)
+    public RuleValidator(Room room, IEnumerable<IClipdataRule> clipdataRules, IEnumerable<IRoomObjectRule> objectRules)
     {
-        _rules = allRules
-            .Where(r => Program.Config.IsRuleEnabled(r.RuleKey) && isCorrectGame(r))
-            .ToList();
-
-        _maxRadius = _rules.Max(r => r.NeighborhoodRadius);
-        _grid = grid;
-    }
-
-    private bool isCorrectGame(IClipdataRule rule)
-    {
-        if (rule.ZmExclusive && rule.MfExclusive) throw new Exception("Rule cannot be both ZM and MF exclusive");
-        if (rule.ZmExclusive && Version.IsMF) return false;
-        if (rule.MfExclusive && !Version.IsMF) return false;
-        return true;
+        _room = room;
+        _clipdataRules = clipdataRules.Where(r => r.IsActive()).ToList();
+        _objectRules = objectRules.Where(r => r.IsActive()).ToList();
+        _maxRadius = _clipdataRules.Select(r => r.NeighborhoodRadius).DefaultIfEmpty(0).Max();
     }
 
     public bool HasErrorAt(int x, int y) =>
-        _errors.TryGetValue((x, y), out var list) && list.Count > 0;
+        _tileErrors.TryGetValue((x, y), out var list) && list.Count > 0;
 
-    private void AddError(int x, int y, ClipdataError error)
+    private void Publish()
     {
-        if (!_errors.TryGetValue((x, y), out var list))
+        _errors = _tileErrors.Values
+            .SelectMany(l => l)
+            .Cast<RuleError>()
+            .Concat(_objectErrors)
+            .ToList();
+        ErrorsChanged?.Invoke(this);
+    }
+
+    #region Clipdata
+
+    private void AddTileError(int x, int y, ClipdataError error)
+    {
+        if (!_tileErrors.TryGetValue((x, y), out var list))
         {
             list = new List<ClipdataError>();
-            _errors[(x, y)] = list;
+            _tileErrors[(x, y)] = list;
         }
         list.Add(error);
     }
 
     private void ValidateTile(int x, int y)
     {
-        var ctx = new TileContext { X = x, Y = y, Grid = _grid };
-        foreach (var rule in _rules)
+        var ctx = new TileContext { X = x, Y = y, Grid = Grid };
+        foreach (var rule in _clipdataRules)
         {
             var error = rule.Check(ctx);
             if (error != null)
-                AddError(x, y, error);
+                AddTileError(x, y, error);
         }
+    }
+
+    private void ValidateAllTiles()
+    {
+        _tileErrors.Clear();
+        if (_clipdataRules.Count == 0) return;
+
+        for (int y = 0; y < Grid.height; y++)
+            for (int x = 0; x < Grid.width; x++)
+                ValidateTile(x, y);
     }
 
     /// <summary>
     /// Re-validates the neighborhood around a single changed tile.
     /// </summary>
-    public void OnTileChanged(int x, int y)
-    {
-        for (int dy = -_maxRadius; dy <= _maxRadius; dy++)
-            for (int dx = -_maxRadius; dx <= _maxRadius; dx++)
-                _errors.Remove((x + dx, y + dy));
-
-        for (int dy = -_maxRadius; dy <= _maxRadius; dy++)
-            for (int dx = -_maxRadius; dx <= _maxRadius; dx++)
-            {
-                int tx = x + dx;
-                int ty = y + dy;
-                if (tx >= _grid.width || ty >= _grid.height || tx < 0 || ty < 0) continue;
-                ValidateTile(tx, ty);
-            }
-
-        ErrorsChanged?.Invoke(this);
-    }
+    public void OnTileChanged(int x, int y) => OnTilesChanged(new[] { (x, y) });
 
     /// <summary>
     /// Re-validates the union of neighborhoods around many changed tiles.
-    /// Use this for fill/paste/brush operations.
+    /// Use this for fill/paste/brush operations. Object rules are re-run as
+    /// well, since they may depend on the clipdata.
     /// </summary>
     public void OnTilesChanged(IEnumerable<(int x, int y)> changedTiles)
     {
@@ -96,19 +106,60 @@ public class RuleValidator
                 {
                     int tx = x + dx;
                     int ty = y + dy;
-                    if (tx >= _grid.width || ty >= _grid.height || tx < 0 || ty < 0) continue;
+                    if (tx >= Grid.width || ty >= Grid.height || tx < 0 || ty < 0) continue;
                     affected.Add((tx, ty));
                 }
         }
 
         foreach (var pos in affected)
-            _errors.Remove(pos);
+            _tileErrors.Remove(pos);
 
         foreach (var (x, y) in affected)
             ValidateTile(x, y);
 
-        ErrorsChanged?.Invoke(this);
+        ValidateAllObjects();
+        Publish();
     }
+
+    #endregion
+
+    #region Room objects
+
+    private IEnumerable<RoomObjectContext> EnumerateObjects()
+    {
+        for (int i = 0; i < _room.doorList.Count; i++)
+            yield return new RoomObjectContext { Object = _room.doorList[i], Index = i, Room = _room };
+        for (int i = 0; i < _room.scrollList.Count; i++)
+            yield return new RoomObjectContext { Object = _room.scrollList[i], Index = i, Room = _room };
+        for (int i = 0; i < _room.enemyList.Count; i++)
+            yield return new RoomObjectContext { Object = _room.enemyList[i], Index = i, Room = _room };
+    }
+
+    private void ValidateAllObjects()
+    {
+        _objectErrors.Clear();
+        if (_objectRules.Count == 0) return;
+
+        foreach (var ctx in EnumerateObjects())
+            foreach (var rule in _objectRules)
+            {
+                var error = rule.Check(ctx);
+                if (error != null)
+                    _objectErrors.Add(error);
+            }
+    }
+
+    /// <summary>
+    /// Re-validates all room objects. Call after a door, scroll or sprite was
+    /// added, removed or edited, or when the active enemy list changes.
+    /// </summary>
+    public void OnObjectsChanged()
+    {
+        ValidateAllObjects();
+        Publish();
+    }
+
+    #endregion
 
     /// <summary>
     /// Full re-validation of the entire room. Use on room load or when
@@ -117,12 +168,8 @@ public class RuleValidator
     /// </summary>
     public void ValidateRoom()
     {
-        _errors.Clear();
-
-        for (int y = 0; y < _grid.height; y++)
-            for (int x = 0; x < _grid.width; x++)
-                ValidateTile(x, y);
-
-        ErrorsChanged?.Invoke(this);
+        ValidateAllTiles();
+        ValidateAllObjects();
+        Publish();
     }
 }

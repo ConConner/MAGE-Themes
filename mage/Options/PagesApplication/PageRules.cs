@@ -20,8 +20,8 @@ public partial class PageRules : UserControl, IReloadablePage
 {
     private class RuleItem
     {
-        public IClipdataRule Rule { get; }
-        public RuleItem(IClipdataRule rule) => Rule = rule;
+        public IRule Rule { get; }
+        public RuleItem(IRule rule) => Rule = rule;
 
         public override string ToString() => Rule.Name;
     }
@@ -43,7 +43,7 @@ public partial class PageRules : UserControl, IReloadablePage
 
     private void populateRulesList()
     {
-        IEnumerable<IClipdataRule> allRules = Program.Services.GetServices<IClipdataRule>();
+        IEnumerable<IRule> allRules = Program.Services.GetServices<IRule>();
 
         var zmExclusive = allRules.Where(r => r.ZmExclusive);
         var mfExclusive = allRules.Where(r => r.MfExclusive);
@@ -63,7 +63,7 @@ public partial class PageRules : UserControl, IReloadablePage
         FormMain.Instance.RoomRuleValidationSettingsChanged();
     }
 
-    private void PopulateBox(CheckedListBox clb, IEnumerable<IClipdataRule> rules)
+    private void PopulateBox(CheckedListBox clb, IEnumerable<IRule> rules)
     {
         clb.BeginUpdate();
         clb.Items.Clear();
