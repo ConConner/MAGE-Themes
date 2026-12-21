@@ -15,4 +15,11 @@ public readonly struct TileContext
         Block? b = Grid.GetBlockClamped(X + dx, Y + dy);
         return b ?? new();
     }
+
+    /// <summary>Whether the tile at the given offset lies inside the room.</summary>
+    public bool InBounds(int dx, int dy)
+    {
+        int x = X + dx, y = Y + dy;
+        return x >= 0 && y >= 0 && x < Grid.width && y < Grid.height;
+    }
 }

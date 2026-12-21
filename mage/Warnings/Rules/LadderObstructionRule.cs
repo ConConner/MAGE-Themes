@@ -16,16 +16,29 @@ public class LadderObstructionRule : IClipdataRule
     public ClipdataError? Check(TileContext ctx)
     {
         var self = ctx.Get(0, 0);
-        if (!self.IsCeilingLadder() && !self.IsLeftWallLadder() && !self.IsRightWallLadder()) return null;
 
-        var left = ctx.Get(-1, 0);
-        var right = ctx.Get(1, 0);
-        var bottom = ctx.Get(0, 1);
+        // offset of the tile on the ladder's attachable side, and how to name that side
+        (int dx, int dy, string side)? attachable =
+            self.IsCeilingLadder() ? (0, 1, "below") :
+            self.IsRightWallLadder() ? (-1, 0, "left of") :
+            self.IsLeftWallLadder() ? (1, 0, "right of") :
+            null;
+        if (attachable is not var (dx, dy, side)) return null;
 
-        if (self.IsCeilingLadder() && bottom.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description);
-        if (self.IsRightWallLadder() && left.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description);
-        if (self.IsLeftWallLadder() && right.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description);
+        // ctx.Get returns air outside the room, so a solid neighbor is always inside it
+        if (!ctx.Get(dx, dy).IsSolid()) return null;
 
-        return null;
+        return new ClipdataError(ctx.X, ctx.Y, this, $"The block {side} this ladder is solid")
+        {
+            Fixes = GenerateFixes(ctx.X, ctx.Y, ctx.X + dx, ctx.Y + dy, side)
+        };
     }
+
+    private static List<FixStrategy> GenerateFixes(int x, int y, int blockX, int blockY, string side) =>
+    [
+        FixStrategy.SetClipdata($"Replace the block {side} the ladder with air",
+            blockX, blockY, 0x00, "Remove ladder obstruction"),
+        FixStrategy.SetClipdata("Remove the ladder",
+            x, y, 0x00, "Remove ladder"),
+    ];
 }

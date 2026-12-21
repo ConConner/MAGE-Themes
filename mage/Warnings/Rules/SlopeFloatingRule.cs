@@ -19,8 +19,12 @@ public class SlopeFloatingRule : IClipdataRule
         if (!self.IsSlope()) return null;
 
         var below = ctx.Get(0, 1);
-        if (!below.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this,
-            Description);
+        if (!below.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description)
+        {
+            Fixes = ClipdataFixes.List(
+                ClipdataFixes.PlaceSolid(ctx, 0, 1, "Place a solid block below the slope"),
+                ClipdataFixes.RemoveSlope(ctx))
+        };
 
         return null;
     }

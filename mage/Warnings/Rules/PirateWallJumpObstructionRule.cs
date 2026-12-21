@@ -21,7 +21,13 @@ public class PirateWallJumpObstructionRule : IClipdataRule
         var left = ctx.Get(-1, 0);
         var right = ctx.Get(1, 0);
 
-        if (left.IsSolid() && right.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description);
+        if (left.IsSolid() && right.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description)
+        {
+            Fixes = ClipdataFixes.List(
+                ClipdataFixes.RemoveTile(ctx, -1, 0, "Replace the left wall with air", "Remove wall"),
+                ClipdataFixes.RemoveTile(ctx, 1, 0, "Replace the right wall with air", "Remove wall"),
+                ClipdataFixes.RemoveTile(ctx, 0, 0, "Remove the wall jump point", "Remove wall jump point"))
+        };
 
         return null;
     }

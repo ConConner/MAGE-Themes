@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Drawing;
 
 namespace mage.Warnings;
@@ -20,6 +21,8 @@ public abstract class RuleError
 
     /// <summary>Text shown in the "Position" column of the warning list.</summary>
     public virtual string PositionText => $"({Hex.ToString(X)}, {Hex.ToString(Y)})";
+
+    public IReadOnlyList<FixStrategy> Fixes { get; init; } = [];
 
     protected RuleError(Rectangle area, IRule rule, string message)
     {

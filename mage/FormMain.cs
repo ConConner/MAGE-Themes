@@ -3873,5 +3873,24 @@ namespace mage
         {
             roomView.HighlightedWarning = obj.Area;
         }
+
+        private void errorList_FixRequested(RuleError error, FixStrategy fix)
+        {
+            if (room == null) return;
+
+            // the action is built from the room as it is now; null means the fix no longer applies
+            RoomAction? action = fix.CreateAction(room);
+            if (action == null) return;
+
+            PerformAction(action);
+
+            // same as the room view's own remove commands: indices of a removed object are stale now
+            if (action is AddRemoveRoomObject)
+            {
+                selEnemy = -1;
+                selDoor = -1;
+                selScroll = -1;
+            }
+        }
     }
 }

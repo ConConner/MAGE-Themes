@@ -2129,6 +2129,7 @@
             errorList.TabIndex = 1;
             errorList.WarningIcon = Properties.Resources.error;
             errorList.ErrorActivated += errorList_ErrorActivated;
+            errorList.FixRequested += errorList_FixRequested;
             // 
             // groupBox_viewBG
             // 

@@ -24,7 +24,14 @@ public class UnderwaterTankRule : IClipdataRule
         var bottom = ctx.Get(0, 1);
 
         if (!left.IsWater() && !right.IsWater() && !top.IsWater() && !bottom.IsWater())
-            return new(ctx.X, ctx.Y, this, Description);
+            return new(ctx.X, ctx.Y, this, Description)
+            {
+                Fixes = ClipdataFixes.List(
+                    self.RegularVariant() is ushort regular
+                        ? ClipdataFixes.SetTile(ctx, 0, 0, regular, "Replace with the matching regular tank", "Replace tank")
+                        : null,
+                    ClipdataFixes.RemoveTile(ctx, 0, 0, "Remove the tank", "Remove tank"))
+            };
 
         return null;
     }

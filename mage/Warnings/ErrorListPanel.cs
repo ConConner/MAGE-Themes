@@ -28,6 +28,11 @@ public class ErrorListPanel : UserControl
 
     public event Action<RuleError>? ErrorActivated;
 
+    /// <summary>Raised when the user picks a fix from a warning's context menu.</summary>
+    public event Action<RuleError, FixStrategy>? FixRequested;
+
+    private readonly ContextMenuStrip _fixMenu = new();
+
     public ErrorListPanel()
     {
         SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint, true);
@@ -82,6 +87,24 @@ public class ErrorListPanel : UserControl
         _list.KeyDown += (_, e) =>
         {
             if (e.KeyCode == Keys.Enter) ActivateSelected();
+            // context menu key / Shift+F10 open the fix menu for the selected row
+            if (e.KeyCode == Keys.Apps || (e.KeyCode == Keys.F10 && e.Shift))
+            {
+                e.Handled = true;
+                if (_list.SelectedIndices.Count == 0) return;
+                int i = _list.SelectedIndices[0];
+                Rectangle r = _list.GetItemRect(i);
+                ShowFixMenu(i, new Point(r.Left + _list.Columns[0].Width, r.Bottom));
+            }
+        };
+        _list.MouseUp += (_, e) =>
+        {
+            if (e.Button != MouseButtons.Right) return;
+            var item = _list.HitTest(e.Location).Item;
+            if (item is null) return;
+            item.Selected = true;
+            item.Focused = true;
+            ShowFixMenu(item.Index, e.Location);
         };
         _list.MouseMove += (_, e) => SetHovered(_list.HitTest(e.Location).Item?.Index ?? -1);
         _list.MouseLeave += (_, _) => SetHovered(-1);
@@ -238,6 +261,40 @@ public class ErrorListPanel : UserControl
         _suppressActivate = true;
         try { ErrorActivated?.Invoke(_items[i]); }
         finally { _suppressActivate = false; }
+    }
+
+    #endregion
+
+    #region Fixes
+
+    private void ShowFixMenu(int index, Point location)
+    {
+        if (index < 0 || index >= _items.Length) return;
+        RuleError error = _items[index];
+
+        _fixMenu.Items.Clear();
+        // the renderer reads the project theme when it's created, so make a fresh one
+        // each time to pick up theme changes
+        _fixMenu.Renderer = new ContextMenuCustomRenderer();
+
+        _fixMenu.Items.Add(new ToolStripLabel("Fixes") { Font = new Font(Font, FontStyle.Bold) });
+        _fixMenu.Items.Add(new ToolStripSeparator());
+
+        if (error.Fixes.Count == 0)
+        {
+            _fixMenu.Items.Add(new ToolStripMenuItem("No fixes available") { Enabled = false });
+        }
+        else
+        {
+            foreach (FixStrategy fix in error.Fixes)
+            {
+                var item = new ToolStripMenuItem(fix.Description);
+                item.Click += (_, _) => FixRequested?.Invoke(error, fix);
+                _fixMenu.Items.Add(item);
+            }
+        }
+
+        _fixMenu.Show(_list, location);
     }
 
     #endregion
