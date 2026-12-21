@@ -302,8 +302,7 @@ public partial class FlatTextBox : UserControl
     private void textBox_MouseUp(object sender, MouseEventArgs e)
     {
         if (e.Button != MouseButtons.Right || !ValueBox) return;
-        RecentOffsets.ContextTextBox = this;
-        RecentOffsets.Context.Show(this, new Point(0, this.Height));
+        RecentOffsets.Show(this, new Point(0, this.Height));
     }
 
     #endregion

@@ -46,6 +46,8 @@
             menuItem_editBGs = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_editObjects = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_fill = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_door = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_stamp = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator17 = new System.Windows.Forms.ToolStripSeparator();
             menuItem_forceClipdata = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator19 = new System.Windows.Forms.ToolStripSeparator();
@@ -146,6 +148,7 @@
             menuItem_LZ77decomp = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator23 = new System.Windows.Forms.ToolStripSeparator();
             menuItem_tileBuilder = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_stampEditor = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_add = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addBG = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addEnemyset = new System.Windows.Forms.ToolStripMenuItem();
@@ -153,6 +156,8 @@
             menuItem_addTileset = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addSpriteset = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_addAnim = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_addGraphics = new System.Windows.Forms.ToolStripMenuItem();
+            menuItem_addPalette = new System.Windows.Forms.ToolStripMenuItem();
             tweaksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_patches = new System.Windows.Forms.ToolStripMenuItem();
             menuItem_clearRom = new System.Windows.Forms.ToolStripMenuItem();
@@ -224,6 +229,7 @@
             contextItem_testRoom = new System.Windows.Forms.ToolStripMenuItem();
             panel_fillSettings = new System.Windows.Forms.Panel();
             checkBox_fillNeighbouring = new System.Windows.Forms.CheckBox();
+            toolStrip_doorSettings = new System.Windows.Forms.ToolStrip();
             toolStrip_room = new System.Windows.Forms.ToolStrip();
             toolStrip_undo = new System.Windows.Forms.ToolStripSplitButton();
             toolStrip_redo = new System.Windows.Forms.ToolStripSplitButton();
@@ -231,6 +237,8 @@
             toolStrip_editBGs = new System.Windows.Forms.ToolStripButton();
             toolStrip_editObjects = new System.Windows.Forms.ToolStripButton();
             toolStrip_fill = new System.Windows.Forms.ToolStripButton();
+            toolStrip_door = new System.Windows.Forms.ToolStripButton();
+            toolStrip_stamp = new System.Windows.Forms.ToolStripButton();
             toolStripSeparator32 = new System.Windows.Forms.ToolStripSeparator();
             toolStrip_swapLayers = new System.Windows.Forms.ToolStripDropDownButton();
             toolStrip_moveToBg0 = new System.Windows.Forms.ToolStripMenuItem();
@@ -414,7 +422,7 @@
             // 
             // menuStrip_edit
             // 
-            menuStrip_edit.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_editBGs, menuItem_editObjects, menuItem_fill, toolStripSeparator17, menuItem_forceClipdata, toolStripSeparator19, menuItem_undo, menuItem_redo, toolStripSeparator4, menuItem_editBG0, menuItem_editBG1, menuItem_editBG2, menuItem_editCLP });
+            menuStrip_edit.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_editBGs, menuItem_editObjects, menuItem_fill, menuItem_door, menuItem_stamp, toolStripSeparator17, menuItem_forceClipdata, toolStripSeparator19, menuItem_undo, menuItem_redo, toolStripSeparator4, menuItem_editBG0, menuItem_editBG1, menuItem_editBG2, menuItem_editCLP });
             menuStrip_edit.Enabled = false;
             menuStrip_edit.Name = "menuStrip_edit";
             menuStrip_edit.Size = new System.Drawing.Size(39, 20);
@@ -443,6 +451,22 @@
             menuItem_fill.Size = new System.Drawing.Size(187, 22);
             menuItem_fill.Text = "Fill Editing Mode";
             menuItem_fill.Click += toolStrip_fill_Click;
+            // 
+            // menuItem_door
+            // 
+            menuItem_door.Image = Properties.Resources.shortcut_hatch_blue;
+            menuItem_door.Name = "menuItem_door";
+            menuItem_door.Size = new System.Drawing.Size(187, 22);
+            menuItem_door.Text = "Door Placing Mode";
+            menuItem_door.Click += toolStrip_door_Click;
+            // 
+            // menuItem_stamp
+            // 
+            menuItem_stamp.Image = Properties.Resources.shape_group;
+            menuItem_stamp.Name = "menuItem_stamp";
+            menuItem_stamp.Size = new System.Drawing.Size(187, 22);
+            menuItem_stamp.Text = "Stamp Placing Mode";
+            menuItem_stamp.Click += toolStrip_stamp_Click;
             // 
             // toolStripSeparator17
             // 
@@ -894,7 +918,7 @@
             // 
             // menuStrip_tools
             // 
-            menuStrip_tools.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_roomOptions, menuItem_testRoom, menuItem_clipShortcuts, toolStripSeparator28, menuItem_bookmarks, toolStripSeparator2, menuItem_import, menuItem_export, bulkToolStripMenuItem, menuItem_compression, toolStripSeparator23, menuItem_tileBuilder, menuItem_add, tweaksToolStripMenuItem, menuItem_patches, menuItem_clearRom, seperator_flip, menuItem_flip_h, menuItem_flip_v });
+            menuStrip_tools.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_roomOptions, menuItem_testRoom, menuItem_clipShortcuts, toolStripSeparator28, menuItem_bookmarks, toolStripSeparator2, menuItem_import, menuItem_export, bulkToolStripMenuItem, menuItem_compression, toolStripSeparator23, menuItem_tileBuilder, menuItem_stampEditor, menuItem_add, tweaksToolStripMenuItem, menuItem_patches, menuItem_clearRom, seperator_flip, menuItem_flip_h, menuItem_flip_v });
             menuStrip_tools.Enabled = false;
             menuStrip_tools.Name = "menuStrip_tools";
             menuStrip_tools.Size = new System.Drawing.Size(47, 20);
@@ -1168,9 +1192,17 @@
             menuItem_tileBuilder.Text = "Map Tile Builder";
             menuItem_tileBuilder.Click += menuItem_tileBuilder_Click;
             // 
+            // menuItem_stampEditor
+            // 
+            menuItem_stampEditor.Image = Properties.Resources.plugin_edit;
+            menuItem_stampEditor.Name = "menuItem_stampEditor";
+            menuItem_stampEditor.Size = new System.Drawing.Size(180, 22);
+            menuItem_stampEditor.Text = "Stamp Editor";
+            menuItem_stampEditor.Click += menuItem_stampEditor_Click;
+            // 
             // menuItem_add
             // 
-            menuItem_add.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_addBG, menuItem_addEnemyset, menuItem_addRoom, menuItem_addTileset, menuItem_addSpriteset, menuItem_addAnim });
+            menuItem_add.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { menuItem_addBG, menuItem_addEnemyset, menuItem_addRoom, menuItem_addTileset, menuItem_addSpriteset, menuItem_addAnim, menuItem_addGraphics, menuItem_addPalette });
             menuItem_add.Image = Properties.Resources.toolbar_add;
             menuItem_add.Name = "menuItem_add";
             menuItem_add.Size = new System.Drawing.Size(180, 22);
@@ -1217,6 +1249,20 @@
             menuItem_addAnim.Size = new System.Drawing.Size(144, 22);
             menuItem_addAnim.Text = "Animation";
             menuItem_addAnim.Click += menuItem_addItem_Click;
+            // 
+            // menuItem_addGraphics
+            // 
+            menuItem_addGraphics.Name = "menuItem_addGraphics";
+            menuItem_addGraphics.Size = new System.Drawing.Size(144, 22);
+            menuItem_addGraphics.Text = "Graphics";
+            menuItem_addGraphics.Click += menuItem_addItem_Click;
+            // 
+            // menuItem_addPalette
+            // 
+            menuItem_addPalette.Name = "menuItem_addPalette";
+            menuItem_addPalette.Size = new System.Drawing.Size(144, 22);
+            menuItem_addPalette.Text = "Palette";
+            menuItem_addPalette.Click += menuItem_addItem_Click;
             // 
             // tweaksToolStripMenuItem
             // 
@@ -1653,6 +1699,7 @@
             // 
             groupBox_room.Controls.Add(panel_room);
             groupBox_room.Controls.Add(panel_fillSettings);
+            groupBox_room.Controls.Add(toolStrip_doorSettings);
             groupBox_room.Controls.Add(toolStrip_room);
             groupBox_room.Controls.Add(splitter_issues);
             groupBox_room.Controls.Add(errorList);
@@ -1835,10 +1882,21 @@
             ToolTip.SetToolTip(checkBox_fillNeighbouring, "Only fill tiles connected to the clicked tile. Otherwise every matching tile in the room is filled.");
             checkBox_fillNeighbouring.UseVisualStyleBackColor = true;
             // 
+            // toolStrip_doorSettings
+            // 
+            toolStrip_doorSettings.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            toolStrip_doorSettings.Location = new System.Drawing.Point(4, 44);
+            toolStrip_doorSettings.Name = "toolStrip_doorSettings";
+            toolStrip_doorSettings.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
+            toolStrip_doorSettings.Size = new System.Drawing.Size(497, 25);
+            toolStrip_doorSettings.TabIndex = 4;
+            toolStrip_doorSettings.Text = "Door settings";
+            toolStrip_doorSettings.Visible = false;
+            // 
             // toolStrip_room
             // 
             toolStrip_room.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            toolStrip_room.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStrip_undo, toolStrip_redo, toolStripSeparator9, toolStrip_editBGs, toolStrip_editObjects, toolStrip_fill, toolStripSeparator32, toolStrip_swapLayers, toolStripSeparator15, toolStrip_viewSprites, toolStrip_outlineSprites, toolStrip_outlineDoors, toolStrip_outlineScrolls, toolStrip_outlineEffect, toolStripSeparator10, button_roomZoomIn, button_roomZoomOut, label_roomZoom });
+            toolStrip_room.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStrip_undo, toolStrip_redo, toolStripSeparator9, toolStrip_editBGs, toolStrip_editObjects, toolStrip_fill, toolStrip_door, toolStrip_stamp, toolStripSeparator32, toolStrip_swapLayers, toolStripSeparator15, toolStrip_viewSprites, toolStrip_outlineSprites, toolStrip_outlineDoors, toolStrip_outlineScrolls, toolStrip_outlineEffect, toolStripSeparator10, button_roomZoomIn, button_roomZoomOut, label_roomZoom });
             toolStrip_room.Location = new System.Drawing.Point(4, 19);
             toolStrip_room.Name = "toolStrip_room";
             toolStrip_room.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
@@ -1900,6 +1958,26 @@
             toolStrip_fill.Size = new System.Drawing.Size(23, 22);
             toolStrip_fill.Text = "Fill editing mode";
             toolStrip_fill.Click += toolStrip_fill_Click;
+            // 
+            // toolStrip_door
+            // 
+            toolStrip_door.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            toolStrip_door.Image = Properties.Resources.shortcut_hatch_blue;
+            toolStrip_door.ImageTransparentColor = System.Drawing.Color.Magenta;
+            toolStrip_door.Name = "toolStrip_door";
+            toolStrip_door.Size = new System.Drawing.Size(23, 22);
+            toolStrip_door.Text = "Door placing mode";
+            toolStrip_door.Click += toolStrip_door_Click;
+            // 
+            // toolStrip_stamp
+            // 
+            toolStrip_stamp.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            toolStrip_stamp.Image = Properties.Resources.plugin;
+            toolStrip_stamp.ImageTransparentColor = System.Drawing.Color.Magenta;
+            toolStrip_stamp.Name = "toolStrip_stamp";
+            toolStrip_stamp.Size = new System.Drawing.Size(23, 22);
+            toolStrip_stamp.Text = "Stamp placing mode";
+            toolStrip_stamp.Click += toolStrip_stamp_Click;
             // 
             // toolStripSeparator32
             // 
@@ -2051,6 +2129,7 @@
             errorList.TabIndex = 1;
             errorList.WarningIcon = Properties.Resources.error;
             errorList.ErrorActivated += errorList_ErrorActivated;
+            errorList.FixRequested += errorList_FixRequested;
             // 
             // groupBox_viewBG
             // 
@@ -2781,6 +2860,8 @@
         private System.Windows.Forms.ToolStripMenuItem menuItem_addTileset;
         private System.Windows.Forms.ToolStripMenuItem menuItem_addSpriteset;
         private System.Windows.Forms.ToolStripMenuItem menuItem_addAnim;
+        private System.Windows.Forms.ToolStripMenuItem menuItem_addGraphics;
+        private System.Windows.Forms.ToolStripMenuItem menuItem_addPalette;
         private System.Windows.Forms.ToolStripMenuItem menuItem_exportBG0image;
         private System.Windows.Forms.ToolStripButton toolStrip_add;
         private System.Windows.Forms.ToolStripMenuItem menuItem_physicsEditor;
@@ -2886,6 +2967,12 @@
         private System.Windows.Forms.ToolStripMenuItem toolStrip_moveToBg1;
         private System.Windows.Forms.ToolStripMenuItem toolStrip_moveToBg2;
         private System.Windows.Forms.ToolStripMenuItem menuItem_fill;
+        private System.Windows.Forms.ToolStripMenuItem menuItem_door;
+        private System.Windows.Forms.ToolStripButton toolStrip_door;
+        private System.Windows.Forms.ToolStripMenuItem menuItem_stamp;
+        private System.Windows.Forms.ToolStripButton toolStrip_stamp;
+        private System.Windows.Forms.ToolStripMenuItem menuItem_stampEditor;
+        private System.Windows.Forms.ToolStrip toolStrip_doorSettings;
     }
 }
 

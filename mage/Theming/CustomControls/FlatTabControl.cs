@@ -26,6 +26,11 @@ namespace mage.Theming.CustomControls
 
         public override Color BackColor { get; set; }
         public Color BorderColor { get; set; }
+
+        // BackColor/BorderColor are only assigned by ThemeSwitcher at runtime, so they are
+        // Color.Empty in the WinForms designer and would paint as fully transparent there.
+        private Color EffectiveBackColor => BackColor.IsEmpty ? SystemColors.Control : BackColor;
+        private Color EffectiveBorderColor => BorderColor.IsEmpty ? SystemColors.ControlDark : BorderColor;
         public override Color ForeColor { get => base.ForeColor; set => base.ForeColor = value; }
 
         public FlatTabControl()
@@ -81,7 +86,7 @@ namespace mage.Theming.CustomControls
 
             //----------------------------
             // fill client area
-            Brush br = new SolidBrush(BackColor); //(SystemColors.Control); UPDATED
+            Brush br = new SolidBrush(EffectiveBackColor);
             g.FillRectangle(br, TabControlArea);
             br.Dispose();
             //----------------------------
@@ -90,7 +95,7 @@ namespace mage.Theming.CustomControls
             // draw border
             int nDelta = SystemInformation.Border3DSize.Width;
 
-            Pen border = new Pen(BorderColor);
+            Pen border = new Pen(EffectiveBorderColor);
             TabArea.Inflate(nDelta, nDelta);
             g.DrawRectangle(border, TabArea);
             border.Dispose();
@@ -191,7 +196,8 @@ namespace mage.Theming.CustomControls
             //----------------------------
             // draw border
             //g.DrawRectangle(SystemPens.ControlDark, recBounds);
-            g.DrawPolygon(new Pen(BorderColor), pt);
+            using (Pen tabBorder = new Pen(EffectiveBorderColor))
+                g.DrawPolygon(tabBorder, pt);
 
             if (bSelected)
             {
@@ -262,11 +268,11 @@ namespace mage.Theming.CustomControls
             Rectangle r0 = new Rectangle();
             Win32.GetClientRect(scUpDown.Handle, ref r0);
 
-            Brush br = new SolidBrush(BackColor);
+            Brush br = new SolidBrush(EffectiveBackColor);
             g.FillRectangle(br, r0);
             br.Dispose();
 
-            Pen border = new Pen(BorderColor);
+            Pen border = new Pen(EffectiveBorderColor);
             Rectangle rborder = r0;
             rborder.Inflate(-1, -1);
             g.DrawRectangle(border, rborder);
@@ -300,10 +306,12 @@ namespace mage.Theming.CustomControls
             g.SmoothingMode = SmoothingMode.AntiAlias;
             if (this.TabCount > 0)
             {
+                // ProjectTheme is null in the WinForms designer, so fall back to a system color there
+                Color disabledColor = ThemeSwitcher.ProjectTheme?.TextColorDisabled ?? SystemColors.GrayText;
                 Rectangle r3 = this.GetTabRect(0);
-                Brush leftArrowBrush = r3.Left < TabControlArea.Left ? new SolidBrush(ForeColor) : new SolidBrush(ThemeSwitcher.ProjectTheme.TextColorDisabled);
+                Brush leftArrowBrush = r3.Left < TabControlArea.Left ? new SolidBrush(ForeColor) : new SolidBrush(disabledColor);
                 r3 = this.GetTabRect(this.TabCount - 1);
-                Brush rightArrowBrush = r3.Right > (TabControlArea.Width - r0.Width) ? new SolidBrush(ForeColor) : new SolidBrush(ThemeSwitcher.ProjectTheme.TextColorDisabled);
+                Brush rightArrowBrush = r3.Right > (TabControlArea.Width - r0.Width) ? new SolidBrush(ForeColor) : new SolidBrush(disabledColor);
 
                 g.FillPolygon(leftArrowBrush, leftArrow);
                 g.FillPolygon(rightArrowBrush, rightArrow);
@@ -405,24 +413,26 @@ namespace mage.Theming.CustomControls
                     {
                         //------------------------
                         // redraw
+                        // Always release the DC and validate, even if drawing throws. Otherwise the
+                        // DC leaks and Windows re-sends WM_PAINT forever, flooding the message loop.
                         IntPtr hDC = Win32.GetWindowDC(scUpDown.Handle);
-                        Graphics g = Graphics.FromHdc(hDC);
+                        try
+                        {
+                            using (Graphics g = Graphics.FromHdc(hDC))
+                                DrawIcons(g);
+                        }
+                        finally
+                        {
+                            Win32.ReleaseDC(scUpDown.Handle, hDC);
 
-                        DrawIcons(g);
+                            // return 0 (processed)
+                            m.Result = IntPtr.Zero;
 
-                        g.Dispose();
-                        Win32.ReleaseDC(scUpDown.Handle, hDC);
-                        //------------------------
-
-                        // return 0 (processed)
-                        m.Result = IntPtr.Zero;
-
-                        //------------------------
-                        // validate current rect
-                        Rectangle rect = new Rectangle();
-
-                        Win32.GetClientRect(scUpDown.Handle, ref rect);
-                        Win32.ValidateRect(scUpDown.Handle, ref rect);
+                            // validate current rect
+                            Rectangle rect = new Rectangle();
+                            Win32.GetClientRect(scUpDown.Handle, ref rect);
+                            Win32.ValidateRect(scUpDown.Handle, ref rect);
+                        }
                         //------------------------
                     }
                     return 1;

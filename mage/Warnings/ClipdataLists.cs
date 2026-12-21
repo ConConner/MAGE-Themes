@@ -54,6 +54,33 @@ public static class ClipdataLists
     public static bool IsUnderwaterTank(this Block b) => mf ? mfUnderwaterTanks.Contains(b.CLP) : zmUnderwaterTanks.Contains(b.CLP);
     public static bool IsRegularTank(this Block b) => b.IsTank() && !b.IsHiddenTank() && !b.IsUnderwaterTank();
 
+    // regular tank -> underwater tank of the same item (see the clipdata lists in Resources/Lists)
+    private static readonly FrozenDictionary<int, ushort> zmRegularToUnderwater = new Dictionary<int, ushort>
+    {
+        { 0x5C, 0x7C }, // energy
+        { 0x5D, 0x7D }, // missile
+        { 0x5E, 0x7E }, // super missile
+        { 0x5F, 0x7F }, // power bomb
+    }.ToFrozenDictionary();
+    private static readonly FrozenDictionary<int, ushort> mfRegularToUnderwater = new Dictionary<int, ushort>
+    {
+        { 0x62, 0x66 }, // missile
+        { 0x63, 0x67 }, // energy
+        { 0x68, 0x6A }, // power bomb
+    }.ToFrozenDictionary();
+    private static readonly FrozenDictionary<int, ushort> zmUnderwaterToRegular =
+        zmRegularToUnderwater.ToFrozenDictionary(kv => (int)kv.Value, kv => (ushort)kv.Key);
+    private static readonly FrozenDictionary<int, ushort> mfUnderwaterToRegular =
+        mfRegularToUnderwater.ToFrozenDictionary(kv => (int)kv.Value, kv => (ushort)kv.Key);
+
+    /// <summary>The underwater tank holding the same item as this regular tank, if any.</summary>
+    public static ushort? UnderwaterVariant(this Block b)
+        => (mf ? mfRegularToUnderwater : zmRegularToUnderwater).TryGetValue(b.CLP, out ushort v) ? v : null;
+
+    /// <summary>The regular tank holding the same item as this underwater tank, if any.</summary>
+    public static ushort? RegularVariant(this Block b)
+        => (mf ? mfUnderwaterToRegular : zmUnderwaterToRegular).TryGetValue(b.CLP, out ushort v) ? v : null;
+
     // OTHER CLIPDATA
     public static bool IsWater(this Block b) => b.CLP == 0x1B;
     public static bool IsCeilingLadder(this Block b) => mf && b.CLP == 0x18;

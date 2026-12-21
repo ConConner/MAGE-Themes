@@ -11,6 +11,8 @@ namespace mage
     {
         // properties
         public int Offset { get { return addr; } }
+        public bool Compressed => compressed;
+        public int TileCount => data.Length / 0x20;
 
         // fields
         public byte[] data;
@@ -40,6 +42,34 @@ namespace mage
             this.compressed = true;
 
             GetData(bs);
+        }
+
+        /// <summary>Largest decompressed size accepted as compressed graphics (0x10000 = all of BG VRAM).</summary>
+        public const int MaxCompressedSize = 0x10000;
+
+        /// <summary>
+        /// Loads LZ77 compressed graphics at <paramref name="offset"/>, or returns null if the data there isn't valid compressed graphics.
+        /// Besides decoding without errors (back references and reads stay in bounds), the decompressed size
+        /// must be a whole number of tiles and at most <see cref="MaxCompressedSize"/>.
+        /// Uncompressed data can still pass this by chance, so treat the result as a guess.
+        /// </summary>
+        public static GFX TryLoadCompressed(ByteStream bs, int offset, int width = 32)
+        {
+            if (offset < 0 || offset + 4 > bs.Length) return null;
+            if (bs.Read8(offset) != 0x10) return null;
+
+            int size = (int)((uint)bs.Read32(offset) >> 8);
+            if (size == 0 || size % 0x20 != 0 || size > MaxCompressedSize) return null;
+
+            try
+            {
+                GFX gfx = new GFX(bs, offset, width);
+                return gfx.origLen == 0 ? null : gfx;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         // constructor (blank)
@@ -347,6 +377,17 @@ namespace mage
             if (localX % 2 == 0) b = (byte)((b & 0xF0) | (palIndex & 0x0F));
             else b = (byte)((b & 0x0F) | ((palIndex & 0x0F) << 4));
             data[finalIndex] = b;
+        }
+
+        /// <summary>
+        /// Replaces the graphics data in place and recomputes the height from the new length.
+        /// The object is kept (not recreated) so editor actions referencing it stay valid.
+        /// <see cref="origLen"/> and the address are untouched, so <see cref="Write"/> still knows the old footprint and repoints if needed.
+        /// </summary>
+        public void SetData(byte[] newData)
+        {
+            data = newData;
+            height = Math.Max((int)Math.Ceiling((double)data.Length / (width * 0x20)), 1);
         }
 
         public void Write(ByteStream dst, bool export)

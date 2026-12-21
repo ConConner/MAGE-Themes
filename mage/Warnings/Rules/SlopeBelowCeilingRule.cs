@@ -19,8 +19,12 @@ public class SlopeBelowCeilingRule : IClipdataRule
         if (!self.IsSlope()) return null;
 
         var above = ctx.Get(0, -1);
-        if (above.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this,
-            Description);
+        if (above.IsSolid()) return new ClipdataError(ctx.X, ctx.Y, this, Description)
+        {
+            Fixes = ClipdataFixes.List(
+                ClipdataFixes.RemoveTile(ctx, 0, -1, "Replace the ceiling above the slope with air", "Remove ceiling"),
+                ClipdataFixes.RemoveSlope(ctx))
+        };
 
         return null;
     }

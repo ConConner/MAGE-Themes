@@ -41,6 +41,8 @@ namespace mage
             }
         }
 
+        public override Rectangle TileBounds => new Rectangle(xStart, yStart, xEnd - xStart + 1, yEnd - yStart + 1);
+
         public override RoomObject Copy()
         {
             Door copy = new Door();

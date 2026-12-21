@@ -54,12 +54,19 @@ static class Program
     {
         var services = new ServiceCollection();
 
-        var ruleInterface = typeof(IClipdataRule);
+        // Every rule is registered once as a singleton and exposed under IRule (all rules,
+        // used by the settings page) and under its specific rule interface (used by the validator).
+        Type[] ruleInterfaces = [typeof(IRule), typeof(IClipdataRule), typeof(IRoomObjectRule)];
         var ruleTypes = Assembly.GetExecutingAssembly()
             .GetTypes()
-            .Where(t => ruleInterface.IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract);
+            .Where(t => typeof(IRule).IsAssignableFrom(t) && !t.IsInterface && !t.IsAbstract);
 
-        foreach (var ruleType in ruleTypes) services.AddSingleton(ruleInterface, ruleType);
+        foreach (var ruleType in ruleTypes)
+        {
+            services.AddSingleton(ruleType);
+            foreach (var ruleInterface in ruleInterfaces.Where(i => i.IsAssignableFrom(ruleType)))
+                services.AddSingleton(ruleInterface, sp => sp.GetRequiredService(ruleType));
+        }
 
         return services.BuildServiceProvider();
     }

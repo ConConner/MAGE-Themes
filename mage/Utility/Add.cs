@@ -231,6 +231,35 @@ namespace mage
             return offset;
         }
 
+        /// <summary>
+        /// Writes new graphics (raw 4bpp tile data) into free space and returns the offset they were placed at.
+        /// Nothing points to them yet, so the caller has to hand the offset to whatever uses them.
+        /// </summary>
+        public static int NewGraphics(byte[] gfxData, bool compressed)
+        {
+            ByteStream src;
+            if (compressed)
+            {
+                src = new ByteStream();
+                Compress.CompLZ77(new ByteStream(gfxData), gfxData.Length, src);
+            }
+            else
+            {
+                src = new ByteStream(gfxData);
+            }
+
+            return ROM.Stream.AddData(src);
+        }
+
+        /// <summary>
+        /// Writes a new palette (raw GBA colors, 0x20 bytes per row) into free space and returns the offset it was placed at.
+        /// Nothing points to it yet, so the caller has to hand the offset to whatever uses it.
+        /// </summary>
+        public static int NewPalette(byte[] palData)
+        {
+            return ROM.Stream.AddData(new ByteStream(palData));
+        }
+
         private static int LZ77GfxCopy(int offset)
         {
             ByteStream romStream = ROM.Stream;

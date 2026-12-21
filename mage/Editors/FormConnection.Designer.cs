@@ -49,15 +49,17 @@
             label_areaDoor = new System.Windows.Forms.Label();
             tabControl = new mage.Theming.CustomControls.FlatTabControl();
             tabPage_area = new System.Windows.Forms.TabPage();
+            panel_areaBottom = new System.Windows.Forms.Panel();
             tabPage_event = new System.Windows.Forms.TabPage();
-            textBox_event = new mage.Theming.CustomControls.FlatTextBox();
-            label_event = new System.Windows.Forms.Label();
-            textBox_eventDstDoor = new mage.Theming.CustomControls.FlatTextBox();
-            label_eventDstArea = new System.Windows.Forms.Label();
             listView_doorEvents = new System.Windows.Forms.ListView();
             columnHeader1 = new System.Windows.Forms.ColumnHeader();
             columnHeader2 = new System.Windows.Forms.ColumnHeader();
             columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            panel_eventBottom = new System.Windows.Forms.Panel();
+            textBox_event = new mage.Theming.CustomControls.FlatTextBox();
+            label_event = new System.Windows.Forms.Label();
+            textBox_eventDstDoor = new mage.Theming.CustomControls.FlatTextBox();
+            label_eventDstArea = new System.Windows.Forms.Label();
             label_eventDoor = new System.Windows.Forms.Label();
             button_eventAdd = new System.Windows.Forms.Button();
             label_eventRoom = new System.Windows.Forms.Label();
@@ -72,13 +74,14 @@
             textBox_eventSrcDoor = new mage.Theming.CustomControls.FlatTextBox();
             label_eventDstRoom = new System.Windows.Forms.Label();
             tabPage_locNames = new System.Windows.Forms.TabPage();
-            comboBox_locLanguage = new mage.Theming.CustomControls.FlatComboBox();
-            label1 = new System.Windows.Forms.Label();
-            textBox_locDstRoom = new mage.Theming.CustomControls.FlatTextBox();
             listView_locNames = new System.Windows.Forms.ListView();
             columnHeader4 = new System.Windows.Forms.ColumnHeader();
             columnHeader5 = new System.Windows.Forms.ColumnHeader();
             columnHeader6 = new System.Windows.Forms.ColumnHeader();
+            panel_locBottom = new System.Windows.Forms.Panel();
+            comboBox_locLanguage = new mage.Theming.CustomControls.FlatComboBox();
+            label1 = new System.Windows.Forms.Label();
+            textBox_locDstRoom = new mage.Theming.CustomControls.FlatTextBox();
             button_locAdd = new System.Windows.Forms.Button();
             label_locRoom = new System.Windows.Forms.Label();
             button_locRemove = new System.Windows.Forms.Button();
@@ -91,6 +94,12 @@
             textBox_locText = new mage.Theming.CustomControls.FlatTextBox();
             label_locName = new System.Windows.Forms.Label();
             tabPage_hatchLock = new System.Windows.Forms.TabPage();
+            listView_lockHatches = new System.Windows.Forms.ListView();
+            columnHeader_lockDst = new System.Windows.Forms.ColumnHeader();
+            columnHeader_lockEvent = new System.Windows.Forms.ColumnHeader();
+            columnHeader_lockWhen = new System.Windows.Forms.ColumnHeader();
+            columnHeader_lockHatches = new System.Windows.Forms.ColumnHeader();
+            panel_lockBottom = new System.Windows.Forms.Panel();
             radioButton_lockAfter = new System.Windows.Forms.RadioButton();
             radioButton_lockBefore = new System.Windows.Forms.RadioButton();
             listBox_lockHatches = new System.Windows.Forms.ListBox();
@@ -98,11 +107,6 @@
             label_lockEvent = new System.Windows.Forms.Label();
             textBox_lockRoom = new mage.Theming.CustomControls.FlatTextBox();
             label_lockRoom = new System.Windows.Forms.Label();
-            listView_lockHatches = new System.Windows.Forms.ListView();
-            columnHeader_lockDst = new System.Windows.Forms.ColumnHeader();
-            columnHeader_lockEvent = new System.Windows.Forms.ColumnHeader();
-            columnHeader_lockWhen = new System.Windows.Forms.ColumnHeader();
-            columnHeader_lockHatches = new System.Windows.Forms.ColumnHeader();
             button_lockAdd = new System.Windows.Forms.Button();
             button_lockRemove = new System.Windows.Forms.Button();
             label_lockArea = new System.Windows.Forms.Label();
@@ -113,22 +117,26 @@
             statusLabel_changes = new System.Windows.Forms.ToolStripStatusLabel();
             tabControl.SuspendLayout();
             tabPage_area.SuspendLayout();
+            panel_areaBottom.SuspendLayout();
             tabPage_event.SuspendLayout();
+            panel_eventBottom.SuspendLayout();
             tabPage_locNames.SuspendLayout();
+            panel_locBottom.SuspendLayout();
             tabPage_hatchLock.SuspendLayout();
+            panel_lockBottom.SuspendLayout();
             statusStrip.SuspendLayout();
             SuspendLayout();
             // 
             // listView_areaConnections
             // 
+            listView_areaConnections.Dock = System.Windows.Forms.DockStyle.Fill;
             listView_areaConnections.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader_src, columnHeader_dst });
             listView_areaConnections.FullRowSelect = true;
             listView_areaConnections.GridLines = true;
-            listView_areaConnections.Location = new System.Drawing.Point(7, 7);
-            listView_areaConnections.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            listView_areaConnections.Location = new System.Drawing.Point(6, 6);
             listView_areaConnections.MultiSelect = false;
             listView_areaConnections.Name = "listView_areaConnections";
-            listView_areaConnections.Size = new System.Drawing.Size(628, 187);
+            listView_areaConnections.Size = new System.Drawing.Size(539, 166);
             listView_areaConnections.TabIndex = 0;
             listView_areaConnections.UseCompatibleStateImageBehavior = false;
             listView_areaConnections.View = System.Windows.Forms.View.Details;
@@ -147,10 +155,9 @@
             // button_areaAdd
             // 
             button_areaAdd.Enabled = false;
-            button_areaAdd.Location = new System.Drawing.Point(7, 218);
-            button_areaAdd.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_areaAdd.Location = new System.Drawing.Point(0, 20);
             button_areaAdd.Name = "button_areaAdd";
-            button_areaAdd.Size = new System.Drawing.Size(88, 27);
+            button_areaAdd.Size = new System.Drawing.Size(75, 23);
             button_areaAdd.TabIndex = 1;
             button_areaAdd.Text = "Add";
             button_areaAdd.UseVisualStyleBackColor = true;
@@ -159,10 +166,9 @@
             // button_areaRemove
             // 
             button_areaRemove.Enabled = false;
-            button_areaRemove.Location = new System.Drawing.Point(7, 252);
-            button_areaRemove.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_areaRemove.Location = new System.Drawing.Point(0, 49);
             button_areaRemove.Name = "button_areaRemove";
-            button_areaRemove.Size = new System.Drawing.Size(88, 27);
+            button_areaRemove.Size = new System.Drawing.Size(75, 23);
             button_areaRemove.TabIndex = 2;
             button_areaRemove.Text = "Remove";
             button_areaRemove.UseVisualStyleBackColor = true;
@@ -171,20 +177,18 @@
             // label_areaSource
             // 
             label_areaSource.AutoSize = true;
-            label_areaSource.Location = new System.Drawing.Point(106, 224);
-            label_areaSource.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaSource.Location = new System.Drawing.Point(85, 25);
             label_areaSource.Name = "label_areaSource";
-            label_areaSource.Size = new System.Drawing.Size(46, 15);
+            label_areaSource.Size = new System.Drawing.Size(44, 13);
             label_areaSource.TabIndex = 0;
             label_areaSource.Text = "Source:";
             // 
             // label_areaDestination
             // 
             label_areaDestination.AutoSize = true;
-            label_areaDestination.Location = new System.Drawing.Point(106, 255);
-            label_areaDestination.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaDestination.Location = new System.Drawing.Point(85, 52);
             label_areaDestination.Name = "label_areaDestination";
-            label_areaDestination.Size = new System.Drawing.Size(70, 15);
+            label_areaDestination.Size = new System.Drawing.Size(63, 13);
             label_areaDestination.TabIndex = 0;
             label_areaDestination.Text = "Destination:";
             // 
@@ -192,10 +196,9 @@
             // 
             comboBox_areaDstArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_areaDstArea.FormattingEnabled = true;
-            comboBox_areaDstArea.Location = new System.Drawing.Point(187, 252);
-            comboBox_areaDstArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_areaDstArea.Location = new System.Drawing.Point(154, 49);
             comboBox_areaDstArea.Name = "comboBox_areaDstArea";
-            comboBox_areaDstArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_areaDstArea.Size = new System.Drawing.Size(80, 21);
             comboBox_areaDstArea.TabIndex = 5;
             comboBox_areaDstArea.SelectedIndexChanged += control_areaInfo_Changed;
             // 
@@ -203,10 +206,9 @@
             // 
             comboBox_areaSrcArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_areaSrcArea.FormattingEnabled = true;
-            comboBox_areaSrcArea.Location = new System.Drawing.Point(187, 220);
-            comboBox_areaSrcArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_areaSrcArea.Location = new System.Drawing.Point(154, 22);
             comboBox_areaSrcArea.Name = "comboBox_areaSrcArea";
-            comboBox_areaSrcArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_areaSrcArea.Size = new System.Drawing.Size(80, 21);
             comboBox_areaSrcArea.TabIndex = 3;
             comboBox_areaSrcArea.SelectedIndexChanged += control_areaInfo_Changed;
             // 
@@ -216,18 +218,17 @@
             textBox_areaSrcDoor.DisplayBorder = true;
             textBox_areaSrcDoor.HexSanitized = false;
             textBox_areaSrcDoor.HexSanitizedMaxValue = -1;
-            textBox_areaSrcDoor.Location = new System.Drawing.Point(342, 220);
-            textBox_areaSrcDoor.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBox_areaSrcDoor.Location = new System.Drawing.Point(287, 22);
             textBox_areaSrcDoor.MaxLength = 32767;
             textBox_areaSrcDoor.Multiline = false;
             textBox_areaSrcDoor.Name = "textBox_areaSrcDoor";
             textBox_areaSrcDoor.OnTextChanged = null;
-            textBox_areaSrcDoor.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
+            textBox_areaSrcDoor.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
             textBox_areaSrcDoor.PlaceholderText = "";
             textBox_areaSrcDoor.ReadOnly = false;
             textBox_areaSrcDoor.ScrollBars = System.Windows.Forms.ScrollBars.None;
             textBox_areaSrcDoor.SelectionStart = 0;
-            textBox_areaSrcDoor.Size = new System.Drawing.Size(35, 23);
+            textBox_areaSrcDoor.Size = new System.Drawing.Size(30, 23);
             textBox_areaSrcDoor.TabIndex = 4;
             textBox_areaSrcDoor.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_areaSrcDoor.ValueBox = false;
@@ -237,39 +238,35 @@
             // label_areaDstRoom
             // 
             label_areaDstRoom.AutoSize = true;
-            label_areaDstRoom.Location = new System.Drawing.Point(294, 255);
-            label_areaDstRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaDstRoom.Location = new System.Drawing.Point(246, 52);
             label_areaDstRoom.Name = "label_areaDstRoom";
-            label_areaDstRoom.Size = new System.Drawing.Size(13, 15);
+            label_areaDstRoom.Size = new System.Drawing.Size(12, 13);
             label_areaDstRoom.TabIndex = 0;
             label_areaDstRoom.Text = "–";
             // 
             // label_areaSrcRoom
             // 
             label_areaSrcRoom.AutoSize = true;
-            label_areaSrcRoom.Location = new System.Drawing.Point(294, 224);
-            label_areaSrcRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaSrcRoom.Location = new System.Drawing.Point(246, 25);
             label_areaSrcRoom.Name = "label_areaSrcRoom";
-            label_areaSrcRoom.Size = new System.Drawing.Size(13, 15);
+            label_areaSrcRoom.Size = new System.Drawing.Size(12, 13);
             label_areaSrcRoom.TabIndex = 0;
             label_areaSrcRoom.Text = "–";
             // 
             // label_areaDstDoor
             // 
             label_areaDstDoor.AutoSize = true;
-            label_areaDstDoor.Location = new System.Drawing.Point(342, 255);
-            label_areaDstDoor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaDstDoor.Location = new System.Drawing.Point(287, 52);
             label_areaDstDoor.Name = "label_areaDstDoor";
-            label_areaDstDoor.Size = new System.Drawing.Size(13, 15);
+            label_areaDstDoor.Size = new System.Drawing.Size(12, 13);
             label_areaDstDoor.TabIndex = 0;
             label_areaDstDoor.Text = "–";
             // 
             // button_areaClose
             // 
-            button_areaClose.Location = new System.Drawing.Point(411, 252);
-            button_areaClose.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_areaClose.Location = new System.Drawing.Point(346, 49);
             button_areaClose.Name = "button_areaClose";
-            button_areaClose.Size = new System.Drawing.Size(88, 27);
+            button_areaClose.Size = new System.Drawing.Size(75, 23);
             button_areaClose.TabIndex = 7;
             button_areaClose.Text = "Close";
             button_areaClose.UseVisualStyleBackColor = true;
@@ -278,10 +275,9 @@
             // button_areaApply
             // 
             button_areaApply.Enabled = false;
-            button_areaApply.Location = new System.Drawing.Point(411, 218);
-            button_areaApply.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_areaApply.Location = new System.Drawing.Point(346, 20);
             button_areaApply.Name = "button_areaApply";
-            button_areaApply.Size = new System.Drawing.Size(88, 27);
+            button_areaApply.Size = new System.Drawing.Size(75, 23);
             button_areaApply.TabIndex = 6;
             button_areaApply.Text = "Apply";
             button_areaApply.UseVisualStyleBackColor = true;
@@ -291,8 +287,7 @@
             // 
             label_areaArea.AutoSize = true;
             label_areaArea.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_areaArea.Location = new System.Drawing.Point(183, 202);
-            label_areaArea.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaArea.Location = new System.Drawing.Point(151, 6);
             label_areaArea.Name = "label_areaArea";
             label_areaArea.Size = new System.Drawing.Size(29, 13);
             label_areaArea.TabIndex = 0;
@@ -302,8 +297,7 @@
             // 
             label_areaRoom.AutoSize = true;
             label_areaRoom.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_areaRoom.Location = new System.Drawing.Point(294, 202);
-            label_areaRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaRoom.Location = new System.Drawing.Point(246, 6);
             label_areaRoom.Name = "label_areaRoom";
             label_areaRoom.Size = new System.Drawing.Size(35, 13);
             label_areaRoom.TabIndex = 0;
@@ -313,8 +307,7 @@
             // 
             label_areaDoor.AutoSize = true;
             label_areaDoor.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_areaDoor.Location = new System.Drawing.Point(342, 202);
-            label_areaDoor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_areaDoor.Location = new System.Drawing.Point(287, 6);
             label_areaDoor.Name = "label_areaDoor";
             label_areaDoor.Size = new System.Drawing.Size(30, 13);
             label_areaDoor.TabIndex = 0;
@@ -322,151 +315,74 @@
             // 
             // tabControl
             // 
+            tabControl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             tabControl.BorderColor = System.Drawing.Color.Silver;
             tabControl.Controls.Add(tabPage_area);
             tabControl.Controls.Add(tabPage_event);
             tabControl.Controls.Add(tabPage_locNames);
             tabControl.Controls.Add(tabPage_hatchLock);
-            tabControl.Location = new System.Drawing.Point(14, 14);
-            tabControl.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            tabControl.Location = new System.Drawing.Point(12, 12);
             tabControl.Name = "tabControl";
             tabControl.SelectedIndex = 0;
-            tabControl.Size = new System.Drawing.Size(652, 343);
+            tabControl.Size = new System.Drawing.Size(559, 297);
             tabControl.TabIndex = 0;
             tabControl.SelectedIndexChanged += tabControl_SelectedIndexChanged;
             // 
             // tabPage_area
             // 
             tabPage_area.Controls.Add(listView_areaConnections);
-            tabPage_area.Controls.Add(label_areaDoor);
-            tabPage_area.Controls.Add(button_areaAdd);
-            tabPage_area.Controls.Add(label_areaRoom);
-            tabPage_area.Controls.Add(button_areaRemove);
-            tabPage_area.Controls.Add(label_areaArea);
-            tabPage_area.Controls.Add(label_areaSource);
-            tabPage_area.Controls.Add(button_areaClose);
-            tabPage_area.Controls.Add(label_areaDestination);
-            tabPage_area.Controls.Add(button_areaApply);
-            tabPage_area.Controls.Add(comboBox_areaDstArea);
-            tabPage_area.Controls.Add(label_areaDstDoor);
-            tabPage_area.Controls.Add(comboBox_areaSrcArea);
-            tabPage_area.Controls.Add(label_areaSrcRoom);
-            tabPage_area.Controls.Add(textBox_areaSrcDoor);
-            tabPage_area.Controls.Add(label_areaDstRoom);
-            tabPage_area.Location = new System.Drawing.Point(4, 25);
-            tabPage_area.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            tabPage_area.Controls.Add(panel_areaBottom);
+            tabPage_area.Location = new System.Drawing.Point(4, 22);
             tabPage_area.Name = "tabPage_area";
-            tabPage_area.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_area.Size = new System.Drawing.Size(644, 314);
+            tabPage_area.Padding = new System.Windows.Forms.Padding(6, 6, 6, 0);
+            tabPage_area.Size = new System.Drawing.Size(551, 271);
             tabPage_area.TabIndex = 0;
             tabPage_area.Text = "Area Connections";
             // 
+            // panel_areaBottom
+            // 
+            panel_areaBottom.Controls.Add(label_areaDoor);
+            panel_areaBottom.Controls.Add(button_areaAdd);
+            panel_areaBottom.Controls.Add(label_areaRoom);
+            panel_areaBottom.Controls.Add(button_areaRemove);
+            panel_areaBottom.Controls.Add(label_areaArea);
+            panel_areaBottom.Controls.Add(label_areaSource);
+            panel_areaBottom.Controls.Add(button_areaClose);
+            panel_areaBottom.Controls.Add(label_areaDestination);
+            panel_areaBottom.Controls.Add(button_areaApply);
+            panel_areaBottom.Controls.Add(comboBox_areaDstArea);
+            panel_areaBottom.Controls.Add(label_areaDstDoor);
+            panel_areaBottom.Controls.Add(comboBox_areaSrcArea);
+            panel_areaBottom.Controls.Add(label_areaSrcRoom);
+            panel_areaBottom.Controls.Add(textBox_areaSrcDoor);
+            panel_areaBottom.Controls.Add(label_areaDstRoom);
+            panel_areaBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            panel_areaBottom.Location = new System.Drawing.Point(0, 178);
+            panel_areaBottom.Name = "panel_areaBottom";
+            panel_areaBottom.Size = new System.Drawing.Size(539, 99);
+            panel_areaBottom.TabIndex = 1;
+            // 
             // tabPage_event
             // 
-            tabPage_event.Controls.Add(textBox_event);
-            tabPage_event.Controls.Add(label_event);
-            tabPage_event.Controls.Add(textBox_eventDstDoor);
-            tabPage_event.Controls.Add(label_eventDstArea);
             tabPage_event.Controls.Add(listView_doorEvents);
-            tabPage_event.Controls.Add(label_eventDoor);
-            tabPage_event.Controls.Add(button_eventAdd);
-            tabPage_event.Controls.Add(label_eventRoom);
-            tabPage_event.Controls.Add(button_eventRemove);
-            tabPage_event.Controls.Add(label_eventArea);
-            tabPage_event.Controls.Add(label_eventSource);
-            tabPage_event.Controls.Add(button_eventClose);
-            tabPage_event.Controls.Add(label_eventDestination);
-            tabPage_event.Controls.Add(button_eventApply);
-            tabPage_event.Controls.Add(comboBox_eventSrcArea);
-            tabPage_event.Controls.Add(label_eventSrcRoom);
-            tabPage_event.Controls.Add(textBox_eventSrcDoor);
-            tabPage_event.Controls.Add(label_eventDstRoom);
-            tabPage_event.Location = new System.Drawing.Point(4, 25);
-            tabPage_event.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            tabPage_event.Controls.Add(panel_eventBottom);
+            tabPage_event.Location = new System.Drawing.Point(4, 22);
             tabPage_event.Name = "tabPage_event";
-            tabPage_event.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            tabPage_event.Size = new System.Drawing.Size(644, 314);
+            tabPage_event.Padding = new System.Windows.Forms.Padding(6, 6, 6, 0);
+            tabPage_event.Size = new System.Drawing.Size(551, 271);
             tabPage_event.TabIndex = 1;
             tabPage_event.Text = "Event Based Connections";
             // 
-            // textBox_event
-            // 
-            textBox_event.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
-            textBox_event.DisplayBorder = true;
-            textBox_event.HexSanitized = false;
-            textBox_event.HexSanitizedMaxValue = -1;
-            textBox_event.Location = new System.Drawing.Point(187, 283);
-            textBox_event.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox_event.MaxLength = 32767;
-            textBox_event.Multiline = false;
-            textBox_event.Name = "textBox_event";
-            textBox_event.OnTextChanged = null;
-            textBox_event.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
-            textBox_event.PlaceholderText = "";
-            textBox_event.ReadOnly = false;
-            textBox_event.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_event.SelectionStart = 0;
-            textBox_event.Size = new System.Drawing.Size(35, 23);
-            textBox_event.TabIndex = 6;
-            textBox_event.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_event.ValueBox = false;
-            textBox_event.WordWrap = true;
-            textBox_event.TextChanged += control_eventInfo_Changed;
-            // 
-            // label_event
-            // 
-            label_event.AutoSize = true;
-            label_event.Location = new System.Drawing.Point(106, 286);
-            label_event.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_event.Name = "label_event";
-            label_event.Size = new System.Drawing.Size(39, 15);
-            label_event.TabIndex = 0;
-            label_event.Text = "Event:";
-            // 
-            // textBox_eventDstDoor
-            // 
-            textBox_eventDstDoor.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
-            textBox_eventDstDoor.DisplayBorder = true;
-            textBox_eventDstDoor.HexSanitized = false;
-            textBox_eventDstDoor.HexSanitizedMaxValue = -1;
-            textBox_eventDstDoor.Location = new System.Drawing.Point(342, 252);
-            textBox_eventDstDoor.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox_eventDstDoor.MaxLength = 32767;
-            textBox_eventDstDoor.Multiline = false;
-            textBox_eventDstDoor.Name = "textBox_eventDstDoor";
-            textBox_eventDstDoor.OnTextChanged = null;
-            textBox_eventDstDoor.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
-            textBox_eventDstDoor.PlaceholderText = "";
-            textBox_eventDstDoor.ReadOnly = false;
-            textBox_eventDstDoor.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_eventDstDoor.SelectionStart = 0;
-            textBox_eventDstDoor.Size = new System.Drawing.Size(35, 23);
-            textBox_eventDstDoor.TabIndex = 5;
-            textBox_eventDstDoor.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_eventDstDoor.ValueBox = false;
-            textBox_eventDstDoor.WordWrap = true;
-            textBox_eventDstDoor.TextChanged += control_eventInfo_Changed;
-            // 
-            // label_eventDstArea
-            // 
-            label_eventDstArea.AutoSize = true;
-            label_eventDstArea.Location = new System.Drawing.Point(187, 255);
-            label_eventDstArea.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_eventDstArea.Name = "label_eventDstArea";
-            label_eventDstArea.Size = new System.Drawing.Size(13, 15);
-            label_eventDstArea.TabIndex = 0;
-            label_eventDstArea.Text = "–";
-            // 
             // listView_doorEvents
             // 
+            listView_doorEvents.Dock = System.Windows.Forms.DockStyle.Fill;
             listView_doorEvents.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3 });
             listView_doorEvents.FullRowSelect = true;
             listView_doorEvents.GridLines = true;
-            listView_doorEvents.Location = new System.Drawing.Point(7, 7);
-            listView_doorEvents.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            listView_doorEvents.Location = new System.Drawing.Point(6, 6);
             listView_doorEvents.MultiSelect = false;
             listView_doorEvents.Name = "listView_doorEvents";
-            listView_doorEvents.Size = new System.Drawing.Size(628, 187);
+            listView_doorEvents.Size = new System.Drawing.Size(539, 200);
             listView_doorEvents.TabIndex = 0;
             listView_doorEvents.UseCompatibleStateImageBehavior = false;
             listView_doorEvents.View = System.Windows.Forms.View.Details;
@@ -486,12 +402,100 @@
             columnHeader3.Text = "Destination";
             columnHeader3.Width = 225;
             // 
+            // panel_eventBottom
+            // 
+            panel_eventBottom.Controls.Add(textBox_event);
+            panel_eventBottom.Controls.Add(label_event);
+            panel_eventBottom.Controls.Add(textBox_eventDstDoor);
+            panel_eventBottom.Controls.Add(label_eventDstArea);
+            panel_eventBottom.Controls.Add(label_eventDoor);
+            panel_eventBottom.Controls.Add(button_eventAdd);
+            panel_eventBottom.Controls.Add(label_eventRoom);
+            panel_eventBottom.Controls.Add(button_eventRemove);
+            panel_eventBottom.Controls.Add(label_eventArea);
+            panel_eventBottom.Controls.Add(label_eventSource);
+            panel_eventBottom.Controls.Add(button_eventClose);
+            panel_eventBottom.Controls.Add(label_eventDestination);
+            panel_eventBottom.Controls.Add(button_eventApply);
+            panel_eventBottom.Controls.Add(comboBox_eventSrcArea);
+            panel_eventBottom.Controls.Add(label_eventSrcRoom);
+            panel_eventBottom.Controls.Add(textBox_eventSrcDoor);
+            panel_eventBottom.Controls.Add(label_eventDstRoom);
+            panel_eventBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            panel_eventBottom.Location = new System.Drawing.Point(0, 178);
+            panel_eventBottom.Name = "panel_eventBottom";
+            panel_eventBottom.Size = new System.Drawing.Size(539, 99);
+            panel_eventBottom.TabIndex = 1;
+            // 
+            // textBox_event
+            // 
+            textBox_event.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
+            textBox_event.DisplayBorder = true;
+            textBox_event.HexSanitized = false;
+            textBox_event.HexSanitizedMaxValue = -1;
+            textBox_event.Location = new System.Drawing.Point(154, 76);
+            textBox_event.MaxLength = 32767;
+            textBox_event.Multiline = false;
+            textBox_event.Name = "textBox_event";
+            textBox_event.OnTextChanged = null;
+            textBox_event.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
+            textBox_event.PlaceholderText = "";
+            textBox_event.ReadOnly = false;
+            textBox_event.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_event.SelectionStart = 0;
+            textBox_event.Size = new System.Drawing.Size(30, 23);
+            textBox_event.TabIndex = 6;
+            textBox_event.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_event.ValueBox = false;
+            textBox_event.WordWrap = true;
+            textBox_event.TextChanged += control_eventInfo_Changed;
+            // 
+            // label_event
+            // 
+            label_event.AutoSize = true;
+            label_event.Location = new System.Drawing.Point(85, 79);
+            label_event.Name = "label_event";
+            label_event.Size = new System.Drawing.Size(38, 13);
+            label_event.TabIndex = 0;
+            label_event.Text = "Event:";
+            // 
+            // textBox_eventDstDoor
+            // 
+            textBox_eventDstDoor.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
+            textBox_eventDstDoor.DisplayBorder = true;
+            textBox_eventDstDoor.HexSanitized = false;
+            textBox_eventDstDoor.HexSanitizedMaxValue = -1;
+            textBox_eventDstDoor.Location = new System.Drawing.Point(287, 49);
+            textBox_eventDstDoor.MaxLength = 32767;
+            textBox_eventDstDoor.Multiline = false;
+            textBox_eventDstDoor.Name = "textBox_eventDstDoor";
+            textBox_eventDstDoor.OnTextChanged = null;
+            textBox_eventDstDoor.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
+            textBox_eventDstDoor.PlaceholderText = "";
+            textBox_eventDstDoor.ReadOnly = false;
+            textBox_eventDstDoor.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_eventDstDoor.SelectionStart = 0;
+            textBox_eventDstDoor.Size = new System.Drawing.Size(30, 23);
+            textBox_eventDstDoor.TabIndex = 5;
+            textBox_eventDstDoor.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_eventDstDoor.ValueBox = false;
+            textBox_eventDstDoor.WordWrap = true;
+            textBox_eventDstDoor.TextChanged += control_eventInfo_Changed;
+            // 
+            // label_eventDstArea
+            // 
+            label_eventDstArea.AutoSize = true;
+            label_eventDstArea.Location = new System.Drawing.Point(154, 52);
+            label_eventDstArea.Name = "label_eventDstArea";
+            label_eventDstArea.Size = new System.Drawing.Size(12, 13);
+            label_eventDstArea.TabIndex = 0;
+            label_eventDstArea.Text = "–";
+            // 
             // label_eventDoor
             // 
             label_eventDoor.AutoSize = true;
             label_eventDoor.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_eventDoor.Location = new System.Drawing.Point(342, 202);
-            label_eventDoor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventDoor.Location = new System.Drawing.Point(287, 6);
             label_eventDoor.Name = "label_eventDoor";
             label_eventDoor.Size = new System.Drawing.Size(30, 13);
             label_eventDoor.TabIndex = 0;
@@ -500,10 +504,9 @@
             // button_eventAdd
             // 
             button_eventAdd.Enabled = false;
-            button_eventAdd.Location = new System.Drawing.Point(7, 218);
-            button_eventAdd.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_eventAdd.Location = new System.Drawing.Point(0, 20);
             button_eventAdd.Name = "button_eventAdd";
-            button_eventAdd.Size = new System.Drawing.Size(88, 27);
+            button_eventAdd.Size = new System.Drawing.Size(75, 23);
             button_eventAdd.TabIndex = 1;
             button_eventAdd.Text = "Add";
             button_eventAdd.Click += button_eventAdd_Click;
@@ -512,8 +515,7 @@
             // 
             label_eventRoom.AutoSize = true;
             label_eventRoom.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_eventRoom.Location = new System.Drawing.Point(294, 202);
-            label_eventRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventRoom.Location = new System.Drawing.Point(246, 6);
             label_eventRoom.Name = "label_eventRoom";
             label_eventRoom.Size = new System.Drawing.Size(35, 13);
             label_eventRoom.TabIndex = 0;
@@ -522,10 +524,9 @@
             // button_eventRemove
             // 
             button_eventRemove.Enabled = false;
-            button_eventRemove.Location = new System.Drawing.Point(7, 252);
-            button_eventRemove.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_eventRemove.Location = new System.Drawing.Point(0, 49);
             button_eventRemove.Name = "button_eventRemove";
-            button_eventRemove.Size = new System.Drawing.Size(88, 27);
+            button_eventRemove.Size = new System.Drawing.Size(75, 23);
             button_eventRemove.TabIndex = 2;
             button_eventRemove.Text = "Remove";
             button_eventRemove.Click += button_eventRemove_Click;
@@ -534,8 +535,7 @@
             // 
             label_eventArea.AutoSize = true;
             label_eventArea.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_eventArea.Location = new System.Drawing.Point(183, 202);
-            label_eventArea.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventArea.Location = new System.Drawing.Point(151, 6);
             label_eventArea.Name = "label_eventArea";
             label_eventArea.Size = new System.Drawing.Size(29, 13);
             label_eventArea.TabIndex = 0;
@@ -544,19 +544,17 @@
             // label_eventSource
             // 
             label_eventSource.AutoSize = true;
-            label_eventSource.Location = new System.Drawing.Point(106, 224);
-            label_eventSource.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventSource.Location = new System.Drawing.Point(85, 25);
             label_eventSource.Name = "label_eventSource";
-            label_eventSource.Size = new System.Drawing.Size(46, 15);
+            label_eventSource.Size = new System.Drawing.Size(44, 13);
             label_eventSource.TabIndex = 0;
             label_eventSource.Text = "Source:";
             // 
             // button_eventClose
             // 
-            button_eventClose.Location = new System.Drawing.Point(411, 252);
-            button_eventClose.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_eventClose.Location = new System.Drawing.Point(346, 49);
             button_eventClose.Name = "button_eventClose";
-            button_eventClose.Size = new System.Drawing.Size(88, 27);
+            button_eventClose.Size = new System.Drawing.Size(75, 23);
             button_eventClose.TabIndex = 8;
             button_eventClose.Text = "Close";
             button_eventClose.UseVisualStyleBackColor = true;
@@ -565,20 +563,18 @@
             // label_eventDestination
             // 
             label_eventDestination.AutoSize = true;
-            label_eventDestination.Location = new System.Drawing.Point(106, 255);
-            label_eventDestination.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventDestination.Location = new System.Drawing.Point(85, 52);
             label_eventDestination.Name = "label_eventDestination";
-            label_eventDestination.Size = new System.Drawing.Size(70, 15);
+            label_eventDestination.Size = new System.Drawing.Size(63, 13);
             label_eventDestination.TabIndex = 0;
             label_eventDestination.Text = "Destination:";
             // 
             // button_eventApply
             // 
             button_eventApply.Enabled = false;
-            button_eventApply.Location = new System.Drawing.Point(411, 218);
-            button_eventApply.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_eventApply.Location = new System.Drawing.Point(346, 20);
             button_eventApply.Name = "button_eventApply";
-            button_eventApply.Size = new System.Drawing.Size(88, 27);
+            button_eventApply.Size = new System.Drawing.Size(75, 23);
             button_eventApply.TabIndex = 7;
             button_eventApply.Text = "Apply";
             button_eventApply.UseVisualStyleBackColor = true;
@@ -588,20 +584,18 @@
             // 
             comboBox_eventSrcArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_eventSrcArea.FormattingEnabled = true;
-            comboBox_eventSrcArea.Location = new System.Drawing.Point(187, 220);
-            comboBox_eventSrcArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_eventSrcArea.Location = new System.Drawing.Point(154, 22);
             comboBox_eventSrcArea.Name = "comboBox_eventSrcArea";
-            comboBox_eventSrcArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_eventSrcArea.Size = new System.Drawing.Size(80, 21);
             comboBox_eventSrcArea.TabIndex = 3;
             comboBox_eventSrcArea.SelectedIndexChanged += control_eventInfo_Changed;
             // 
             // label_eventSrcRoom
             // 
             label_eventSrcRoom.AutoSize = true;
-            label_eventSrcRoom.Location = new System.Drawing.Point(294, 224);
-            label_eventSrcRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventSrcRoom.Location = new System.Drawing.Point(246, 25);
             label_eventSrcRoom.Name = "label_eventSrcRoom";
-            label_eventSrcRoom.Size = new System.Drawing.Size(13, 15);
+            label_eventSrcRoom.Size = new System.Drawing.Size(12, 13);
             label_eventSrcRoom.TabIndex = 0;
             label_eventSrcRoom.Text = "–";
             // 
@@ -611,18 +605,17 @@
             textBox_eventSrcDoor.DisplayBorder = true;
             textBox_eventSrcDoor.HexSanitized = false;
             textBox_eventSrcDoor.HexSanitizedMaxValue = -1;
-            textBox_eventSrcDoor.Location = new System.Drawing.Point(342, 220);
-            textBox_eventSrcDoor.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBox_eventSrcDoor.Location = new System.Drawing.Point(287, 22);
             textBox_eventSrcDoor.MaxLength = 32767;
             textBox_eventSrcDoor.Multiline = false;
             textBox_eventSrcDoor.Name = "textBox_eventSrcDoor";
             textBox_eventSrcDoor.OnTextChanged = null;
-            textBox_eventSrcDoor.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
+            textBox_eventSrcDoor.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
             textBox_eventSrcDoor.PlaceholderText = "";
             textBox_eventSrcDoor.ReadOnly = false;
             textBox_eventSrcDoor.ScrollBars = System.Windows.Forms.ScrollBars.None;
             textBox_eventSrcDoor.SelectionStart = 0;
-            textBox_eventSrcDoor.Size = new System.Drawing.Size(35, 23);
+            textBox_eventSrcDoor.Size = new System.Drawing.Size(30, 23);
             textBox_eventSrcDoor.TabIndex = 4;
             textBox_eventSrcDoor.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_eventSrcDoor.ValueBox = false;
@@ -632,92 +625,33 @@
             // label_eventDstRoom
             // 
             label_eventDstRoom.AutoSize = true;
-            label_eventDstRoom.Location = new System.Drawing.Point(294, 255);
-            label_eventDstRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_eventDstRoom.Location = new System.Drawing.Point(246, 52);
             label_eventDstRoom.Name = "label_eventDstRoom";
-            label_eventDstRoom.Size = new System.Drawing.Size(13, 15);
+            label_eventDstRoom.Size = new System.Drawing.Size(12, 13);
             label_eventDstRoom.TabIndex = 0;
             label_eventDstRoom.Text = "–";
             // 
             // tabPage_locNames
             // 
-            tabPage_locNames.Controls.Add(comboBox_locLanguage);
-            tabPage_locNames.Controls.Add(label1);
-            tabPage_locNames.Controls.Add(textBox_locDstRoom);
             tabPage_locNames.Controls.Add(listView_locNames);
-            tabPage_locNames.Controls.Add(button_locAdd);
-            tabPage_locNames.Controls.Add(label_locRoom);
-            tabPage_locNames.Controls.Add(button_locRemove);
-            tabPage_locNames.Controls.Add(label_locArea);
-            tabPage_locNames.Controls.Add(label_locDestination);
-            tabPage_locNames.Controls.Add(button_locClose);
-            tabPage_locNames.Controls.Add(label_locText);
-            tabPage_locNames.Controls.Add(button_locApply);
-            tabPage_locNames.Controls.Add(comboBox_locDstArea);
-            tabPage_locNames.Controls.Add(textBox_locText);
-            tabPage_locNames.Controls.Add(label_locName);
-            tabPage_locNames.Location = new System.Drawing.Point(4, 25);
-            tabPage_locNames.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            tabPage_locNames.Controls.Add(panel_locBottom);
+            tabPage_locNames.Location = new System.Drawing.Point(4, 22);
             tabPage_locNames.Name = "tabPage_locNames";
-            tabPage_locNames.Size = new System.Drawing.Size(644, 314);
+            tabPage_locNames.Padding = new System.Windows.Forms.Padding(6, 6, 6, 0);
+            tabPage_locNames.Size = new System.Drawing.Size(551, 271);
             tabPage_locNames.TabIndex = 2;
             tabPage_locNames.Text = "Location Names";
             // 
-            // comboBox_locLanguage
-            // 
-            comboBox_locLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox_locLanguage.FormattingEnabled = true;
-            comboBox_locLanguage.Location = new System.Drawing.Point(187, 283);
-            comboBox_locLanguage.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            comboBox_locLanguage.Name = "comboBox_locLanguage";
-            comboBox_locLanguage.Size = new System.Drawing.Size(93, 23);
-            comboBox_locLanguage.TabIndex = 26;
-            comboBox_locLanguage.SelectedIndexChanged += comboBox_locLanguage_SelectedIndexChanged;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new System.Drawing.Point(106, 286);
-            label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(62, 15);
-            label1.TabIndex = 25;
-            label1.Text = "Language:";
-            // 
-            // textBox_locDstRoom
-            // 
-            textBox_locDstRoom.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
-            textBox_locDstRoom.DisplayBorder = true;
-            textBox_locDstRoom.HexSanitized = false;
-            textBox_locDstRoom.HexSanitizedMaxValue = -1;
-            textBox_locDstRoom.Location = new System.Drawing.Point(294, 220);
-            textBox_locDstRoom.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox_locDstRoom.MaxLength = 32767;
-            textBox_locDstRoom.Multiline = false;
-            textBox_locDstRoom.Name = "textBox_locDstRoom";
-            textBox_locDstRoom.OnTextChanged = null;
-            textBox_locDstRoom.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
-            textBox_locDstRoom.PlaceholderText = "";
-            textBox_locDstRoom.ReadOnly = false;
-            textBox_locDstRoom.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_locDstRoom.SelectionStart = 0;
-            textBox_locDstRoom.Size = new System.Drawing.Size(35, 23);
-            textBox_locDstRoom.TabIndex = 24;
-            textBox_locDstRoom.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_locDstRoom.ValueBox = false;
-            textBox_locDstRoom.WordWrap = true;
-            textBox_locDstRoom.TextChanged += control_locInfo_Changed;
-            // 
             // listView_locNames
             // 
+            listView_locNames.Dock = System.Windows.Forms.DockStyle.Fill;
             listView_locNames.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader4, columnHeader5, columnHeader6 });
             listView_locNames.FullRowSelect = true;
             listView_locNames.GridLines = true;
-            listView_locNames.Location = new System.Drawing.Point(7, 7);
-            listView_locNames.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            listView_locNames.Location = new System.Drawing.Point(6, 6);
             listView_locNames.MultiSelect = false;
             listView_locNames.Name = "listView_locNames";
-            listView_locNames.Size = new System.Drawing.Size(628, 187);
+            listView_locNames.Size = new System.Drawing.Size(539, 200);
             listView_locNames.TabIndex = 8;
             listView_locNames.UseCompatibleStateImageBehavior = false;
             listView_locNames.View = System.Windows.Forms.View.Details;
@@ -737,13 +671,76 @@
             columnHeader6.Text = "Name";
             columnHeader6.Width = 190;
             // 
+            // panel_locBottom
+            // 
+            panel_locBottom.Controls.Add(comboBox_locLanguage);
+            panel_locBottom.Controls.Add(label1);
+            panel_locBottom.Controls.Add(textBox_locDstRoom);
+            panel_locBottom.Controls.Add(button_locAdd);
+            panel_locBottom.Controls.Add(label_locRoom);
+            panel_locBottom.Controls.Add(button_locRemove);
+            panel_locBottom.Controls.Add(label_locArea);
+            panel_locBottom.Controls.Add(label_locDestination);
+            panel_locBottom.Controls.Add(button_locClose);
+            panel_locBottom.Controls.Add(label_locText);
+            panel_locBottom.Controls.Add(button_locApply);
+            panel_locBottom.Controls.Add(comboBox_locDstArea);
+            panel_locBottom.Controls.Add(textBox_locText);
+            panel_locBottom.Controls.Add(label_locName);
+            panel_locBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            panel_locBottom.Location = new System.Drawing.Point(0, 178);
+            panel_locBottom.Name = "panel_locBottom";
+            panel_locBottom.Size = new System.Drawing.Size(539, 99);
+            panel_locBottom.TabIndex = 1;
+            // 
+            // comboBox_locLanguage
+            // 
+            comboBox_locLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox_locLanguage.FormattingEnabled = true;
+            comboBox_locLanguage.Location = new System.Drawing.Point(154, 76);
+            comboBox_locLanguage.Name = "comboBox_locLanguage";
+            comboBox_locLanguage.Size = new System.Drawing.Size(80, 21);
+            comboBox_locLanguage.TabIndex = 26;
+            comboBox_locLanguage.SelectedIndexChanged += comboBox_locLanguage_SelectedIndexChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(85, 79);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(58, 13);
+            label1.TabIndex = 25;
+            label1.Text = "Language:";
+            // 
+            // textBox_locDstRoom
+            // 
+            textBox_locDstRoom.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
+            textBox_locDstRoom.DisplayBorder = true;
+            textBox_locDstRoom.HexSanitized = false;
+            textBox_locDstRoom.HexSanitizedMaxValue = -1;
+            textBox_locDstRoom.Location = new System.Drawing.Point(246, 22);
+            textBox_locDstRoom.MaxLength = 32767;
+            textBox_locDstRoom.Multiline = false;
+            textBox_locDstRoom.Name = "textBox_locDstRoom";
+            textBox_locDstRoom.OnTextChanged = null;
+            textBox_locDstRoom.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
+            textBox_locDstRoom.PlaceholderText = "";
+            textBox_locDstRoom.ReadOnly = false;
+            textBox_locDstRoom.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_locDstRoom.SelectionStart = 0;
+            textBox_locDstRoom.Size = new System.Drawing.Size(30, 23);
+            textBox_locDstRoom.TabIndex = 24;
+            textBox_locDstRoom.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_locDstRoom.ValueBox = false;
+            textBox_locDstRoom.WordWrap = true;
+            textBox_locDstRoom.TextChanged += control_locInfo_Changed;
+            // 
             // button_locAdd
             // 
             button_locAdd.Enabled = false;
-            button_locAdd.Location = new System.Drawing.Point(7, 218);
-            button_locAdd.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_locAdd.Location = new System.Drawing.Point(0, 20);
             button_locAdd.Name = "button_locAdd";
-            button_locAdd.Size = new System.Drawing.Size(88, 27);
+            button_locAdd.Size = new System.Drawing.Size(75, 23);
             button_locAdd.TabIndex = 17;
             button_locAdd.Text = "Add";
             button_locAdd.UseVisualStyleBackColor = true;
@@ -753,8 +750,7 @@
             // 
             label_locRoom.AutoSize = true;
             label_locRoom.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_locRoom.Location = new System.Drawing.Point(294, 202);
-            label_locRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_locRoom.Location = new System.Drawing.Point(246, 6);
             label_locRoom.Name = "label_locRoom";
             label_locRoom.Size = new System.Drawing.Size(35, 13);
             label_locRoom.TabIndex = 10;
@@ -763,10 +759,9 @@
             // button_locRemove
             // 
             button_locRemove.Enabled = false;
-            button_locRemove.Location = new System.Drawing.Point(7, 252);
-            button_locRemove.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_locRemove.Location = new System.Drawing.Point(0, 49);
             button_locRemove.Name = "button_locRemove";
-            button_locRemove.Size = new System.Drawing.Size(88, 27);
+            button_locRemove.Size = new System.Drawing.Size(75, 23);
             button_locRemove.TabIndex = 18;
             button_locRemove.Text = "Remove";
             button_locRemove.UseVisualStyleBackColor = true;
@@ -776,8 +771,7 @@
             // 
             label_locArea.AutoSize = true;
             label_locArea.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, 0);
-            label_locArea.Location = new System.Drawing.Point(183, 202);
-            label_locArea.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_locArea.Location = new System.Drawing.Point(151, 6);
             label_locArea.Name = "label_locArea";
             label_locArea.Size = new System.Drawing.Size(29, 13);
             label_locArea.TabIndex = 11;
@@ -786,19 +780,17 @@
             // label_locDestination
             // 
             label_locDestination.AutoSize = true;
-            label_locDestination.Location = new System.Drawing.Point(106, 224);
-            label_locDestination.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_locDestination.Location = new System.Drawing.Point(85, 25);
             label_locDestination.Name = "label_locDestination";
-            label_locDestination.Size = new System.Drawing.Size(70, 15);
+            label_locDestination.Size = new System.Drawing.Size(63, 13);
             label_locDestination.TabIndex = 12;
             label_locDestination.Text = "Destination:";
             // 
             // button_locClose
             // 
-            button_locClose.Location = new System.Drawing.Point(411, 252);
-            button_locClose.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_locClose.Location = new System.Drawing.Point(346, 49);
             button_locClose.Name = "button_locClose";
-            button_locClose.Size = new System.Drawing.Size(88, 27);
+            button_locClose.Size = new System.Drawing.Size(75, 23);
             button_locClose.TabIndex = 23;
             button_locClose.Text = "Close";
             button_locClose.UseVisualStyleBackColor = true;
@@ -807,20 +799,18 @@
             // label_locText
             // 
             label_locText.AutoSize = true;
-            label_locText.Location = new System.Drawing.Point(106, 255);
-            label_locText.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_locText.Location = new System.Drawing.Point(85, 52);
             label_locText.Name = "label_locText";
-            label_locText.Size = new System.Drawing.Size(31, 15);
+            label_locText.Size = new System.Drawing.Size(31, 13);
             label_locText.TabIndex = 13;
             label_locText.Text = "Text:";
             // 
             // button_locApply
             // 
             button_locApply.Enabled = false;
-            button_locApply.Location = new System.Drawing.Point(411, 218);
-            button_locApply.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_locApply.Location = new System.Drawing.Point(346, 20);
             button_locApply.Name = "button_locApply";
-            button_locApply.Size = new System.Drawing.Size(88, 27);
+            button_locApply.Size = new System.Drawing.Size(75, 23);
             button_locApply.TabIndex = 22;
             button_locApply.Text = "Apply";
             button_locApply.UseVisualStyleBackColor = true;
@@ -830,10 +820,9 @@
             // 
             comboBox_locDstArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_locDstArea.FormattingEnabled = true;
-            comboBox_locDstArea.Location = new System.Drawing.Point(187, 220);
-            comboBox_locDstArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_locDstArea.Location = new System.Drawing.Point(154, 22);
             comboBox_locDstArea.Name = "comboBox_locDstArea";
-            comboBox_locDstArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_locDstArea.Size = new System.Drawing.Size(80, 21);
             comboBox_locDstArea.TabIndex = 19;
             comboBox_locDstArea.SelectedIndexChanged += control_locInfo_Changed;
             // 
@@ -843,18 +832,17 @@
             textBox_locText.DisplayBorder = true;
             textBox_locText.HexSanitized = false;
             textBox_locText.HexSanitizedMaxValue = -1;
-            textBox_locText.Location = new System.Drawing.Point(187, 252);
-            textBox_locText.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            textBox_locText.Location = new System.Drawing.Point(154, 49);
             textBox_locText.MaxLength = 32767;
             textBox_locText.Multiline = false;
             textBox_locText.Name = "textBox_locText";
             textBox_locText.OnTextChanged = null;
-            textBox_locText.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
+            textBox_locText.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
             textBox_locText.PlaceholderText = "";
             textBox_locText.ReadOnly = false;
             textBox_locText.ScrollBars = System.Windows.Forms.ScrollBars.None;
             textBox_locText.SelectionStart = 0;
-            textBox_locText.Size = new System.Drawing.Size(35, 23);
+            textBox_locText.Size = new System.Drawing.Size(30, 23);
             textBox_locText.TabIndex = 20;
             textBox_locText.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             textBox_locText.ValueBox = false;
@@ -864,153 +852,34 @@
             // label_locName
             // 
             label_locName.AutoSize = true;
-            label_locName.Location = new System.Drawing.Point(229, 255);
-            label_locName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_locName.Location = new System.Drawing.Point(190, 52);
             label_locName.Name = "label_locName";
-            label_locName.Size = new System.Drawing.Size(13, 15);
+            label_locName.Size = new System.Drawing.Size(12, 13);
             label_locName.TabIndex = 16;
             label_locName.Text = "–";
             // 
             // tabPage_hatchLock
             // 
             tabPage_hatchLock.BackColor = System.Drawing.SystemColors.Control;
-            tabPage_hatchLock.Controls.Add(radioButton_lockAfter);
-            tabPage_hatchLock.Controls.Add(radioButton_lockBefore);
-            tabPage_hatchLock.Controls.Add(listBox_lockHatches);
-            tabPage_hatchLock.Controls.Add(textBox_lockEvent);
-            tabPage_hatchLock.Controls.Add(label_lockEvent);
-            tabPage_hatchLock.Controls.Add(textBox_lockRoom);
-            tabPage_hatchLock.Controls.Add(label_lockRoom);
             tabPage_hatchLock.Controls.Add(listView_lockHatches);
-            tabPage_hatchLock.Controls.Add(button_lockAdd);
-            tabPage_hatchLock.Controls.Add(button_lockRemove);
-            tabPage_hatchLock.Controls.Add(label_lockArea);
-            tabPage_hatchLock.Controls.Add(button_lockClose);
-            tabPage_hatchLock.Controls.Add(button_lockApply);
-            tabPage_hatchLock.Controls.Add(comboBox_lockArea);
+            tabPage_hatchLock.Controls.Add(panel_lockBottom);
             tabPage_hatchLock.Location = new System.Drawing.Point(4, 25);
-            tabPage_hatchLock.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             tabPage_hatchLock.Name = "tabPage_hatchLock";
-            tabPage_hatchLock.Size = new System.Drawing.Size(644, 314);
+            tabPage_hatchLock.Padding = new System.Windows.Forms.Padding(6, 6, 6, 0);
+            tabPage_hatchLock.Size = new System.Drawing.Size(192, 71);
             tabPage_hatchLock.TabIndex = 3;
             tabPage_hatchLock.Text = "Hatch Lock Events";
             // 
-            // radioButton_lockAfter
-            // 
-            radioButton_lockAfter.AutoSize = true;
-            radioButton_lockAfter.Location = new System.Drawing.Point(200, 285);
-            radioButton_lockAfter.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            radioButton_lockAfter.Name = "radioButton_lockAfter";
-            radioButton_lockAfter.Size = new System.Drawing.Size(51, 19);
-            radioButton_lockAfter.TabIndex = 7;
-            radioButton_lockAfter.TabStop = true;
-            radioButton_lockAfter.Text = "After";
-            radioButton_lockAfter.UseVisualStyleBackColor = true;
-            radioButton_lockAfter.CheckedChanged += control_lockInfo_Changed;
-            // 
-            // radioButton_lockBefore
-            // 
-            radioButton_lockBefore.AutoSize = true;
-            radioButton_lockBefore.Location = new System.Drawing.Point(200, 263);
-            radioButton_lockBefore.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            radioButton_lockBefore.Name = "radioButton_lockBefore";
-            radioButton_lockBefore.Size = new System.Drawing.Size(59, 19);
-            radioButton_lockBefore.TabIndex = 6;
-            radioButton_lockBefore.TabStop = true;
-            radioButton_lockBefore.Text = "Before";
-            radioButton_lockBefore.UseVisualStyleBackColor = true;
-            radioButton_lockBefore.CheckedChanged += control_lockInfo_Changed;
-            // 
-            // listBox_lockHatches
-            // 
-            listBox_lockHatches.FormattingEnabled = true;
-            listBox_lockHatches.Items.AddRange(new object[] { "Hatch 0", "Hatch 1", "Hatch 2", "Hatch 3", "Hatch 4", "Hatch 5" });
-            listBox_lockHatches.Location = new System.Drawing.Point(272, 209);
-            listBox_lockHatches.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            listBox_lockHatches.Name = "listBox_lockHatches";
-            listBox_lockHatches.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
-            listBox_lockHatches.Size = new System.Drawing.Size(123, 94);
-            listBox_lockHatches.TabIndex = 8;
-            listBox_lockHatches.SelectedIndexChanged += control_lockInfo_Changed;
-            // 
-            // textBox_lockEvent
-            // 
-            textBox_lockEvent.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
-            textBox_lockEvent.DisplayBorder = true;
-            textBox_lockEvent.HexSanitized = false;
-            textBox_lockEvent.HexSanitizedMaxValue = -1;
-            textBox_lockEvent.Location = new System.Drawing.Point(158, 271);
-            textBox_lockEvent.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox_lockEvent.MaxLength = 32767;
-            textBox_lockEvent.Multiline = false;
-            textBox_lockEvent.Name = "textBox_lockEvent";
-            textBox_lockEvent.OnTextChanged = null;
-            textBox_lockEvent.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
-            textBox_lockEvent.PlaceholderText = "";
-            textBox_lockEvent.ReadOnly = false;
-            textBox_lockEvent.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_lockEvent.SelectionStart = 0;
-            textBox_lockEvent.Size = new System.Drawing.Size(35, 23);
-            textBox_lockEvent.TabIndex = 5;
-            textBox_lockEvent.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_lockEvent.ValueBox = false;
-            textBox_lockEvent.WordWrap = true;
-            textBox_lockEvent.TextChanged += control_lockInfo_Changed;
-            // 
-            // label_lockEvent
-            // 
-            label_lockEvent.AutoSize = true;
-            label_lockEvent.Location = new System.Drawing.Point(106, 275);
-            label_lockEvent.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_lockEvent.Name = "label_lockEvent";
-            label_lockEvent.Size = new System.Drawing.Size(39, 15);
-            label_lockEvent.TabIndex = 0;
-            label_lockEvent.Text = "Event:";
-            // 
-            // textBox_lockRoom
-            // 
-            textBox_lockRoom.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
-            textBox_lockRoom.DisplayBorder = true;
-            textBox_lockRoom.HexSanitized = false;
-            textBox_lockRoom.HexSanitizedMaxValue = -1;
-            textBox_lockRoom.Location = new System.Drawing.Point(158, 240);
-            textBox_lockRoom.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            textBox_lockRoom.MaxLength = 32767;
-            textBox_lockRoom.Multiline = false;
-            textBox_lockRoom.Name = "textBox_lockRoom";
-            textBox_lockRoom.OnTextChanged = null;
-            textBox_lockRoom.Padding = new System.Windows.Forms.Padding(4, 3, 1, 2);
-            textBox_lockRoom.PlaceholderText = "";
-            textBox_lockRoom.ReadOnly = false;
-            textBox_lockRoom.ScrollBars = System.Windows.Forms.ScrollBars.None;
-            textBox_lockRoom.SelectionStart = 0;
-            textBox_lockRoom.Size = new System.Drawing.Size(35, 23);
-            textBox_lockRoom.TabIndex = 4;
-            textBox_lockRoom.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            textBox_lockRoom.ValueBox = false;
-            textBox_lockRoom.WordWrap = true;
-            textBox_lockRoom.TextChanged += control_lockInfo_Changed;
-            // 
-            // label_lockRoom
-            // 
-            label_lockRoom.AutoSize = true;
-            label_lockRoom.Location = new System.Drawing.Point(106, 243);
-            label_lockRoom.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            label_lockRoom.Name = "label_lockRoom";
-            label_lockRoom.Size = new System.Drawing.Size(42, 15);
-            label_lockRoom.TabIndex = 0;
-            label_lockRoom.Text = "Room:";
-            // 
             // listView_lockHatches
             // 
+            listView_lockHatches.Dock = System.Windows.Forms.DockStyle.Fill;
             listView_lockHatches.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader_lockDst, columnHeader_lockEvent, columnHeader_lockWhen, columnHeader_lockHatches });
             listView_lockHatches.FullRowSelect = true;
             listView_lockHatches.GridLines = true;
-            listView_lockHatches.Location = new System.Drawing.Point(7, 7);
-            listView_lockHatches.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            listView_lockHatches.Location = new System.Drawing.Point(6, 6);
             listView_lockHatches.MultiSelect = false;
             listView_lockHatches.Name = "listView_lockHatches";
-            listView_lockHatches.Size = new System.Drawing.Size(628, 187);
+            listView_lockHatches.Size = new System.Drawing.Size(180, 0);
             listView_lockHatches.TabIndex = 0;
             listView_lockHatches.UseCompatibleStateImageBehavior = false;
             listView_lockHatches.View = System.Windows.Forms.View.Details;
@@ -1035,13 +904,132 @@
             columnHeader_lockHatches.Text = "Hatches";
             columnHeader_lockHatches.Width = 130;
             // 
+            // panel_lockBottom
+            // 
+            panel_lockBottom.Controls.Add(radioButton_lockAfter);
+            panel_lockBottom.Controls.Add(radioButton_lockBefore);
+            panel_lockBottom.Controls.Add(listBox_lockHatches);
+            panel_lockBottom.Controls.Add(textBox_lockEvent);
+            panel_lockBottom.Controls.Add(label_lockEvent);
+            panel_lockBottom.Controls.Add(textBox_lockRoom);
+            panel_lockBottom.Controls.Add(label_lockRoom);
+            panel_lockBottom.Controls.Add(button_lockAdd);
+            panel_lockBottom.Controls.Add(button_lockRemove);
+            panel_lockBottom.Controls.Add(label_lockArea);
+            panel_lockBottom.Controls.Add(button_lockClose);
+            panel_lockBottom.Controls.Add(button_lockApply);
+            panel_lockBottom.Controls.Add(comboBox_lockArea);
+            panel_lockBottom.Dock = System.Windows.Forms.DockStyle.Bottom;
+            panel_lockBottom.Location = new System.Drawing.Point(0, 178);
+            panel_lockBottom.Name = "panel_lockBottom";
+            panel_lockBottom.Size = new System.Drawing.Size(539, 99);
+            panel_lockBottom.TabIndex = 1;
+            // 
+            // radioButton_lockAfter
+            // 
+            radioButton_lockAfter.AutoSize = true;
+            radioButton_lockAfter.Location = new System.Drawing.Point(165, 78);
+            radioButton_lockAfter.Name = "radioButton_lockAfter";
+            radioButton_lockAfter.Size = new System.Drawing.Size(47, 17);
+            radioButton_lockAfter.TabIndex = 7;
+            radioButton_lockAfter.TabStop = true;
+            radioButton_lockAfter.Text = "After";
+            radioButton_lockAfter.UseVisualStyleBackColor = true;
+            radioButton_lockAfter.CheckedChanged += control_lockInfo_Changed;
+            // 
+            // radioButton_lockBefore
+            // 
+            radioButton_lockBefore.AutoSize = true;
+            radioButton_lockBefore.Location = new System.Drawing.Point(165, 59);
+            radioButton_lockBefore.Name = "radioButton_lockBefore";
+            radioButton_lockBefore.Size = new System.Drawing.Size(56, 17);
+            radioButton_lockBefore.TabIndex = 6;
+            radioButton_lockBefore.TabStop = true;
+            radioButton_lockBefore.Text = "Before";
+            radioButton_lockBefore.UseVisualStyleBackColor = true;
+            radioButton_lockBefore.CheckedChanged += control_lockInfo_Changed;
+            // 
+            // listBox_lockHatches
+            // 
+            listBox_lockHatches.FormattingEnabled = true;
+            listBox_lockHatches.Items.AddRange(new object[] { "Hatch 0", "Hatch 1", "Hatch 2", "Hatch 3", "Hatch 4", "Hatch 5" });
+            listBox_lockHatches.Location = new System.Drawing.Point(227, 12);
+            listBox_lockHatches.Name = "listBox_lockHatches";
+            listBox_lockHatches.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple;
+            listBox_lockHatches.Size = new System.Drawing.Size(106, 82);
+            listBox_lockHatches.TabIndex = 8;
+            listBox_lockHatches.SelectedIndexChanged += control_lockInfo_Changed;
+            // 
+            // textBox_lockEvent
+            // 
+            textBox_lockEvent.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
+            textBox_lockEvent.DisplayBorder = true;
+            textBox_lockEvent.HexSanitized = false;
+            textBox_lockEvent.HexSanitizedMaxValue = -1;
+            textBox_lockEvent.Location = new System.Drawing.Point(129, 66);
+            textBox_lockEvent.MaxLength = 32767;
+            textBox_lockEvent.Multiline = false;
+            textBox_lockEvent.Name = "textBox_lockEvent";
+            textBox_lockEvent.OnTextChanged = null;
+            textBox_lockEvent.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
+            textBox_lockEvent.PlaceholderText = "";
+            textBox_lockEvent.ReadOnly = false;
+            textBox_lockEvent.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_lockEvent.SelectionStart = 0;
+            textBox_lockEvent.Size = new System.Drawing.Size(30, 23);
+            textBox_lockEvent.TabIndex = 5;
+            textBox_lockEvent.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_lockEvent.ValueBox = false;
+            textBox_lockEvent.WordWrap = true;
+            textBox_lockEvent.TextChanged += control_lockInfo_Changed;
+            // 
+            // label_lockEvent
+            // 
+            label_lockEvent.AutoSize = true;
+            label_lockEvent.Location = new System.Drawing.Point(85, 69);
+            label_lockEvent.Name = "label_lockEvent";
+            label_lockEvent.Size = new System.Drawing.Size(38, 13);
+            label_lockEvent.TabIndex = 0;
+            label_lockEvent.Text = "Event:";
+            // 
+            // textBox_lockRoom
+            // 
+            textBox_lockRoom.BorderColor = System.Drawing.Color.FromArgb(188, 188, 188);
+            textBox_lockRoom.DisplayBorder = true;
+            textBox_lockRoom.HexSanitized = false;
+            textBox_lockRoom.HexSanitizedMaxValue = -1;
+            textBox_lockRoom.Location = new System.Drawing.Point(129, 39);
+            textBox_lockRoom.MaxLength = 32767;
+            textBox_lockRoom.Multiline = false;
+            textBox_lockRoom.Name = "textBox_lockRoom";
+            textBox_lockRoom.OnTextChanged = null;
+            textBox_lockRoom.Padding = new System.Windows.Forms.Padding(3, 3, 1, 2);
+            textBox_lockRoom.PlaceholderText = "";
+            textBox_lockRoom.ReadOnly = false;
+            textBox_lockRoom.ScrollBars = System.Windows.Forms.ScrollBars.None;
+            textBox_lockRoom.SelectionStart = 0;
+            textBox_lockRoom.Size = new System.Drawing.Size(30, 23);
+            textBox_lockRoom.TabIndex = 4;
+            textBox_lockRoom.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            textBox_lockRoom.ValueBox = false;
+            textBox_lockRoom.WordWrap = true;
+            textBox_lockRoom.TextChanged += control_lockInfo_Changed;
+            // 
+            // label_lockRoom
+            // 
+            label_lockRoom.AutoSize = true;
+            label_lockRoom.Location = new System.Drawing.Point(85, 42);
+            label_lockRoom.Name = "label_lockRoom";
+            label_lockRoom.Size = new System.Drawing.Size(38, 13);
+            label_lockRoom.TabIndex = 0;
+            label_lockRoom.Text = "Room:";
+            // 
             // button_lockAdd
             // 
             button_lockAdd.Enabled = false;
-            button_lockAdd.Location = new System.Drawing.Point(7, 218);
-            button_lockAdd.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_lockAdd.Location = new System.Drawing.Point(0, 20);
             button_lockAdd.Name = "button_lockAdd";
-            button_lockAdd.Size = new System.Drawing.Size(88, 27);
+            button_lockAdd.Size = new System.Drawing.Size(75, 23);
             button_lockAdd.TabIndex = 1;
             button_lockAdd.Text = "Add";
             button_lockAdd.Click += button_lockAdd_Click;
@@ -1049,10 +1037,9 @@
             // button_lockRemove
             // 
             button_lockRemove.Enabled = false;
-            button_lockRemove.Location = new System.Drawing.Point(7, 252);
-            button_lockRemove.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_lockRemove.Location = new System.Drawing.Point(0, 49);
             button_lockRemove.Name = "button_lockRemove";
-            button_lockRemove.Size = new System.Drawing.Size(88, 27);
+            button_lockRemove.Size = new System.Drawing.Size(75, 23);
             button_lockRemove.TabIndex = 2;
             button_lockRemove.Text = "Remove";
             button_lockRemove.Click += button_lockRemove_Click;
@@ -1060,19 +1047,17 @@
             // label_lockArea
             // 
             label_lockArea.AutoSize = true;
-            label_lockArea.Location = new System.Drawing.Point(106, 212);
-            label_lockArea.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            label_lockArea.Location = new System.Drawing.Point(85, 15);
             label_lockArea.Name = "label_lockArea";
-            label_lockArea.Size = new System.Drawing.Size(34, 15);
+            label_lockArea.Size = new System.Drawing.Size(32, 13);
             label_lockArea.TabIndex = 0;
             label_lockArea.Text = "Area:";
             // 
             // button_lockClose
             // 
-            button_lockClose.Location = new System.Drawing.Point(411, 252);
-            button_lockClose.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_lockClose.Location = new System.Drawing.Point(346, 49);
             button_lockClose.Name = "button_lockClose";
-            button_lockClose.Size = new System.Drawing.Size(88, 27);
+            button_lockClose.Size = new System.Drawing.Size(75, 23);
             button_lockClose.TabIndex = 10;
             button_lockClose.Text = "Close";
             button_lockClose.UseVisualStyleBackColor = true;
@@ -1081,10 +1066,9 @@
             // button_lockApply
             // 
             button_lockApply.Enabled = false;
-            button_lockApply.Location = new System.Drawing.Point(411, 218);
-            button_lockApply.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            button_lockApply.Location = new System.Drawing.Point(346, 20);
             button_lockApply.Name = "button_lockApply";
-            button_lockApply.Size = new System.Drawing.Size(88, 27);
+            button_lockApply.Size = new System.Drawing.Size(75, 23);
             button_lockApply.TabIndex = 9;
             button_lockApply.Text = "Apply";
             button_lockApply.UseVisualStyleBackColor = true;
@@ -1094,20 +1078,18 @@
             // 
             comboBox_lockArea.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox_lockArea.FormattingEnabled = true;
-            comboBox_lockArea.Location = new System.Drawing.Point(158, 209);
-            comboBox_lockArea.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            comboBox_lockArea.Location = new System.Drawing.Point(129, 12);
             comboBox_lockArea.Name = "comboBox_lockArea";
-            comboBox_lockArea.Size = new System.Drawing.Size(93, 23);
+            comboBox_lockArea.Size = new System.Drawing.Size(80, 21);
             comboBox_lockArea.TabIndex = 3;
             comboBox_lockArea.SelectedIndexChanged += control_lockInfo_Changed;
             // 
             // statusStrip
             // 
             statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { statusLabel_changes });
-            statusStrip.Location = new System.Drawing.Point(0, 363);
+            statusStrip.Location = new System.Drawing.Point(0, 312);
             statusStrip.Name = "statusStrip";
-            statusStrip.Padding = new System.Windows.Forms.Padding(1, 0, 16, 0);
-            statusStrip.Size = new System.Drawing.Size(673, 22);
+            statusStrip.Size = new System.Drawing.Size(577, 22);
             statusStrip.TabIndex = 1;
             // 
             // statusLabel_changes
@@ -1118,26 +1100,28 @@
             // 
             // FormConnection
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             BackColor = System.Drawing.SystemColors.Control;
-            ClientSize = new System.Drawing.Size(673, 385);
+            ClientSize = new System.Drawing.Size(577, 334);
             Controls.Add(statusStrip);
             Controls.Add(tabControl);
-            FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
-            Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             Name = "FormConnection";
             Text = "Connection Editor";
             tabControl.ResumeLayout(false);
             tabPage_area.ResumeLayout(false);
-            tabPage_area.PerformLayout();
+            panel_areaBottom.ResumeLayout(false);
+            panel_areaBottom.PerformLayout();
             tabPage_event.ResumeLayout(false);
-            tabPage_event.PerformLayout();
+            panel_eventBottom.ResumeLayout(false);
+            panel_eventBottom.PerformLayout();
             tabPage_locNames.ResumeLayout(false);
-            tabPage_locNames.PerformLayout();
+            panel_locBottom.ResumeLayout(false);
+            panel_locBottom.PerformLayout();
             tabPage_hatchLock.ResumeLayout(false);
-            tabPage_hatchLock.PerformLayout();
+            panel_lockBottom.ResumeLayout(false);
+            panel_lockBottom.PerformLayout();
             statusStrip.ResumeLayout(false);
             statusStrip.PerformLayout();
             ResumeLayout(false);
@@ -1229,5 +1213,9 @@
         private System.Windows.Forms.RadioButton radioButton_lockAfter;
         private System.Windows.Forms.RadioButton radioButton_lockBefore;
         private System.Windows.Forms.ColumnHeader columnHeader_lockHatches;
+        private System.Windows.Forms.Panel panel_areaBottom;
+        private System.Windows.Forms.Panel panel_eventBottom;
+        private System.Windows.Forms.Panel panel_locBottom;
+        private System.Windows.Forms.Panel panel_lockBottom;
     }
 }

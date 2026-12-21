@@ -2,6 +2,7 @@
 using mage.Actions.GraphicsEditor;
 using mage.Bookmarks;
 using mage.Controls;
+using mage.Dialogs;
 using mage.Theming;
 using mage.Theming.CustomControls;
 using mage.Utility;
@@ -89,6 +90,7 @@ public partial class FormGraphicsNew : Form
     private int[,]? SelectedPixels = null;
 
     private Status Status;
+    private System.Windows.Forms.ToolTip toolTip_compressed = new();
 
     private FillRestrictions FillToolRestrictions = FillRestrictions.Neighbouring;
 
@@ -256,13 +258,22 @@ public partial class FormGraphicsNew : Form
         init = true;
         textBox_imageOffset.Text = Hex.ToString(gfxOffset);
         textBox_palOffset.Text = Hex.ToString(palOffset);
-        if (height == 0) checkBox_compressed.Checked = true;
+        if (height == 0)
+        {
+            checkBox_compressed.Checked = true;
+            // most callers pass 0 or the default of 32 here, compressed graphics only use it for display
+            if (width >= numericUpDown_width.Minimum && width <= numericUpDown_width.Maximum) numericUpDown_width.Value = width;
+        }
         else
         {
             numericUpDown_width.Value = width;
             numericUpDown_height.Value = height;
         }
         init = false;
+
+        // Callers know whether their graphics are compressed, so only show what detection thinks here
+        textBox_imageOffset.TextChanged += textBox_imageOffset_TextChanged;
+        UpdateCompressionDetection(applyToCheckbox: false);
 
         // Intialize Drawables
         Selection = new Drawable(Rectangle.Empty, DottedPenWhite, 1) { Visible = false };
@@ -323,7 +334,9 @@ public partial class FormGraphicsNew : Form
 
         if (prevOffset != loadedGFX.Offset)
         {
+            init = true;
             textBox_imageOffset.Text = Hex.ToString(loadedGFX.Offset);
+            init = false;
             if (
                 MessageBox.Show(
                     "The graphics need to be repointed.\n\nDo you want to save the new location as a Bookmark?",
@@ -676,25 +689,14 @@ public partial class FormGraphicsNew : Form
 
         if (checkBox_compressed.Checked)
         {
-            try
-            {
-                int len = ROM.Stream.Read32(offset) >> 8;
-                if (ROM.Stream.Read8(offset) != 0x10 || len == 0)
-                {
-                    throw new FormatException();
-                }
-                loadedGFX = new GFX(ROM.Stream, offset, width);
-                if (loadedGFX.origLen == 0)
-                {
-                    throw new FormatException();
-                }
-            }
-            catch
+            GFX? compressed = GFX.TryLoadCompressed(ROM.Stream, offset, width);
+            if (compressed is null)
             {
                 MessageBox.Show("There are no compressed graphics at the given offset.",
                     "Compressed graphics error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
+            loadedGFX = compressed;
         }
         else
         {
@@ -702,8 +704,29 @@ public partial class FormGraphicsNew : Form
             loadedGFX = new GFX(ROM.Stream, offset, width, height);
         }
 
+        button_resize.Visible = loadedGFX.Compressed;
         statusLabel_changes.Text = "";
         return true;
+    }
+
+    private void button_resize_Click(object sender, EventArgs e)
+    {
+        if (loadedGFX is null || !loadedGFX.Compressed) return;
+
+        using GraphicsResizeDialog dialog = new(loadedGFX.TileCount, loadedGFX.width);
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        if (dialog.TileCount == loadedGFX.TileCount) return;
+
+        // Finish anything in progress, the selection might not fit into the new size
+        if (SelectedPixels is not null) PasteSelectedPixels();
+        CloseActionGroup();
+        FinishToolAction();
+        SelectionVisible = false;
+
+        var resizeAction = new ResizeGraphicsAction(loadedGFX, dialog.TileCount);
+        resizeAction.Do();
+        AddAction(resizeAction);
+        DrawGFX();
     }
 
     private void DrawGFX()
@@ -728,6 +751,35 @@ public partial class FormGraphicsNew : Form
     private void checkBox_compressed_CheckedChanged(object sender, EventArgs e)
     {
         numericUpDown_height.Enabled = !checkBox_compressed.Checked;
+    }
+
+    private void textBox_imageOffset_TextChanged(object? sender, EventArgs e)
+    {
+        if (init) return;
+        UpdateCompressionDetection(applyToCheckbox: true);
+    }
+
+    /// <summary>
+    /// Checks whether the graphics offset points to valid LZ77 compressed graphics and shows the result in the checkbox tooltip.
+    /// Uncompressed data can look compressed by chance, so the checkbox stays editable as an override.
+    /// </summary>
+    /// <param name="applyToCheckbox">Also tick / untick the checkbox to match the detection</param>
+    private void UpdateCompressionDetection(bool applyToCheckbox)
+    {
+        int offset;
+        try { offset = Hex.ToInt(textBox_imageOffset.Text); }
+        catch
+        {
+            toolTip_compressed.SetToolTip(checkBox_compressed, "");
+            return; // Offset still being typed
+        }
+
+        bool detected = GFX.TryLoadCompressed(ROM.Stream, offset) is not null;
+        toolTip_compressed.SetToolTip(checkBox_compressed, detected
+            ? "Detected as LZ77 compressed graphics"
+            : "Not detected as compressed graphics");
+
+        if (applyToCheckbox) checkBox_compressed.Checked = detected;
     }
 
     // Editing functions

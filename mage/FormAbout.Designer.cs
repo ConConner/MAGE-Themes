@@ -42,7 +42,7 @@
             // 
             // label_mage
             // 
-            label_mage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            label_mage.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             label_mage.Location = new System.Drawing.Point(14, 10);
             label_mage.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label_mage.Name = "label_mage";
@@ -101,7 +101,7 @@
             linkLabel_silk.Size = new System.Drawing.Size(280, 35);
             linkLabel_silk.TabIndex = 9;
             linkLabel_silk.TabStop = true;
-            linkLabel_silk.Text = "http://www.famfamfam.com/lab/icons/silk/";
+            linkLabel_silk.Text = "https://github.com/markjames/famfamfam-silk-icons";
             linkLabel_silk.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             linkLabel_silk.LinkClicked += linkLabel_clicked;
             // 

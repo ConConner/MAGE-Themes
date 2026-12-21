@@ -154,6 +154,90 @@ public static class BookmarkManager
     }
 
 
+    /// <summary>
+    /// Splits a bookmark path like "Collection/Folder/.../Name" into its parts (collection first, bookmark name last).
+    /// A plain name without slashes goes into <paramref name="defaultCollection"/>.
+    /// Returns null and sets <paramref name="error"/> if the path is empty or has empty parts.
+    /// </summary>
+    public static string[] ParseBookmarkPath(string path, string defaultCollection, out string error)
+    {
+        error = null;
+        string[] parts = (path ?? "").Split('/').Select(p => p.Trim()).ToArray();
+
+        if (parts.Length == 1 && parts[0] == "")
+        {
+            error = "Enter a name for the bookmark.";
+            return null;
+        }
+        if (parts.Any(p => p == ""))
+        {
+            error = "The name has an empty part between slashes.";
+            return null;
+        }
+
+        if (parts.Length == 1) return new[] { defaultCollection, parts[0] };
+        return parts;
+    }
+
+    /// <summary>
+    /// Finds the bookmark at <paramref name="parts"/> (from <see cref="ParseBookmarkPath"/>) in the project collections, or null.
+    /// </summary>
+    public static Bookmark FindProjectBookmark(string[] parts)
+    {
+        int collectionIndex = FindCollectionInList(ProjectCollections, parts[0]);
+        if (collectionIndex == -1) return null;
+
+        BookmarkFolder folder = ProjectCollections[collectionIndex];
+        for (int i = 1; i < parts.Length - 1; i++)
+        {
+            folder = folder.Find(new BookmarkFolder() { Name = parts[i] }) as BookmarkFolder;
+            if (folder == null) return null;
+        }
+        return folder.Find(new Bookmark() { Name = parts[^1] }) as Bookmark;
+    }
+
+    /// <summary>
+    /// Adds a bookmark to the project collections at <paramref name="parts"/> (from <see cref="ParseBookmarkPath"/>),
+    /// creating the collection and folders on the way if they don't exist yet.
+    /// </summary>
+    public static Bookmark AddProjectBookmark(string[] parts, int value, string description)
+    {
+        int collectionIndex = FindCollectionInList(ProjectCollections, parts[0]);
+        if (collectionIndex == -1)
+        {
+            ProjectCollections.Add(new()
+            {
+                Name = parts[0],
+                Description = "[Created Automatically]\n\r\n\rContains offsets to data that was added by MAGE."
+            });
+            collectionIndex = ProjectCollections.Count - 1;
+        }
+
+        BookmarkFolder folder = ProjectCollections[collectionIndex];
+        for (int i = 1; i < parts.Length - 1; i++)
+        {
+            BookmarkFolder next = folder.Find(new BookmarkFolder() { Name = parts[i] }) as BookmarkFolder;
+            if (next == null)
+            {
+                next = new BookmarkFolder() { Name = parts[i] };
+                folder.AddItem(next);
+            }
+            folder = next;
+        }
+
+        Bookmark bookmark = new()
+        {
+            Name = parts[^1],
+            Description = description,
+            Value = value
+        };
+        folder.AddItem(bookmark);
+
+        FormBookmarks.UpdateBookmarkEditor();
+        return bookmark;
+    }
+
+
     // Serializing
     private static JsonSerializerOptions JsonOptions = new JsonSerializerOptions()
     {

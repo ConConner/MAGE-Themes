@@ -1,6 +1,7 @@
 ﻿using mage.Bookmarks;
 using mage.Options;
 using mage.Properties;
+using mage.Stamps;
 using mage.Tweaks;
 using mage.Utility;
 using System;
@@ -31,6 +32,7 @@ namespace mage
             ProjectConfig = new();
             ProjectTweaks = null;
             ProjectBookmarks = null;
+            StampManager.Clear();
 
             project = ProjectState.None;
             string path = Path.ChangeExtension(filename, ".proj");
@@ -60,6 +62,13 @@ namespace mage
                 {
                     string[] items = line.Split("=", 2);
                     if (items.Length < 2) { continue; }
+                    if (items[0] == "ProjectStamps")
+                    {
+                        // broken stamps should not prevent the rest of the project from loading
+                        try { StampManager.Deserialize(items[1]); }
+                        catch { StampManager.Clear(); }
+                        continue;
+                    }
                     Parse(items[0], items[1]);
                 }
 
@@ -128,6 +137,7 @@ namespace mage
             sw.WriteLine("ProjectBookmarks=" + BookmarkManager.SerializeCollections(BookmarkManager.ProjectCollections, false));
             sw.WriteLine("ProjectTweaks=" + TweakManager.Serialize(TweakManager.ProjectTweaks, false));
             sw.WriteLine("ProjectConfig=" + ProjectConfig.Serialize(Version.ProjectConfig));
+            if (StampManager.HasAnyStamps) sw.WriteLine("ProjectStamps=" + StampManager.Serialize());
 
             sw.Close();
             project = ProjectState.Exists;

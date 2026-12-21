@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -13,10 +13,19 @@ public class SlopeConnectionRule : IClipdataRule
     public bool MfExclusive { get; } = false;
     public bool ZmExclusive { get; } = false;
 
-    private ClipdataError Error(TileContext ctx) => new(ctx.X, ctx.Y, this, Description);
-
-    private bool isValidSupport(Block b) => b.IsSolid() || b.IsSlope();
-
+    /// <summary>
+    /// Slopes that may connect to each slope type on its left / right end.
+    /// Null means that end isn't checked (the inner end of a slight slope half).
+    /// </summary>
+    private static readonly Dictionary<ushort, (ushort[]? left, ushort[]? right)> validConnections = new()
+    {
+        { 0x11, ([0x11, 0x14], [0x11, 0x13]) },
+        { 0x12, ([0x12, 0x16], [0x12, 0x15]) },
+        { 0x13, ([0x11, 0x14], null) },
+        { 0x14, (null, [0x11, 0x13]) },
+        { 0x15, ([0x12, 0x16], null) },
+        { 0x16, (null, [0x12, 0x15]) },
+    };
 
     public ClipdataError? Check(TileContext ctx)
     {
@@ -24,32 +33,31 @@ public class SlopeConnectionRule : IClipdataRule
         if (!self.IsSlope()) return null;
 
         bool leftFacing = self.IsLeftFacingSlope();
+        var (validLeft, validRight) = validConnections[self.CLP];
 
-        //Steep
-        var left = ctx.Get(-1, leftFacing ? -1 : 1);
-        var right = ctx.Get(1, leftFacing ? 1 : -1);
+        // the slope continues diagonally in both directions
+        (int dx, int dy, ushort[]? valid)[] ends =
+        [
+            (-1, leftFacing ? -1 : 1, validLeft),
+            (1, leftFacing ? 1 : -1, validRight),
+        ];
 
-        if (!left.IsSlope() && !right.IsSlope()) return null;
-
-        if (self.CLP == 0x11)
+        var fixes = new List<FixStrategy?>();
+        foreach (var (dx, dy, valid) in ends)
         {
-            if (left.IsSlope() && (left.CLP != 0x11 && left.CLP != 0x14)) return Error(ctx);
-            if (right.IsSlope() && (right.CLP != 0x11 && right.CLP != 0x13)) return Error(ctx);
-        }
-        if (self.CLP == 0x12)
-        {
-            if (left.IsSlope() && (left.CLP != 0x12 && left.CLP != 0x16)) return Error(ctx);
-            if (right.IsSlope() && (right.CLP != 0x12 && right.CLP != 0x15)) return Error(ctx);
-        }
-        if (self.CLP == 0x13)
-            if (left.IsSlope() && (left.CLP != 0x11 && left.CLP != 0x14)) return Error(ctx);
-        if (self.CLP == 0x14)
-            if (right.IsSlope() && (right.CLP != 0x11 && right.CLP != 0x13)) return Error(ctx);
-        if (self.CLP == 0x15)
-            if (left.IsSlope() && (left.CLP != 0x12 && left.CLP != 0x16)) return Error(ctx);
-        if (self.CLP == 0x16)
-            if (right.IsSlope() && (right.CLP != 0x12 && right.CLP != 0x15)) return Error(ctx);
+            if (valid is null) continue;
+            var neighbor = ctx.Get(dx, dy);
+            if (!neighbor.IsSlope() || Array.IndexOf(valid, neighbor.CLP) >= 0) continue;
 
-        return null;
+            fixes.Add(ClipdataFixes.RemoveTile(ctx, dx, dy,
+                $"Remove the misaligned slope {ClipdataFixes.Where(dx, dy)} this slope", "Remove slope"));
+        }
+        if (fixes.Count == 0) return null;
+
+        fixes.Add(ClipdataFixes.RemoveSlope(ctx));
+        return new ClipdataError(ctx.X, ctx.Y, this, Description)
+        {
+            Fixes = ClipdataFixes.List(fixes.ToArray())
+        };
     }
 }

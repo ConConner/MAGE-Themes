@@ -1,5 +1,7 @@
-﻿using System;
+﻿using mage.Actions.RoomEditor;
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 
 namespace mage.Warnings.Rules;
@@ -17,6 +19,17 @@ public class CeilingSlopeRule : IClipdataRule
     {
         var self = ctx.Get(0, 0);
         if (!self.IsCeilingSlope()) return null;
-        return new ClipdataError(ctx.X, ctx.Y, this, Description);
+        return new ClipdataError(ctx.X, ctx.Y, this, Description)
+        {
+            Fixes = GenerateFixes(ctx.X, ctx.Y)
+        };
+    }
+
+    private List<FixStrategy> GenerateFixes(int x, int y)
+    {
+        return [new FixStrategy(
+            "Replace with Air",
+            room => new EditBlocks(room.backgrounds, new Block[1,1], new Point(x,y), -1, 0x00, false, "Replace ceiling slope with air")
+        )];
     }
 }

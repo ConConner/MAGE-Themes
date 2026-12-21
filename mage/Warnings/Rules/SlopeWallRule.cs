@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -13,18 +13,31 @@ public class SlopeWallRule : IClipdataRule
     public bool MfExclusive { get; } = false;
     public bool ZmExclusive { get; } = false;
 
-    private ClipdataError Error(TileContext ctx) => new(ctx.X, ctx.Y, this, Description);
-
     public ClipdataError? Check(TileContext ctx)
     {
         var self = ctx.Get(0, 0);
         if (!self.IsSlope()) return null;
 
         bool leftFacing = self.IsLeftFacingSlope();
-        var wallLeft = ctx.Get(-1, leftFacing ? -1 : 0);
-        var wallRight = ctx.Get(1, leftFacing ? 0 : -1);
-        if (wallLeft.IsSolid() || wallRight.IsSolid()) return Error(ctx);
+        (int dx, int dy)[] wallPositions =
+        [
+            (-1, leftFacing ? -1 : 0),
+            (1, leftFacing ? 0 : -1),
+        ];
 
-        return null;
+        var fixes = new List<FixStrategy?>();
+        foreach (var (dx, dy) in wallPositions)
+        {
+            if (!ctx.Get(dx, dy).IsSolid()) continue;
+            fixes.Add(ClipdataFixes.RemoveTile(ctx, dx, dy,
+                $"Replace the wall {ClipdataFixes.Where(dx, dy)} the slope with air", "Remove wall"));
+        }
+        if (fixes.Count == 0) return null;
+
+        fixes.Add(ClipdataFixes.RemoveSlope(ctx));
+        return new ClipdataError(ctx.X, ctx.Y, this, Description)
+        {
+            Fixes = ClipdataFixes.List(fixes.ToArray())
+        };
     }
 }

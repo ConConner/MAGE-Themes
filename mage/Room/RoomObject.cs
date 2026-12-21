@@ -7,6 +7,11 @@ namespace mage
     {
         public abstract Rectangle DrawingBounds { get; }
 
+        /// <summary>
+        /// The tiles the object occupies, in tile units. Used by the warning system.
+        /// </summary>
+        public abstract Rectangle TileBounds { get; }
+
         public abstract RoomObject Copy();
 
         public abstract void SetValue(RoomObject newObj);

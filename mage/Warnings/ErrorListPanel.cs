@@ -21,12 +21,17 @@ public class ErrorListPanel : UserControl
     private readonly Label _title = new();
     private readonly ListView _list = new();
 
-    private ClipdataError[] _items = Array.Empty<ClipdataError>();
+    private RuleError[] _items = Array.Empty<RuleError>();
     private bool _collapsed;
     private int _expandedHeight = 160;
     private int _hoveredIndex = -1;
 
-    public event Action<ClipdataError>? ErrorActivated;
+    public event Action<RuleError>? ErrorActivated;
+
+    /// <summary>Raised when the user picks a fix from a warning's context menu.</summary>
+    public event Action<RuleError, FixStrategy>? FixRequested;
+
+    private readonly ContextMenuStrip _fixMenu = new();
 
     public ErrorListPanel()
     {
@@ -71,7 +76,7 @@ public class ErrorListPanel : UserControl
             null, _list, new object[] { true });
 
         _list.Columns.Add("", 24);
-        _list.Columns.Add("Position", 90);
+        _list.Columns.Add("Position", 110);
         _list.Columns.Add("Rule", 160);
         _list.Columns.Add("Description", 400);
 
@@ -82,6 +87,24 @@ public class ErrorListPanel : UserControl
         _list.KeyDown += (_, e) =>
         {
             if (e.KeyCode == Keys.Enter) ActivateSelected();
+            // context menu key / Shift+F10 open the fix menu for the selected row
+            if (e.KeyCode == Keys.Apps || (e.KeyCode == Keys.F10 && e.Shift))
+            {
+                e.Handled = true;
+                if (_list.SelectedIndices.Count == 0) return;
+                int i = _list.SelectedIndices[0];
+                Rectangle r = _list.GetItemRect(i);
+                ShowFixMenu(i, new Point(r.Left + _list.Columns[0].Width, r.Bottom));
+            }
+        };
+        _list.MouseUp += (_, e) =>
+        {
+            if (e.Button != MouseButtons.Right) return;
+            var item = _list.HitTest(e.Location).Item;
+            if (item is null) return;
+            item.Selected = true;
+            item.Focused = true;
+            ShowFixMenu(item.Index, e.Location);
         };
         _list.MouseMove += (_, e) => SetHovered(_list.HitTest(e.Location).Item?.Index ?? -1);
         _list.MouseLeave += (_, _) => SetHovered(-1);
@@ -137,6 +160,7 @@ public class ErrorListPanel : UserControl
         SelectedRowForeColor = theme.TextColorHighlight;
         GridLineColor = theme.SecondaryOutline;
         OutlineColor = theme.PrimaryOutline;
+        NativeScrollBarTheme.Attach(_list);
         ApplyTheme();
     }
 
@@ -188,12 +212,11 @@ public class ErrorListPanel : UserControl
 
     private bool _suppressActivate;
 
-    public void SetErrors(IReadOnlyDictionary<(int x, int y), List<ClipdataError>> errors)
+    public void SetErrors(IEnumerable<RuleError> errors)
     {
         _items = errors
-            .OrderBy(kv => kv.Key.y)
-            .ThenBy(kv => kv.Key.x)
-            .SelectMany(kv => kv.Value)
+            .OrderBy(e => e.Y)
+            .ThenBy(e => e.X)
             .ToArray();
 
         _suppressActivate = true;
@@ -238,6 +261,40 @@ public class ErrorListPanel : UserControl
         _suppressActivate = true;
         try { ErrorActivated?.Invoke(_items[i]); }
         finally { _suppressActivate = false; }
+    }
+
+    #endregion
+
+    #region Fixes
+
+    private void ShowFixMenu(int index, Point location)
+    {
+        if (index < 0 || index >= _items.Length) return;
+        RuleError error = _items[index];
+
+        _fixMenu.Items.Clear();
+        // the renderer reads the project theme when it's created, so make a fresh one
+        // each time to pick up theme changes
+        _fixMenu.Renderer = new ContextMenuCustomRenderer();
+
+        _fixMenu.Items.Add(new ToolStripLabel("Fixes") { Font = new Font(Font, FontStyle.Bold) });
+        _fixMenu.Items.Add(new ToolStripSeparator());
+
+        if (error.Fixes.Count == 0)
+        {
+            _fixMenu.Items.Add(new ToolStripMenuItem("No fixes available") { Enabled = false });
+        }
+        else
+        {
+            foreach (FixStrategy fix in error.Fixes)
+            {
+                var item = new ToolStripMenuItem(fix.Description);
+                item.Click += (_, _) => FixRequested?.Invoke(error, fix);
+                _fixMenu.Items.Add(item);
+            }
+        }
+
+        _fixMenu.Show(_list, location);
     }
 
     #endregion
@@ -335,7 +392,7 @@ public class ErrorListPanel : UserControl
                 }
                 break;
             case 1:
-                DrawCell(e.Graphics, cellBounds, $"({Hex.ToString(err.X)}, {Hex.ToString(err.Y)})", fore);
+                DrawCell(e.Graphics, cellBounds, err.PositionText, fore);
                 break;
             case 2:
                 DrawCell(e.Graphics, cellBounds, err.Rule?.Name ?? string.Empty, fore);
