@@ -1,3 +1,29 @@
+# [1.29.0](https://github.com/ConConner/MAGE-Themes/compare/v1.28.0...v1.29.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* list box components are not themed correctly ([56be985](https://github.com/ConConner/MAGE-Themes/commit/56be9850ff103078970f280fea8c0c7183d5ccb5))
+* list view components are not themed correctly ([f773621](https://github.com/ConConner/MAGE-Themes/commit/f7736215b219eff2616c65fe2941a4f47168bbf7))
+* recent offsets context window only opens on second right click press ([e657621](https://github.com/ConConner/MAGE-Themes/commit/e65762181478e0aa14b6db3504925cc754fa82cd))
+* scroll bars are not themed ([c91c973](https://github.com/ConConner/MAGE-Themes/commit/c91c973ca5be031e2fcbd2e0f1c60ded8295566b))
+* silk icon pack link points to dead website ([c8e59d4](https://github.com/ConConner/MAGE-Themes/commit/c8e59d43f81b64625e6c2ff282c16ee01d3e7c9f))
+* tree view components are not themed correctly ([858dcf2](https://github.com/ConConner/MAGE-Themes/commit/858dcf2f39782f220587947e6a06f10779a6f30c))
+
+
+### Features
+
+* add new graphics through add menu ([b24eeae](https://github.com/ConConner/MAGE-Themes/commit/b24eeae32f13af3038f112528d0a43553e577ac8)), closes [#134](https://github.com/ConConner/MAGE-Themes/issues/134)
+* add new palettes through add menu ([fc2a7a6](https://github.com/ConConner/MAGE-Themes/commit/fc2a7a692bca2d6229df9300925ed1f0e574a654))
+* add screen uses uniform layout ([0aed323](https://github.com/ConConner/MAGE-Themes/commit/0aed323553d7448aa495bfa674da35f1cd74dbd9))
+* added door placing mode to room editor ([e7050a9](https://github.com/ConConner/MAGE-Themes/commit/e7050a9e2c5a4cc920029b3e076d3a3e78a62e9d))
+* added fixing strategies to warnings ([5324a77](https://github.com/ConConner/MAGE-Themes/commit/5324a77581a73b1aeafc27df62c37d52407515bb))
+* added stamping feature [slop] ([c417425](https://github.com/ConConner/MAGE-Themes/commit/c4174254b7da39d4218e8e7573cf0d6dab47bbf9))
+* added warning if room objects are out of bounds ([76dcee1](https://github.com/ConConner/MAGE-Themes/commit/76dcee1a27418d28ab0d2c9f084fbd53597ab586)), closes [#136](https://github.com/ConConner/MAGE-Themes/issues/136)
+* automatically detect compression in new graphics editor ([611ca7f](https://github.com/ConConner/MAGE-Themes/commit/611ca7f939c80435acf6eadddcb8b3181ae4a260))
+* connection editor can be resized ([cc0a4c9](https://github.com/ConConner/MAGE-Themes/commit/cc0a4c912e4328aac52fc4a361541a0fd70f04e3))
+* resize compressed graphics in new graphics editor ([ddd73fa](https://github.com/ConConner/MAGE-Themes/commit/ddd73faaf712a6810f1fde5cc31bc532e4163f72))
+
 # [1.28.0](https://github.com/ConConner/MAGE-Themes/compare/v1.27.0...v1.28.0) (2026-12-03)
 
 
